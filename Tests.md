@@ -14,6 +14,7 @@ Ensure you update the following environment variables accordingly:
 ### How to debug output of a failed run. 
 
 You might end up with something like so:
+
 ![image](https://user-images.githubusercontent.com/19672699/96017336-bdacba00-0dfe-11eb-9837-ed945e8b9190.png)
 
 That image is showing a single failure in functional test group 4 (right now tests are run in groups, each group on a separate machine)
