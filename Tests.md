@@ -35,9 +35,11 @@ There's a way to split it up by test though. Here's the steps:
 ![image](https://user-images.githubusercontent.com/19672699/96017849-56dbd080-0dff-11eb-84f6-f12082b91351.png)
 
 2) Use the 'logParser.py' file to list test output
+
 ```python pythonFiles\vscode_datascience_helpers\tests\logParser.py <downloaded file path> --testoutput```
 
 3) In the output of the logParser, there should be an indicator of the test failure (it will be in red):
+
 ![image](https://user-images.githubusercontent.com/19672699/96018113-b5a14a00-0dff-11eb-9ff2-35605f0fcca5.png)
 
 4) The test failure should have a process id next to it. In the example above this is 3703.
