@@ -12,7 +12,7 @@ https://github.com/microsoft/vscode/wiki/How-to-Contribute#debugging
 Once it builds, you then need to convince the vscode-OSS-dev build to load our extension and debug it.
 
 To do so:
-1) Find the vscode-oss-dev extensions folder. For me this is there: ```C:\Users\Rich\.vscode-oss-dev\extensions```
+1) Find the vscode-oss-dev extensions folder. Example: ```C:\Users\Rich\.vscode-oss-dev\extensions```
 1) git clone the jupyter repo into a folder like so at that spot: ```git clone https://github.com/microsoft/vscode-jupyter.git ms-toolsai.jupyter-2020.10.0-dev```
 1) Build the jupyter extension at that location
 1) Launch VS code from the vscode-oss-dev build
