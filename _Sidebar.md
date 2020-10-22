@@ -9,8 +9,7 @@
 
 #### About the Codebase
 * [Extensibility](https://github.com/microsoft/vscode-python/wiki/Extensibility-for-other-extensions)
-* [IPyWidgets](https://github.com/microsoft/vscode-python/wiki/Component:-IPyWidgets)
+* [IPyWidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets)
 
 #### WIP
 * Custom Editor
-* [VS Code Notebooks](https://github.com/microsoft/vscode-python/wiki/VS-Code-Notebooks)
