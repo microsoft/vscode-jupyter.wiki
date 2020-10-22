@@ -13,11 +13,11 @@ There are some basic parts involved in IPyWidgets support
 ## Extension side
 On the extension side, there's a number of classes involved in talking to jupyter:
 
-![notebook arch](images/jupyter-notebook.png)
+![jupyter-notebook](https://user-images.githubusercontent.com/1948812/96940247-10801480-1484-11eb-865a-53d51041de49.png)
 
 IPyWidgets is supported by rewiring the WebSocket in the picture above like so:
 
-![socket override](images/jupyter-ipywidget-socket.png)
+![jupyter-ipywidget-socket](https://user-images.githubusercontent.com/1948812/96940242-0fe77e00-1484-11eb-805b-090d9dcb2f58.png)
 
 This websocket rerouting allows us to intercept both inbound and outbound messages to the kernel. 
 
@@ -25,12 +25,11 @@ This websocket rerouting allows us to intercept both inbound and outbound messag
 
 Why do we need to do this? IPyWidgets require talking to a kernel within the UI. Since our kernel actually resides on the Extension side, we need to forward messages from our real kernel to a dummy kernel on the UI side:
 
-![kernel sync](images/jupyter-kernel-sync.png)
-
+![jupyter-kernel-sync](https://user-images.githubusercontent.com/1948812/96940246-10801480-1484-11eb-9c21-1ea3bbbaaac8.png)
 
 We achieve this syncing by replacing the websocket in each kernel and making each one wait for the other. 
 
-![kernel sync with sockets](images/jupyter-kernel-sync-withsockets.png)
+![jupyter-kernel-sync-withsockets](https://user-images.githubusercontent.com/1948812/96940243-10801480-1484-11eb-84c4-7f9a4065355f.png)
 
 Under the covers this is done with two classes and bunch of messages between them.
 
