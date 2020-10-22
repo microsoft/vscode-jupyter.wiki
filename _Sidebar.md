@@ -2,13 +2,13 @@
 * [Development Process](https://github.com/Microsoft/vscode-python/blob/master/CONTRIBUTING.md#development-process)  
 
 #### Contributing
-* [Contribution](https://github.com/Microsoft/vscode-python/blob/master/CONTRIBUTING.md)  
-* [Coding Standards](https://github.com/Microsoft/vscode-python/blob/master/CODING_STANDARDS.md)
-* [Profiling](https://github.com/Microsoft/vscode-python/wiki/profiling)
-* [Coding Guidelines](https://github.com/Microsoft/vscode-python/wiki/Coding-Guidelines)
+* [Contribution](https://github.com/Microsoft/vscode-jupyter/blob/master/CONTRIBUTING.md)  
+* [Coding Standards](https://github.com/Microsoft/vscode-jupyter/blob/master/CODING_STANDARDS.md)
+* [Profiling](https://github.com/Microsoft/vscode-jupyter/wiki/profiling)
+* [Coding Guidelines](https://github.com/Microsoft/vscode-jupyter/wiki/Coding-Guidelines)
 
 #### About the Codebase
-* [Extensibility](https://github.com/microsoft/vscode-python/wiki/Extensibility-for-other-extensions)
+* [Extensibility](https://github.com/microsoft/vscode-jupyter/wiki/Extensibility-for-other-extensions)
 * [IPyWidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets)
 
 #### WIP
