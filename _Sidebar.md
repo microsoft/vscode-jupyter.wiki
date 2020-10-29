@@ -11,6 +11,9 @@
 * [Extensibility](https://github.com/microsoft/vscode-jupyter/wiki/Extensibility-for-other-extensions)
 * [IPyWidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets)
 
+#### Features
+* [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
+
 #### Troubleshooting
 * [Jupyter issues in the Python Interactive Window or Notebook Editor](https://github.com/microsoft/vscode-jupyter/wiki/Troubleshooting-Jupyter-issues-in-the-Python-Interactive-Window-or-Notebook-Editor)
 
