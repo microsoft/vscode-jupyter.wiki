@@ -1,4 +1,4 @@
 Welcome to the vscode-jupyter wiki!
-
+## [Tips for Wiki Editing](https://github.com/microsoft/vscode-jupyter/wiki/Tips-for-Wiki-Editing)
 ## [Tests](https://github.com/microsoft/vscode-jupyter/wiki/Tests)
 ## [Debugging-the-extension](https://github.com/microsoft/vscode-jupyter/wiki/Debugging-the-extension)
