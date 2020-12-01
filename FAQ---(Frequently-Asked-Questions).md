@@ -1,5 +1,5 @@
 ## What is the Jupyter extension?
-The Jupyter extension is a VS Code extension designed to add the usability of the notebook coding experience to VS Code for Python and other languages that participate in the Jupyter ecosystem. See https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter for more information.
+The Jupyter extension is a VS Code extension designed to add a Jupyter notebook coding experience to VS Code for Python and other languages that participate in the Jupyter ecosystem. See https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter for more information.
 
 ## Why does the Python extension depend on it?
 The Jupyter notebook functionality has been built into the Python extension since 2019. In October of 2020, we separated it out so that other languages could easily create VS Code notebook experiences without needing a Python or Python extension dependency. Therefore, while the Jupyter extension does not need the Python extension, the Python extension does require the Jupyter extension. Other language extensions like R and Julia may in the future end up depending on the Jupyter extension too for their functionality needs.
