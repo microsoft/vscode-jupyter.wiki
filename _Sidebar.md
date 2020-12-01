@@ -14,7 +14,8 @@
 #### Features
 * [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
 
-#### Troubleshooting
+#### FAQ and Troubleshooting
+* [FAQ]()
 * [Jupyter issues in the Python Interactive Window or Notebook Editor](https://github.com/microsoft/vscode-jupyter/wiki/Troubleshooting-Jupyter-issues-in-the-Python-Interactive-Window-or-Notebook-Editor)
 
 #### WIP
