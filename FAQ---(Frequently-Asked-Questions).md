@@ -1,3 +1,4 @@
+# General Questions
 ## What is the Jupyter extension?
 The Jupyter extension is a VS Code extension designed to add a Jupyter notebook coding experience to VS Code for Python and other languages that participate in the Jupyter ecosystem. See https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter for more information.
 
@@ -6,5 +7,6 @@ The Jupyter notebook functionality has been built into the Python extension sinc
 
 There are a large number of users of the Python extension that open Jupyter notebooks. In addition, our interactive experience was built with notebook users in mind, but can also be highly valuable to non-notebook users. Finally, we are planning on including other capabilities in the future that will be useful to all Python users (not just notebook users), so this dependency is likely to remain. We believe these benefits outweigh the small inconvenience to those who don't use any of the features (which may be actually be also true of other features in the Python extension itself).
 
+# Workarounds for Common or Recent Issues
 ## Why am I not able to run Python cells in a notebook or the interactive window? Or Why isn't my Python kernel starting?
 Please see: https://github.com/microsoft/vscode-jupyter/wiki/Troubleshooting-Jupyter-issues-in-the-Python-Interactive-Window-or-Notebook-Editor
