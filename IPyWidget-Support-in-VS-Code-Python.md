@@ -5,7 +5,7 @@ The 3rd party websites are as follows:
 
 This can be configured in the settings as follows:
 ```json
-"python.dataScience.widgetScriptSources": [ "jsdelivr.com", "unpkg.com"],
+"jupyter.widgetScriptSources": [ "jsdelivr.com", "unpkg.com"],
 ```
 
 If the settings are not configured accordingly, Widgets might not render or function correctly.
