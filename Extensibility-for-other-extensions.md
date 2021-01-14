@@ -17,10 +17,10 @@ This api is called by an external extension to register a remote Jupyter server 
 
 When implementing the ```IJupyterUriQuickPicker```, you have a number of responsibilities:
 
-1. Add a ```pythonRemoteServerProvider``` to your package.json ```contributes``` section. Like so:
+1. Add a ```jupyterRemoteServerProvider``` to your package.json ```contributes``` section. Like so:
 ```
 	"contributes": {
-		"pythonRemoteServerProvider": []
+		"jupyterRemoteServerProvider": []
 	},
 
 ```
