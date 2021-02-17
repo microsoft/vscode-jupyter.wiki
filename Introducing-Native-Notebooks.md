@@ -1,24 +1,29 @@
 # Notebook Quick Start
 * To create a new notebook open the command palette (Windows: Ctrl + Shift + P, iOS: Command + Shift + P) and select the command `"Jupyter: Create New Blank Jupyter Notebook"`
-
-![](https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/CreateNewNotebook2.png)
+<img src="https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/CreateNewNotebook2.png" height = "177" width="629"/>
 
 * Select your kernel by clicking on the kernel picker in the bottom right of the status bar or by invoking the `"Notebook: Select Notebook Kernel"` command.
+<img src="https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/KernelPicker.png" height = "600" width="960"/>
 
-![](https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/KernelPicker.png)
 
 # Notebook Tour Guide
-* Notebook Toolbar
-![](https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/NotebookToolbar.png)
-* Cell Toolbar - Customizable via `Notebook: Cell Toolbar Location` setting 
-![](https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/CellToolbar.png)
-* Kernel Picker 
-![](https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/KernelPicker.png)
-* Language Picker 
-![](https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/LanguagePicker.png)
-* Add code and markdown cells
-![](https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/AddCells2.png)
-* Cell Execution 
-![](https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/ExecuteCell.png)
-* Connect to a remote Jupyter server by clicking on the action in the bottom right of the status bar or by invoking the `"Jupyter: Specify local or remote Jupyter server for connections"` command. 
-![](https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/Connect%20to%20Remote%20Jupyter%20Server.png)
+### Notebook Toolbar
+<img src="https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/NotebookToolbar.png" height = "600" width="960"/>
+
+### Cell Toolbar - Customizable via `Notebook: Cell Toolbar Location` setting 
+<img src="https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/CellToolbar.png" height = "600" width="960"/>
+
+### Kernel Picker 
+<img src="https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/KernelPicker.png" height = "600" width="960"/>
+
+### Language Picker 
+<img src="https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/LanguagePicker.png" height = "600" width="960"/>
+
+### Add code and markdown cells
+<img src="https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/AddCells2.PNG" height = "600" width="960"/>
+
+### Cell Execution 
+<img src="https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/ExecuteCell.png" height = "600" width="960"/>
+
+### Connect to a remote Jupyter server by clicking on the action in the bottom right of the status bar or by invoking the `"Jupyter: Specify local or remote Jupyter server for connections"` command. 
+<img src="https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/Connect%20to%20Remote%20Jupyter%20Server.png" height = "600" width="960"/>
