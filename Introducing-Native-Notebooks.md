@@ -29,3 +29,7 @@
 
 ### Connect to a remote Jupyter server by clicking on the action in the bottom right of the status bar or by invoking the `"Jupyter: Specify local or remote Jupyter server for connections"` command. 
 <img src="https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/Connect%20to%20Remote%20Jupyter%20Server.png" height = "600" width="960"/>
+
+### If you would like to opt-out of Native Notebooks:
+* Open the command palette (Windows: Ctrl + Shift + P, iOS: Command + Shift + P) and select "Preferences: Open Settings (JSON)"
+* Add the following code to your JSON settings: "jupyter.experiments.optOutFrom": ["NativeNotebookEditor"]
