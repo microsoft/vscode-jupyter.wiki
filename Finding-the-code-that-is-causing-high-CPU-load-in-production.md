@@ -10,7 +10,7 @@ These profilers help find the slow functions, which file they're in, and which l
 
 ![VSCodeProfiler](https://user-images.githubusercontent.com/20347396/108917990-78d33400-75e5-11eb-9704-296c35891b91.png)
 
-Also, open it on notepad since neither Edge nor VS Code display the column the function is at. In this case, the `l` function is on column 256673.
+Also, open it on notepad since neither Edge nor VS Code display the column the function is at. In this case, the `l` function is on column `256673`.
 
 ![NotepadProfiler](https://user-images.githubusercontent.com/20347396/108917196-38bf8180-75e4-11eb-97dd-f90922a254e6.png)
 
