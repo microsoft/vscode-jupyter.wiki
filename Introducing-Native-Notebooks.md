@@ -33,3 +33,11 @@
 ### If you would like to opt-out of Native Notebooks:
 * Open the command palette (Windows: Ctrl + Shift + P, iOS: Command + Shift + P) and select "Preferences: Open Settings (JSON)"
 * Add the following code to your JSON settings: "jupyter.experiments.optOutFrom": ["NativeNotebookEditor"]
+* Remove the following code from your workbench.editorAssociations section in your JSON settings:
+```
+{
+      "viewType": "jupyter-notebook",
+      "filenamePattern": "*.ipynb"
+}
+```
+ 
