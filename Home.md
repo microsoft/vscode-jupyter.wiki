@@ -1,5 +1,5 @@
 ## [FAQ](https://github.com/microsoft/vscode-jupyter/wiki/FAQ---(Frequently-Asked-Questions))
-## [Introducing Native Notebooks](https://github.com/microsoft/vscode-jupyter/wiki/Introducing-Native-Notebooks)
+## [[Native Notebook Support in VS Code]]
 ## [Running Tests](https://github.com/microsoft/vscode-jupyter/wiki/Tests)
 ## [Debugging the extension](https://github.com/microsoft/vscode-jupyter/wiki/Debugging-the-extension)
 ## [Tips for Wiki Editing](https://github.com/microsoft/vscode-jupyter/wiki/Tips-for-Wiki-Editing)
