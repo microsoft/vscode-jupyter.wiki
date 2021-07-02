@@ -1,3 +1,6 @@
+## History
+In early 2020, the Jupyter extension team began a partnership with the VS Code core product team to help design implement a built-in, high-performance [notebook framework and api](https://code.visualstudio.com/api/extension-guides/notebook) on to which the Jupyter extension would transition its feature set. This effort has been commonly referred to as "Native Notebooks". For more detail see the original announcement about this effort [here](https://devblogs.microsoft.com/python/notebooks-are-getting-revamped/). Of course by the time you read this, the effort has been well underway and is close to being made the new default experience for everybody.
+
 ### Dealing with some small experience issues? See if your issue already exists under our "papercut" label, or create a new one here: [Papercut Issues for Notebooks](https://github.com/microsoft/vscode-jupyter/issues?q=is%3Aissue+is%3Aopen+label%3Apapercut+)
 
 ### Enabling the new experience
