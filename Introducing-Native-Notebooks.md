@@ -14,6 +14,21 @@
     ],
 ```
 
+# Disabling the new experience
+2. Disable the '__NativeNotebookEditor__' experiment in your settings.json. This is done by removing these lines:
+
+```json
+    "workbench.editorAssociations": {
+        "*.ipynb": "jupyter-notebook"
+    },
+```
+and adding these lines:
+```json
+    "jupyter.experiments.optOutFrom": [
+         "NativeNotebookEditor"
+    ],
+```
+
 # Notebook Quick Start
 * To create a new notebook open the command palette (Windows: Ctrl + Shift + P, iOS: Command + Shift + P) and select the command `"Jupyter: Create New Blank Jupyter Notebook"`
 <img src="https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/CreateNewNotebook2.png" height = "177" width="629"/>
