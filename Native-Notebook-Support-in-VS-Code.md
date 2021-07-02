@@ -3,7 +3,7 @@ In early 2020, the Jupyter extension team began a partnership with the VS Code c
 
 ### Feedback, complaints, suggestions
 * Please file bugs or enhancement requests at https://github.com/microsoft/vscode-jupyter/issues
-* Dealing with some small annoyances? See if your issue already exists in this query: [Papercut Issues for Notebooks](https://github.com/microsoft/vscode-jupyter/issues?q=is%3Aissue+is%3Aopen+label%3Apapercut+). If it does, feel free to upvote or comment. If it doesn't please enter a new issue altogether. 
+* Dealing with some small annoyances that don't seem worth reporting or you're having a hard time describing? See if it already exists in this query: [Papercut Issues for Notebooks](https://github.com/microsoft/vscode-jupyter/issues?q=is%3Aissue+is%3Aopen+label%3Apapercut+). If it does, feel free to upvote or comment. If it doesn't please try to enter a new issue altogether. 
 
 ### Enabling the new experience
 There are two ways to enable the new experience:
