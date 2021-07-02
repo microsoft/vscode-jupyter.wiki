@@ -1,8 +1,8 @@
 This plan captures planned work for the month of **July**. This is a shortened 4-week iteration. We will ship in **early August**.
 
 ## Endgame
-- **July 28, 2021**: Endgame
-- **August 2, 2021**: Endgame done
+- **July ??, 2021**: Endgame
+- **August ??, 2021**: Endgame done
 
 The endgame details for this iteration are tracked [here -- need link]().
 
