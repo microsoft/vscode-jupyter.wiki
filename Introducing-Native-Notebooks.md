@@ -1,7 +1,7 @@
 ### Dealing with some small experience issues? See if your issue already exists under our "papercut" label, or create a new one here: [Papercut Issues for Notebooks](https://github.com/microsoft/vscode-jupyter/issues?q=is%3Aissue+is%3Aopen+label%3Apapercut+)
 
 # Enabling the new experience
-* There are two ways to enable the new experience:
+There are two ways to enable the new experience:
 1. Use VS code insiders (https://code.visualstudio.com/insiders/). It will pickup an 'insiders' version of the Jupyter Extension that automatically uses the new UI
 2. Enable the '__NativeNotebookEditor__' experiment in your settings.json. This is done by adding these lines below:
 
