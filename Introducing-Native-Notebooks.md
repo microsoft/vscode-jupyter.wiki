@@ -21,6 +21,9 @@ There are two ways to enable the new experience:
     "workbench.editorAssociations": {
         "*.ipynb": "jupyter-notebook"
     },
+    "jupyter.experiments.optInto": [
+         "__NativeNotebookEditor__"
+    ],
 ```
 and adding these lines:
 ```json
