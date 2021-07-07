@@ -30,7 +30,9 @@ There are two ways to enable the new experience:
 ```
 
 ### Disabling the new experience
-2. Disable the '__NativeNotebookEditor__' experiment in your settings.json. This is done by removing these lines:
+While we do plan on transitioning our notebook support completely over to the new notebook API and removing the old experience, there are still some rough edges that may call for the need to temporarily fall back. To do that: 
+
+1. Disable the '__NativeNotebookEditor__' experiment in your settings.json. This is done by removing these lines:
 
 ```json
     "workbench.editorAssociations": {
