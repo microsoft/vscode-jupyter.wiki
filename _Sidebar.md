@@ -12,7 +12,7 @@
 * [Extensibility](https://github.com/microsoft/vscode-jupyter/wiki/Extensibility-for-other-extensions)
 * [IPyWidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets)
     * [Settings](https://github.com/microsoft/vscode-jupyter/wiki/IPyWidget-Support-in-VS-Code-Python)
-* [Language support](https://github.com/microsoft/vscode-jupyter/wiki/Language-support-for-notebook-and-interactive-window)
+* [Language features support](https://github.com/microsoft/vscode-jupyter/wiki/Language-support-for-notebook-and-interactive-window)
 
 #### Features
 * [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
