@@ -14,6 +14,7 @@
     * [Settings](https://github.com/microsoft/vscode-jupyter/wiki/IPyWidget-Support-in-VS-Code-Python)
 #### Features
 * [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
+* [Language support](https://github.com/microsoft/vscode-jupyter/wiki/Language-support-for-notebook-and-interactive-window)
 
 #### FAQ and Troubleshooting
 * [FAQ](https://github.com/microsoft/vscode-jupyter/wiki/FAQ---(Frequently-Asked-Questions))
