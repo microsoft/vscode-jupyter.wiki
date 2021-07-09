@@ -53,3 +53,9 @@ and adding these lines:
 * To create a new notebook open the command palette (Windows: Ctrl + Shift + P, iOS: Command + Shift + P) and select the command `"Jupyter: Create New Blank Jupyter Notebook"`
 <img src="https://github.com/microsoft/vscode-jupyter/blob/main/images/Jupyter%20README/CreateNewNotebook2.png" height = "177" width="629"/>
 
+
+### Language support for notebook
+
+The notebook language features are driven by a language server middleware
+
+![notebook-lsp-middleware](https://user-images.githubusercontent.com/876920/125120040-bde49800-e0a6-11eb-9b73-9c38988f5edf.png)
