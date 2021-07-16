@@ -13,6 +13,7 @@
 * [IPyWidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets)
     * [Settings](https://github.com/microsoft/vscode-jupyter/wiki/IPyWidget-Support-in-VS-Code-Python)
 * [Language features support](https://github.com/microsoft/vscode-jupyter/wiki/Language-support-for-notebook-and-interactive-window)
+* [Kernel exec & discovery](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Discovery-in-Extension)
 
 #### Features
 * [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
