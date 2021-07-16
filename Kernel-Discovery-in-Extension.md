@@ -1,0 +1,106 @@
+Kernels
+
+## Python Environments
+
+Python packages are stored in multiple locations, generally stored in a directory under the Python enviornment.
+E.g. if you have an Python environment named `PythonA`, you'll have your python pakcages stored in `<PythonA Environment Directory/libs/...>`. The exact folder structure isn't relevant.
+What is important is the fact that packages installed in PythonA will not be available in PythonB (note its possible to install them globally as well).
+
+I.e. its similar to node.js, you can have separate `node_modules` folders. However in Python, (generally) these `node_module` folders sit right inside the individual environment.
+
+## Jupyter
+Jupyter is a pthon package, installed into a Python environment.
+You can have multiple python environments, PythonA, PythonB, Conda Environment A, Conda Envioronment B, etc..
+
+
+## [Kernel Specs](https://jupyter-client.readthedocs.io/en/stable/kernels.html#kernel-specs)
+Contains information used to start a kernel process. Here's a sample kernel spec file:
+```json
+{
+ "argv": ["python3", "-m", "ipykernel_launcher",
+          "-f", "{connection_file}"],
+ "display_name": "Python 3",
+ "language": "python"
+}
+```
+
+The instructions necessary to run a Kernel Process is as simple as run `python3` executable with the arguments `-m ipykernel_launcher -f {connection_file}`
+There's only on language. Hence if a kernel supports more than one language, tough luck, you can only specify one language.
+But that doesn't mean a kernel cannot support multiple langauges.
+
+The runtime and the kernel language need not be the same. E.g. you can build a kernel that supports powershell in [.NET](https://github.com/dotnet/interactive) as well as [Python](https://github.com/vors/jupyter-powershell).
+Thus you can have a kernel that requires python, but runs Powershell in the notebook cells. Similarly there are other kernels written in Python that support non-python.
+
+## Finding Kernelspecs
+
+### 1. Global Kernelspecs
+They are located in specific folders (see here https://jupyter-client.readthedocs.io/en/stable/kernels.html#kernel-specs).
+Lets call these `global kernels`. To find these kernels we don't need the Python runtime at all.
+
+For instance on a Mac if you place the following kernel in the folder `~/Library/Jupyter/kernels/dummyName` it will show up in Jupyter, even if the run time doesn't exist.
+Here's the sample kernelspec
+```json
+{
+ "argv": ["bogus", "-f", "{connection_file}"],
+ "display_name": "Hello World",
+ "language": "made_up"
+}
+```
+
+Thus, regsitering kernels with Jupyter is super easy and jupyter looks for kernels on the file system in very specific locations.
+
+### 2. Python Environment specific Kernelspecs
+
+Along with the static location for global kernel specs, its possibel to have kernel specs that are specific to each Python environment.
+Assume you have a Python environment `PythonA`, you can have kernels in the following location:
+`<PythonA Environment Location>/share/jupyter/kernels`.
+Similarly if you had an environment named `PythonB`, then you'd have kernels in:
+`<PythonB Environment Location>/share/jupyter/kernels`.
+
+By default you'll always find a `Python3` kernelspec under the above folder. This kernel spec merely launches the corresponding Python environment as a kernel.
+
+**Examples of such non-python kernels** 
+* BeakerX has plenty (see here https://github.com/twosigma/beakerx)
+    * Java, SQL, Scala, etc
+
+
+## Running Kernels
+* Earch kernel open 5 ports 
+* The CLI used to start a kernel is found in kernelspec.argv
+* Generally starting the process using the argv is sufficient.
+* Python kernels, such as those belonging to a Conda environment must be started by first activating the conda environment.
+    * Assumne we have a kernel named `Python3` under a Conda environment with the argv as `['python', '-m', 'ipykernel_launcher', ....`
+    * This should be started by first activating the conda environment & then starting that kernel within the context of that conda environment.
+    * I.e. activate conda environment, then scrape the environment variables for the process. Next start the kernel using those environment variables.
+    * This is required so that the Python kernel will inherit the same environment variables available when you launch python after activating the conda environment.
+    * If this isn't done, then majority of the time python packages will not work (cannot be loaded as paths have not been setup properly, etc)
+    * Summary - For Conda environments, we must first activate the conda environment before launching the kernel.
+* Some non-python kernels such as `Java` kernel from [beakerx](https://github.com/twosigma/beakerx) are located within the Python environment
+    * The argv for the java kernel is `['java', '-cp', ...]`
+    * If we attempt to run this, it will not work, as the `java` executable is not in a globally accessibel location.
+    * When installing this kernel, the `java` executable is stored in the `Conda Environment`.
+    * To get to this path, the conda environment needs to be activated.
+    * Hence running non-python kernels created in a Conda Environment also require activation of the Conda environment.
+
+
+## Jupyter Extension
+* List all global kernelspecs
+* List all Python environments as kernels (so user can just run those)
+  * List kernelspecs under each Python environment as kernels as well
+
+#### How does Juptyer extesnion search for kernels
+* Step 1 - List all global kernel specs
+* Step 2 - Ask Python Exension for all interpreters
+  * Python extension has the know-how to locate interpreters
+  * Sure we can pull this into an npm package as well.
+* Step 3 - In Jupyter, iterate through each interpreter and look for kernel specs in `<interpreter>/share/jupyter/kernels`
+  * List each of these kernels, but also keep track of their association
+
+#### How does Juptyer extesnion start a kernel
+* If starting a global kernel spec, then start it using the CLI as defined in `argv` of the kernelspec
+* If starting a Python kernel spec 
+  * Then launch the python executabled using the `argv` defined in the kernelspec
+* If starting a non-Python kernel spec 
+  * Then launch the python executabled that owns this kernel spec (e.g. Beakerx java kernel that belongs to a Conda environment)
+  * Scrap the environment variables of this process (this code is in Python extesnion)
+  * Launch the using the CLI as defined in `argv` of the kernelspec, but with the env variables extracted earlier
