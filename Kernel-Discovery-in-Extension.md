@@ -1,18 +1,3 @@
-Kernels
-
-## Python Environments
-
-Python packages are stored in multiple locations, generally stored in a directory under the Python enviornment.
-E.g. if you have an Python environment named `PythonA`, you'll have your python pakcages stored in `<PythonA Environment Directory/libs/...>`. The exact folder structure isn't relevant.
-What is important is the fact that packages installed in PythonA will not be available in PythonB (note its possible to install them globally as well).
-
-I.e. its similar to node.js, you can have separate `node_modules` folders. However in Python, (generally) these `node_module` folders sit right inside the individual environment.
-
-## Jupyter
-Jupyter is a pthon package, installed into a Python environment.
-You can have multiple python environments, PythonA, PythonB, Conda Environment A, Conda Envioronment B, etc..
-
-
 ## [Kernel Specs](https://jupyter-client.readthedocs.io/en/stable/kernels.html#kernel-specs)
 Contains information used to start a kernel process. Here's a sample kernel spec file:
 ```json
@@ -104,3 +89,18 @@ By default you'll always find a `Python3` kernelspec under the above folder. Thi
   * Then launch the python executabled that owns this kernel spec (e.g. Beakerx java kernel that belongs to a Conda environment)
   * Scrap the environment variables of this process (this code is in Python extesnion)
   * Launch the using the CLI as defined in `argv` of the kernelspec, but with the env variables extracted earlier
+
+## Notes:
+* Python Environments
+
+Python packages are stored in multiple locations, generally stored in a directory under the Python enviornment.
+E.g. if you have an Python environment named `PythonA`, you'll have your python pakcages stored in `<PythonA Environment Directory/libs/...>`. The exact folder structure isn't relevant.
+What is important is the fact that packages installed in PythonA will not be available in PythonB (note its possible to install them globally as well).
+
+I.e. its similar to node.js, you can have separate `node_modules` folders. However in Python, (generally) these `node_module` folders sit right inside the individual environment.
+
+* Jupyter
+Jupyter is a pthon package, installed into a Python environment.
+You can have multiple python environments, PythonA, PythonB, Conda Environment A, Conda Envioronment B, etc..
+
+
