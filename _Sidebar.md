@@ -27,3 +27,6 @@
 
 #### WIP
 * Custom Editor
+
+#### Misc
+* [How to test Azure AML Widgets](https://github.com/microsoft/vscode-jupyter/wiki/How-to-test-Azure-AML-Widgets)
