@@ -40,3 +40,4 @@ https://docs.microsoft.com/en-us/azure/machine-learning/quickstart-create-resour
 
 **Notes:**
 * If you have trouble authenticating, then check out https://github.com/Azure/MachineLearningNotebooks/blob/master/how-to-use-azureml/training/train-on-local/train-on-local.ipynb
+* If testing against Azure ML Remote Compute, then launch VS Code from the compute instance, create a notebook as documented above.
