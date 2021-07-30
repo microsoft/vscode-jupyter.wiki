@@ -25,7 +25,7 @@ In early 2020, the Jupyter extension team began a partnership with the VS Code c
 * Dealing with some small annoyances that don't seem worth reporting or you're having a hard time describing? See if it already exists in this query: [Papercut Issues for Notebooks](https://github.com/microsoft/vscode-jupyter/issues?q=is%3Aissue+is%3Aopen+label%3Apapercut+). If it does, feel free to upvote or comment. If it doesn't please try to enter a new issue altogether as any and all feedback is welcome!
 
 ### Disabling the new experience
-While we do plan on transitioning our notebook support completely over to the new notebook API and removing the old experience starting with VS Code 1.60, there are still some rough edges that may call for the need to temporarily fall back. To do that using VS Code 1.59, simply right click on the notebook file (.ipynb) your interested choose "Open With...", then select "Jupyter Notebook (custom)". Alternatively, you can change the default to open with the old editor while it still exists by choosing 'Configure default editor for '*.ipynb'...
+While we do plan on transitioning our notebook support completely over to the new notebook API and removing the old experience starting with VS Code 1.60, there are still some rough edges that may call for the need to temporarily fall back. To do that using VS Code 1.59, simply right click on the notebook file (.ipynb) your interested choose "Open With...", then select "Jupyter Notebook (custom)". Alternatively, you can change the default to open with the old editor while it still exists by choosing "Configure default editor for '*.ipynb'..."
 
 
 
