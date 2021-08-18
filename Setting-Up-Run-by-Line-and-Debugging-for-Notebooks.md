@@ -1,8 +1,8 @@
-## The following is used for debugging notebooks in VS Code:
+## The following is used for run by line and debugging notebooks in VS Code:
 * Python 3.7+ 
 * IPyKernel 6+
 
-To setup debugging follow the steps below: 
+To setup run by line and debugging follow the steps below: 
 
 ### If working with Anaconda: 
 1. Open Anaconda Prompt 
