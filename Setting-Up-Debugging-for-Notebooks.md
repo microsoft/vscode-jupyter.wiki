@@ -1,0 +1,24 @@
+## The following is used for debugging notebooks in VS Code:
+* Python 3.7+ 
+* IPyKernel 6+
+
+To setup debugging follow the steps below: 
+
+### If working with Anaconda: 
+1. Open Anaconda Prompt 
+2. Run `conda update python` to update to the latest version of Python
+3. Run `conda info` if you'd like to verify the version of Python is 3.7+
+4. Run `conda env list` to see the list of your environments/kernels
+5. Run `conda activate <env_name>` to activate the environment/kernel you'd like to use for debugging
+6. Run `conda install ipykernel` to install the latest version of IPyKernel in your environment
+7. Run `conda list` if you'd like to verify the installation was correct and check that your ipykernel version is 6 or above 
+8. Go back to VS Code and open the command palette using `Ctrl + Shift + P` or `Cmd + Shift + P` and select `Developer: Reload Window`
+
+### If working with Pip: 
+1. Download the latest version of Python from [Python.org](https://www.python.org/downloads/)
+1. In VS Code -> Terminal -> New Terminal 
+1. Run `pip install ipykernel==6.0.3`
+1. Run `pip list` if you'd like to verify the installation was correct and check that your ipykernel version is 6 or above 
+1. Open the command palette using `Ctrl + Shift + P` or `Cmd + Shift + P` and select `Developer: Reload Window`
+
+**If you plan on using many environments/kernels, we recommend repeating this process for all**
