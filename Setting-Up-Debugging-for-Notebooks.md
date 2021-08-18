@@ -6,7 +6,7 @@ To setup debugging follow the steps below:
 
 ### If working with Anaconda: 
 1. Open Anaconda Prompt 
-2. Run `conda update python=<python_version>` where <python_version> => 3.7
+2. Run `conda install python=<python_version>` where <python_version> => 3.7
 3. Run `conda info` if you'd like to verify the version of Python is 3.7+
 4. Run `conda env list` to see the list of your environments/kernels
 5. Run `conda activate <env_name>` to activate the environment/kernel you'd like to use for debugging
