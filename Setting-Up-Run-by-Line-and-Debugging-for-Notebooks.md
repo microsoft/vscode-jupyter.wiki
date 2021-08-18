@@ -2,7 +2,7 @@
 * Python 3.7+ 
 * IPyKernel 6+
 
-To setup run by line and debugging follow the steps below: 
+To setup run by line and debugging, follow the steps below: 
 
 ### If working with Anaconda: 
 1. Open Anaconda Prompt 
