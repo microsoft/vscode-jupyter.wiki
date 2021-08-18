@@ -19,6 +19,6 @@ To setup run by line and debugging, follow the steps below:
 ### If working with Pip: 
 1. Download the latest version of Python from [Python.org](https://www.python.org/downloads/)
 1. In VS Code -> Terminal -> New Terminal 
-1. Run `pip install ipykernel==6.0.3`
+1. Run `pip install -U ipykernel`
 1. Run `pip list` if you'd like to verify the installation was correct and check that your ipykernel version is 6 or above 
 1. Open the command palette using `Ctrl + Shift + P` or `Cmd + Shift + P` and select `Developer: Reload Window`
