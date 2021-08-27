@@ -1,4 +1,5 @@
 ## The following is used for run by line and debugging notebooks in VS Code
+* VS Code v1.60+
 * Python 3.7+ 
 * IPyKernel 6+
 
