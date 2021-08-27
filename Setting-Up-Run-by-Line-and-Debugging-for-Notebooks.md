@@ -1,8 +1,8 @@
-## The following is used for run by line and debugging notebooks in VS Code:
+## The following is used for run by line and debugging notebooks in VS Code
 * Python 3.7+ 
 * IPyKernel 6+
 
-To setup run by line and debugging, follow the steps below: 
+To setup run by line and debugging, follow the steps below
 
 ### If working with Anaconda: 
 1. Open Anaconda Prompt 
@@ -16,7 +16,7 @@ To setup run by line and debugging, follow the steps below:
 
 **Repeat the steps above for all environments/kernels you'd like to use**
 
-### If working with Pip: 
+### If working with Pip
 1. Download the latest version of Python from [Python.org](https://www.python.org/downloads/)
 1. In VS Code -> Terminal -> New Terminal 
 1. Run `pip install -U ipykernel`
