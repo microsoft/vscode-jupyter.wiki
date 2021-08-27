@@ -4,7 +4,7 @@
 
 To setup run by line and debugging, follow the steps below
 
-### If working with Anaconda: 
+### If working with Anaconda
 1. Open Anaconda Prompt 
 1. Run `conda env list` to see the list of your environments/kernels
 1. Run `conda activate <env_name>` to activate the environment/kernel you'd like to use for debugging
