@@ -1,4 +1,4 @@
-## These components are required for run by line and debugging notebooks
+## These components are required for run by line and debugging in notebooks
 * VS Code v1.60+
 * Jupyter Extension v2021.9+
 * Python 3.7+ 
