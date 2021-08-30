@@ -14,3 +14,5 @@
 1. Ensure you're have Jupyter Extension v2021.9 or greater installed.
 1. Ensure that you're using a kernel based on Python 3.7 or greater.
 1. Ensure you've restarted VS Code after verifying the above.
+
+If all of the above are in order, please feel free to log a bug with further details. 
