@@ -1,9 +1,9 @@
-### If you're using Anaconda managed environments
+### If you're using Anaconda environments
 1. Open an Anaconda Prompt to your desired environment.
 1. Run `conda install ipykernel=6.2.0` to install the latest version of IPyKernel in your environment.
 1. Close and reopen VS Code. The `Developer: Reload Window` command works too.
 
-### If you're using Pip managed environments
+### If you're using Pip environments
 1. Open a Python terminal and activate your desired environment.
 1. Run `pip install -U ipykernel`
 1. Close and reopen VS Code. The `Developer: Reload Window` command works too.
