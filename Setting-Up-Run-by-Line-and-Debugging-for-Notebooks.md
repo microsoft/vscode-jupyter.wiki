@@ -1,5 +1,5 @@
 #### If you're using Anaconda environments
-1. Open an Anaconda Prompt to your desired notebook environment.
+1. Open an Anaconda prompt and activate your desired notebook environment.
 1. Run `conda install ipykernel=6.2.0` to install the latest version of IPyKernel in your environment.
 1. Close and reopen VS Code. The `Developer: Reload Window` command works too.
 
