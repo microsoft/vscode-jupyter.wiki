@@ -1,11 +1,11 @@
 #### If you're using Anaconda environments
 1. Use Anaconda Navigator or an Anaconda prompt to install ipykernel 6.2.0 into your desired notebook environment. 
-1. Close and reopen VS Code and your desired notebook. The `Developer: Reload Window` command works too.
+1. Close and reopen VS Code and your desired notebook. The `Developer: Reload Window` command works well for this.
 
 #### If you're using Pip environments
 1. Open a Python terminal and activate your desired notebook environment.
 1. Run `pip install -U ipykernel`
-1. Close and reopen VS Code. The `Developer: Reload Window` command works too.
+1. Close and reopen VS Code and your desired notebook. The `Developer: Reload Window` command works well for this.
 
 #### Troubleshooting
 1. Ensure that ipykernel version 6.0 or greater is installed in the environment you're using for your notebook.
