@@ -14,6 +14,6 @@
 1. Ensure that you're using a kernel based on Python 3.7 or greater.
 1. Ensure you've restarted VS Code after verifying all of the above.
 
-See more details in the [IPython documentation](https://ipython.readthedocs.io/en/stable/install/kernel_install.html)
+See more details in the [IPython documentation](https://ipython.readthedocs.io/en/stable/install/kernel_install.html).
 
 If you think ipykernel is installed correctly but are still having issues, please feel free to [log a bug](https://github.com/microsoft/vscode-jupyter/issues/new?assignees=&labels=bug&template=1_bug_report.md) with further details. 
