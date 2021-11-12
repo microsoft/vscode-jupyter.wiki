@@ -10,7 +10,11 @@ The Run by Line and Debugging features for Python notebooks requires ipykernel v
 1. Close and reopen VS Code and your desired notebook. The `Developer: Reload Window` command works well for this.
 
 ### Troubleshooting
-1. Ensure that ipykernel version 6.0.0 or greater is installed in the environment you're using for your notebook.
+1. Ensure that ipykernel version 6.0.0 or greater is installed in the environment you're using for your notebook. Execute the following code snippet to check:
+```python
+import ipykernel
+ipykernel.__version__
+```
 1. Ensure you're using VS Code v1.60 or greater.
 1. Ensure you're have Jupyter Extension v2021.9 or greater installed.
 1. Ensure that you're using a kernel based on Python 3.7 or greater.
