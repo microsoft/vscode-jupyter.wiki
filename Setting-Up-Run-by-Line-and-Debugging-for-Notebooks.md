@@ -1,5 +1,7 @@
+The Run by Line and Debugging features for Python notebooks requires ipykernel v6.0.0 or greater to be installed in the notebook's kernel.
+
 ### Anaconda
-1. Use Anaconda Navigator or an Anaconda prompt to install ipykernel 6.2.0 into your desired notebook environment. 
+1. Use Anaconda Navigator or an Anaconda prompt to install ipykernel into your desired notebook environment. 
 1. Close and reopen VS Code and your desired notebook. The `Developer: Reload Window` command works well for this.
 
 ### Pip
@@ -8,7 +10,7 @@
 1. Close and reopen VS Code and your desired notebook. The `Developer: Reload Window` command works well for this.
 
 ### Troubleshooting
-1. Ensure that ipykernel version 6.0 or greater is installed in the environment you're using for your notebook.
+1. Ensure that ipykernel version 6.0.0 or greater is installed in the environment you're using for your notebook.
 1. Ensure you're using VS Code v1.60 or greater.
 1. Ensure you're have Jupyter Extension v2021.9 or greater installed.
 1. Ensure that you're using a kernel based on Python 3.7 or greater.
