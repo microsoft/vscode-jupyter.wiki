@@ -39,7 +39,7 @@ code | example
 </details>
 
 
-## Ensure you've restarted VS Code after verifying all of the above.
+### Ensure you've restarted VS Code after verifying all of the above.
 
 See more details in the [IPython documentation](https://ipython.readthedocs.io/en/stable/install/kernel_install.html).
 
