@@ -11,7 +11,7 @@ The Run by Line and Debugging features for Python notebooks requires ipykernel v
 
 ### Troubleshooting
 <details>
-<summary> Ensure that ipykernel version 6.0.0 or greater is installed in the environment you're using for your notebook. Execute the following code snippet to check:</summary>
+<summary> Ensure that ipykernel version 6.0.0 or greater is installed in the environment you're using for your notebook.</summary>
  
 code | example
 -------|-------
