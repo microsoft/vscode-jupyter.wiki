@@ -11,3 +11,14 @@ When creating such files, please be mindful of how the python runtime loads modu
 Please consider renaming the module so that it doesn't conflict with built in modules, e.g. rename `random.py` to `random_.py` or `my_random.py` or other.
 
 For more information about Python modules, please see [Modules](https://docs.python.org/3/tutorial/modules.html) and [Importing Modules](https://docs.python.org/3/library/modules.html) 
+
+## Module not installed
+
+Python kernels can fail to start if some modules such as `pytprocess` `ipykernel`, `pyzmq`, etc are not installed.
+
+**Recommended solution**
+* Please consider installing the missing modules.
+* If they have already been installed, its possible it hasn't been installed correct, hence try the reinstall option as follows:
+    * `python -m pip install <xyz> -U --fore-reinstall`
+    * `conda install --name <environment name> --update-deps --force-reinstall` (if using Conda environments)
+
