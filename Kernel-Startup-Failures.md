@@ -1,4 +1,4 @@
-## Failure to start Kernel due to built in modules being overridden by user code
+## Built in modules overridden by user code
 
 Python kernels can fail to start if files such as `os.py` or `random.py` are created in the workspace folder.
 
