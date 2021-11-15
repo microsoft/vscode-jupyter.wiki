@@ -4,6 +4,8 @@
 * [Dll load failures](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#dll-load-failures)
 * [Errors with Win32api module](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#errors-with-win32api-module)
 * [Errors with pyzmq module](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#errors-with-pyzmq-module)
+* [Outdated version of IPython](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#outdated-version-of-ipython)
+* [Outdated version of IPyKernel](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#outdated-version-of-ipykernel)
 
 **Notes:**
 * All error information can be found in the Jupyter output panel accessed via the the command `Jupyter: View Outupt`.
@@ -82,3 +84,20 @@ Python kernels can fail to start due to errors related to the [pyzmq](https://py
 * If they have already been installed, its possible it hasn't been installed correct, hence try the reinstall option as follows:
     * `python -m pip install pyzmq -U --fore-reinstall`
     * `conda install -c anaconda pyzmq --name <environment name> --update-deps --force-reinstall` (if using Conda environments)
+
+
+## Outdated version of IPython
+
+Python kernels can fail to start due to the use of outdated versions of IPython.
+
+### Recommended solution
+
+* Please consider updating the `IPython` module to the latest version.
+
+## Outdated version of IPyKernel
+
+Python kernels can fail to start due to the use of outdated versions of IPyKernel.
+
+### Recommended solution
+
+* Please consider updating the `IPyKernel` module to the latest version.
