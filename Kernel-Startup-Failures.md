@@ -3,6 +3,7 @@
 * [Failure to import modules](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#failure-to-import-modules)
 * [Dll load failures](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#dll-load-failures)
 * [Errors with Win32api module](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#errors-with-win32api-module)
+* [Errors with pyzmq module](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#errors-with-pyzmq-module)
 
 **Notes:**
 * All error information can be found in the Jupyter output panel accessed via the the command `Jupyter: View Outupt`.
@@ -69,3 +70,15 @@ Python kernels can fail to start due to errors related to the Win32api module.
 * Based on the above links, installing `pywin32` using pip (`python -m pip install pywin32`) seems to have resolved this for some.
     * https://github.com/jupyter/notebook/issues/4980
     * https://stackoverflow.com/questions/58612306/how-to-fix-importerror-dll-load-failed-while-importing-win32api
+
+
+## Errors with pyzmq module
+
+Python kernels can fail to start due to errors related to the [pyzmq](https://pyzmq.readthedocs.io/en/latest/) module. This module is used by the Jupyter kernel for all communications using the [ZeroMQ](https://zeromq.org/) protocol.
+
+### Recommended solution
+
+* Please consider installing the `pyzmq` module.
+* If they have already been installed, its possible it hasn't been installed correct, hence try the reinstall option as follows:
+    * `python -m pip install pyzmq -U --fore-reinstall`
+    * `conda install -c anaconda pyzmq --name <environment name> --update-deps --force-reinstall` (if using Conda environments)
