@@ -5,7 +5,7 @@ Python too has built in modules such as `os` and `random`, thus when such files 
 Note, there are situations when users would want to overwrite such built in modules, however defining such a use case is beyond the scope of this WIKI.
 When creating such files, please be mindful of how the python runtime loads modules and how it can impact running of kernels.
 
-## Recommended solution
+### Recommended solution
 Please consider renaming the module so that it doesn't conflict with built in modules, e.g. rename `random.py` to `random_.py` or `my_random.py` or other.
 
 For more information about Python modules, please see [Modules](https://docs.python.org/3/tutorial/modules.html) and [Importing Modules](https://docs.python.org/3/library/modules.html) 
