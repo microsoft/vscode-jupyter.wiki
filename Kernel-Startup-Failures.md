@@ -1,11 +1,11 @@
-* [Built in modules overridden by user code](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#built-in-modules-overridden-by-user-code)
-* [Module not installed](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#module-not-installed)
-* [Failure to import modules](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#failure-to-import-modules)
-* [Dll load failures](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#dll-load-failures)
-* [Errors with Win32api module](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#errors-with-win32api-module)
-* [Errors with pyzmq module](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#errors-with-pyzmq-module)
-* [Outdated version of IPython](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#outdated-version-of-ipython)
-* [Outdated version of IPyKernel](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/_edit#outdated-version-of-ipykernel)
+* [Built in modules overridden by user code](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/#built-in-modules-overridden-by-user-code)
+* [Module not installed](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/#module-not-installed)
+* [Failure to import modules](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/#failure-to-import-modules)
+* [Dll load failures](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/#dll-load-failures)
+* [Errors with Win32api module](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/#errors-with-win32api-module)
+* [Errors with pyzmq module](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/#errors-with-pyzmq-module)
+* [Outdated version of IPython](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/#outdated-version-of-ipython)
+* [Outdated version of IPyKernel](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures/#outdated-version-of-ipykernel)
 
 **Notes:**
 * All error information can be found in the Jupyter output panel accessed via the the command `Jupyter: View Outupt`.
