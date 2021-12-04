@@ -4,5 +4,5 @@ Some of the interactive options do not work within in VS code.
 
 VS code supports two options
 
-- %matplotlib inline - This is the default and will render images as PNGs
-- %matplotlib widget - This generates an ipywidget that renders plots in a control. Multiple plots and zooming are supported. For more information see the [README](https://github.com/matplotlib/ipympl)
+- ```%matplotlib inline``` - This is the default and will render images as PNGs
+- ```%matplotlib widget``` - This generates an ipywidget that renders plots in a control. Multiple plots and zooming are supported. For more information see the [README](https://github.com/matplotlib/ipympl)
