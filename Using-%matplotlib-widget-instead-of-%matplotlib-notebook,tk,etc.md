@@ -2,4 +2,7 @@
 
 Some of the interactive options do not work within in VS code. 
 
-As of right now, the best option is to use ```%matplotlib widget```, which embeds an html based control into the VS code notebook.
+VS code supports two options
+
+- %matplotlib inline - This is the default and will render images as PNGs
+- %matplotlib widget - This generates an ipywidget that renders plots in a control. Multiple plots and zooming are supported. For more information see the [README](https://github.com/matplotlib/ipympl)
