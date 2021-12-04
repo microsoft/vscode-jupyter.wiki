@@ -1,6 +1,6 @@
-[Matplotlib](https://matplotlib.org/) supports specifying a [renderer](https://ipython.readthedocs.io/en/stable/interactive/magics.html#magic-matplotlib) in a notebook cell. Most of these implementations will shell out to an interactive window when plotting.
+[Matplotlib](https://matplotlib.org/) supports specifying a [backend](https://matplotlib.org/stable/users/explain/backends.html) for rendering matplotlib graphs through the use a ```%matplotlib <backend>``` line [magic](https://ipython.readthedocs.io/en/stable/interactive/magics.html#magic-matplotlib). Most of these implementations will shell out to an interactive window when plotting.
 
-Some of the interactive options do not work within in VS code. 
+Some of the backend options do not work within in VS code. 
 
 VS code supports two options
 
