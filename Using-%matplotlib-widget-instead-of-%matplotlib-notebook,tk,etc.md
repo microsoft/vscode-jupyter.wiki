@@ -9,7 +9,7 @@ VS code should work with these two options (has been thoroughly tested):
 
 ### Partially supported backends:
 
-VS code may sometimes work with these options (has been tried at least once):
+VS code may sometimes work with these options (has worked in some environments, but not others):
 
 - ```%matplotlib qt5```
 - ```%matplotlib agg```
