@@ -12,10 +12,15 @@ VS code should work with these two options (has been thoroughly tested):
 VS code may sometimes work with these options (has been tried at least once):
 
 - ```%matplotlib qt5```
+- ```%matplotlib agg```
+
 
 ### Unsupported backends (has been tried and fails/hangs):
 
 - ```%matplotlib tk```
 - ```%matplotlib notebook```
+- ```%matplotlib nbagg```
 - ```%matplotlib wx```
+- ```%matplotlib svg```
+- ```%matplotlib pdf```
 
