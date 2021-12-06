@@ -13,7 +13,9 @@ VS code may sometimes work with these options (has been tried at least once):
 
 - ```%matplotlib qt5```
 
-### Unsupported backends:
+### Unsupported backends (has been tried and fails/hangs):
 
 - ```%matplotlib tk```
 - ```%matplotlib notebook```
+- ```%matplotlib wx```
+
