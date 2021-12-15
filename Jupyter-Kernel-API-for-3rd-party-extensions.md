@@ -10,7 +10,14 @@ The API exposed provides the following functionalities:
 
 All of the types are exposed in the following [type definition file](https://github.com/microsoft/vscode-jupyter/blob/main/src/client/api/extension.d.ts)
 
-**Sample:**
+## Access to the API
+The API is currently available to all extension authors while debugging VS Code extensions. However extensions can only use this API in VS Code insiders, and must register with the Jupyter extension (by reaching out to us). This is only done so that we don't break 3rd party extensions when changing this API, hence we request all extension authors to register with us to work closely for a smoother experience for extension authors and end users.
+Currently the list of extensions (publishers) allowed to access this API is defined in here https://github.com/microsoft/vscode-jupyter/blob/main/src/client/api/apiAccessService.ts#L22 and the plan is to update this over time.
+
+Once the API is stable enough, we'll consider exposing for use in VS Code Stable.
+
+## Sample
+
 ```typescript
 import { extensions } from 'vscode';
 
