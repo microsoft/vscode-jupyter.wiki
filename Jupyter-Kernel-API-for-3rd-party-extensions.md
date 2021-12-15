@@ -8,7 +8,7 @@ The API exposed provides the following functionalities:
 * Ability to start a kernel
 * Ability to get an instance of the active kernel as [Kernel.IKernelConnection](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html) 
 
-All of the types are exposed in the following [type definition file](https://github.com/microsoft/vscode-jupyter/blob/insiderAPI/src/client/api/extension.d.ts)
+All of the types are exposed in the following [type definition file](https://github.com/microsoft/vscode-jupyter/blob/main/src/client/api/extension.d.ts)
 
 **Sample:**
 ```typescript
