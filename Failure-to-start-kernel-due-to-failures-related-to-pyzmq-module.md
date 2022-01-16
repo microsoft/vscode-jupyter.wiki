@@ -4,5 +4,5 @@ Python kernels can fail to start due to errors related to the [pyzmq](https://py
 
 * Please consider installing the `pyzmq` module.
 * If they have already been installed, its possible it hasn't been installed correct, hence try the reinstall option as follows:
-    * `python -m pip install ipykernel pyzmq -U --fore-reinstall`
+    * `python -m pip install ipykernel pyzmq -U --force-reinstall`
     * `conda install -c anaconda ipykernel pyzmq --name <environment name> --update-deps --force-reinstall` (if using Conda environments)
