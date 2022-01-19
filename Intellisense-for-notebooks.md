@@ -1,3 +1,9 @@
+# Table of Contents
+
+[Overview](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks#Intellisense-Overview)
+[Notebooks Architecture](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks#Intellisense-for-notebooks)
+
+
 # Intellisense Overview
 
 [Intellisense](https://code.visualstudio.com/docs/editor/intellisense) in VS code works by sending [LSP](https://microsoft.github.io/language-server-protocol/specifications/specification-current/) requests to a separate process (well in most cases, see [this](https://code.visualstudio.com/api/language-extensions/overview) for more info)
@@ -73,3 +79,29 @@ It is
 - translating the incoming cell position into a concat document
 - sending the request using the concat data
 - translating the results back into a cell uri
+
+# Kernel vs Interpreter
+
+When pylance starts up, it is passed an [interpreter](https://docs.python.org/3/tutorial/interpreter.html) that defines what [modules](https://docs.python.org/3/tutorial/modules.html) are installed. For example, in this example, pylance is running with my Python 3.10 environment which is missing scikit-learn:
+
+![image](https://user-images.githubusercontent.com/19672699/150232744-686a2e3c-8ccc-4316-8251-cb0a98b2a61e.png)
+
+For python files, this interpreter is determined in the bottom left of VS code:
+
+![image](https://user-images.githubusercontent.com/19672699/150232898-9ee571a7-b9cc-4edb-9a19-29339004c3e0.png)
+
+That interpreter is used by pylance to determine where it will find all of the modules it checks. So in this example, the window's 3.10 64 bit environment does not have the module 'scikit-learn'
+
+## Notebooks interpreter
+
+Notebooks don't have a 'global' interpreter, but rather a 'kernel' that is used to run the code. This kernel is almost always associated with a python interpreter.
+
+![image](https://user-images.githubusercontent.com/19672699/150233034-247d976d-cb80-4a15-ba91-8baccd5a232a.png)
+
+This interpreter is what we need to pass to pylance so it can find the correct modules.
+
+This complicates how pylance is started. 
+
+For a normal python file, this is how things are started:
+
+![image](https://user-images.githubusercontent.com/19672699/150233447-ba71c0c3-ac05-4529-a6d2-016159b21d19.png)
