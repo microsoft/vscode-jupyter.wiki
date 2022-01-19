@@ -12,7 +12,7 @@
 * [Extensibility](https://github.com/microsoft/vscode-jupyter/wiki/Extensibility-for-other-extensions)
 * [IPyWidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets)
     * [Settings](https://github.com/microsoft/vscode-jupyter/wiki/IPyWidget-Support-in-VS-Code-Python)
-* [Intellisense](https://github.com/microsoft/vscode-jupyter/wiki/intellisense)
+* [Intellisense](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks)
 * [Kernel exec & discovery](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Discovery-in-Extension)
 
 #### Features
