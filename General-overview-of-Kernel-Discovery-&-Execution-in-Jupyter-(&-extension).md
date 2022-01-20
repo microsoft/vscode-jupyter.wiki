@@ -1,7 +1,7 @@
-[Kernel Specs](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#kernel-specs)  
-[Finding/listing Kernelspecs](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#findinglisting-kernelspecs)  
-[Launching/Starting Kernels](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#launchingstarting-kernels)  
-[Jupyter Extension](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#jupyter-extension)  
+[Kernel Specs](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#kernel-specs)
+[Finding/listing Kernelspecs](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#findinglisting-kernelspecs)
+[Launching/Starting Kernels](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#launchingstarting-kernels)
+[Jupyter Extension](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#jupyter-extension)
 [Notes](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#notes)
 
 ## [Kernel Specs](https://jupyter-client.readthedocs.io/en/stable/kernels.html#kernel-specs)
@@ -54,7 +54,7 @@ Similarly if you had an environment named `PythonB`, then you'd have kernels in:
 
 By default you'll always find a `Python3` kernelspec under the above folder. This kernel spec merely launches the corresponding Python environment as a kernel.
 
-**Examples of such non-python kernels** 
+**Examples of such non-python kernels**
 * BeakerX has plenty (see here https://github.com/twosigma/beakerx)
     * Java, SQL, Scala, etc
 
@@ -69,17 +69,17 @@ The kernel is started using the APIs provided by the same package.
 **Note: This is very specific to the Jupyter extension**
 
 Assume a user does not have Jupyter installed, but has Python, but would like to run some code against the Python kernel.
-For such a situtation it isn't necessary to register a Python kernel at all, just to start a Python kernel.
+For such a situation it isn't necessary to register a Python kernel at all, just to start a Python kernel.
 In such situations we create the kernel specification but this isn't persisted on disc, when it comes to starting the kernel we start the Python process the same way as we start a reguler Python kernel which has a Kernelspec json on disc (mentioned earlier, to start a kernel all we need is the CLI to start a process, and we know how to start Python kernels, hence the JSON file doesn't need to exist on disc).
 
 **Exception:** There is one exception to this. In some rare cases we do persist the JSON file to disc and we install Jupyter on the users machine and get Jupyter application to start the kernel (just as we get remote Jupyter servers to start a kernel).
 
 ## Launching/Starting Kernels
-* Each kernel open 5 ports 
+* Each kernel open 5 ports
 * The CLI used to start a kernel is found in kernelspec.argv
 * Generally starting the process using the argv is sufficient.
 * Python kernels, such as those belonging to a Conda environment must be started by first activating the conda environment.
-    * Assumne we have a kernel named `Python3` under a Conda environment with the argv as `['python', '-m', 'ipykernel_launcher', ....`
+    * Assume we have a kernel named `Python3` under a Conda environment with the argv as `['python', '-m', 'ipykernel_launcher', ....`
     * This should be started by first activating the conda environment & then starting that kernel within the context of that conda environment.
     * I.e. activate conda environment, then scrape the environment variables for the process. Next start the kernel using those environment variables.
     * This is required so that the Python kernel will inherit the same environment variables available when you launch python after activating the conda environment.
@@ -87,7 +87,7 @@ In such situations we create the kernel specification but this isn't persisted o
     * Summary - For Conda environments, we must first activate the conda environment before launching the kernel.
 * Some non-python kernels such as `Java` kernel from [beakerx](https://github.com/twosigma/beakerx) are located within the Python environment
     * The argv for the java kernel is `['java', '-cp', ...]`
-    * If we attempt to run this, it will not work, as the `java` executable is not in a globally accessibel location.
+    * If we attempt to run this, it will not work, as the `java` executable is not in a globally accessible location.
     * When installing this kernel, the `java` executable is stored in the `Conda Environment`.
     * To get to this path, the conda environment needs to be activated.
     * Hence running non-python kernels created in a Conda Environment also require activation of the Conda environment.
@@ -104,22 +104,22 @@ In such situations we create the kernel specification but this isn't persisted o
   * Python extension has the know-how to locate interpreters
 * Step 3 - In Jupyter, iterate through each interpreter and look for kernel specs in `<interpreter>/share/jupyter/kernels`
   * List each of these kernels, but also keep track of their association
-* Step 4 - List all Python interpreters as a kernel 
+* Step 4 - List all Python interpreters as a kernel
   * This allows users to view Python environments as kernels and run code against them as though they were Jupyter kernels.
 
 #### How does Juptyer extension start a kernel
 * If starting a global (non-python) kernel spec, then start it using the CLI as defined in `argv` of the kernelspec
-* If starting a Python kernel spec 
+* If starting a Python kernel spec
   * Then launch the python executable using the `argv` defined in the kernelspec
   * (this is almost identical to how we start non-python kernels)
 * If starting a non-Python kernel spec owned by a Python environment (such as a Conda env)
-  * Then launch the python executabled that owns this kernel spec (e.g. Beakerx java kernel that belongs to a Conda environment)
+  * Then launch the python executable that owns this kernel spec (e.g. Beakerx java kernel that belongs to a Conda environment)
   * Scrap the environment variables of this process (this code is in Python extesnion)
   * Launch the using the CLI as defined in `argv` of the kernelspec, but with the env variables extracted earlier
   * This above process replicates the user:
     * Opening a terminal
     * Activating the Python env in the terminal
-    * Running the non-python kernel (at this point terminal has the activated Python env variables loadeded)
+    * Running the non-python kernel (at this point terminal has the activated Python env variables loaded)
 
 ## Notes:
 * Python Environments
@@ -131,10 +131,10 @@ What is important is the fact that packages installed in PythonA will not be ava
 I.e. its similar to node.js, you can have separate `node_modules` folders. However in Python, (generally) these `node_module` folders sit right inside the individual environment.
 
 * Jupyter
-Jupyter is a pthon package, installed into a Python environment.
-You can have multiple python environments, PythonA, PythonB, Conda Environment A, Conda Envioronment B, etc..
+Jupyter is a python package, installed into a Python environment.
+You can have multiple python environments, PythonA, PythonB, Conda Environment A, Conda Environment B, etc..
 
 * IPyKernel
-This is the Python package that supports the kernel protocol and is installed into a Python environment. 
+This is the Python package that supports the kernel protocol and is installed into a Python environment.
 I.e. to launch a Python process as a kernel, this package is required.
 All we need to do is run this package in the python environment at let that handle the event loop, its similar to launching a language server or the like for VS Code.
