@@ -17,10 +17,10 @@ The runtime and the kernel language need not be the same. E.g. you can build a k
 Thus you can have a kernel that requires python, but runs Powershell in the notebook cells. Similarly there are other kernels written in Python that support non-python.
 
 ## Finding/listing Kernelspecs
-* Global Kernelspecs
-* Python Environment specific Kernelspecs
-* Remote Kernel specs
-* Listing Python Environments as Kernels
+* [Global Kernelspecs](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Discovery-in-Extension#1-global-kernelspecs)
+* [Python Environment specific Kernelspecs](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Discovery-in-Extension#2-python-environment-specific-kernelspecs)
+* [Remote Kernel specs](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Discovery-in-Extension#3-remote-kernel-specs)
+* [Listing Python Environments as Kernels](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Discovery-in-Extension#4-listing-python-environments-as-kernels)
 
 ### 1. Global Kernelspecs
 They are located in specific folders (see here https://jupyter-client.readthedocs.io/en/stable/kernels.html#kernel-specs).
