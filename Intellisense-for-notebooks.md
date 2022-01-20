@@ -9,7 +9,7 @@
 - [How does concatenation actually work](##How-does-concatenation-actually-work)
 
 [Finding modules](#Finding-modules)
-- [Notebooks interpreter](#Notebooks-interpreter)
+- [Notebooks complication](#Notebooks-complication)
 - [Document Selectors and Documents](#Document-Selectors-and-Documents)
 - [Middleware](#Middleware)
 - - [Actual implementation](#Actual-implementation)
@@ -102,7 +102,7 @@ For python files, this interpreter is set at the bottom left of VS code:
 
 That interpreter is used by pylance to determine where it will find all of the modules it checks. So in this example, the window's 3.10 64 bit environment does not have the module 'scikit-learn'
 
-## Notebooks interpreter
+## Notebooks complication
 
 Notebooks don't have a 'global' interpreter, but rather a 'kernel' that is used to run the code. This kernel is almost always associated with a python interpreter.
 
