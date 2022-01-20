@@ -8,7 +8,7 @@
    
 - [How does concatenation actually work](##How-does-concatenation-actually-work)
 
-[Kernel vs Interpreter](#Kernel-vs-Interpreter)
+[Finding modules](#Finding-modules)
 - [Notebooks interpreter](#Notebooks-interpreter)
 - [Document Selectors and Documents](#Document-Selectors-and-Documents)
 - [Middleware](#Middleware)
@@ -90,7 +90,7 @@ It is
 - sending the request using the concat data
 - translating the results back into a cell uri
 
-# Kernel vs Interpreter
+# Finding modules
 
 When pylance starts up, it is passed an [interpreter](https://docs.python.org/3/tutorial/interpreter.html) that defines what [modules](https://docs.python.org/3/tutorial/modules.html) are installed. In this example, pylance is running with a Python 3.10 environment that is missing scikit-learn:
 
