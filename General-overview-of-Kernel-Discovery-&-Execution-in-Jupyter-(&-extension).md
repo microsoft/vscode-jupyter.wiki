@@ -4,6 +4,8 @@
 [Jupyter Extension](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#jupyter-extension)
 [Notes](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#notes)
 
+[Terminogy](https://github.com/microsoft/vscode-jupyter/wiki/Terminology) used.
+
 ## [Kernel Specs](https://jupyter-client.readthedocs.io/en/stable/kernels.html#kernel-specs)
 Contains information used to start a kernel process. Here's a sample kernel spec file:
 ```json
@@ -121,20 +123,3 @@ In such situations we create the kernel specification but this isn't persisted o
     * Activating the Python env in the terminal
     * Running the non-python kernel (at this point terminal has the activated Python env variables loaded)
 
-## Notes:
-* Python Environments
-
-Python packages are stored in multiple locations, generally stored in a directory under the Python enviornment.
-E.g. if you have an Python environment named `PythonA`, you'll have your python pakcages stored in `<PythonA Environment Directory/libs/...>`. The exact folder structure isn't relevant.
-What is important is the fact that packages installed in PythonA will not be available in PythonB (note its possible to install them globally as well).
-
-I.e. its similar to node.js, you can have separate `node_modules` folders. However in Python, (generally) these `node_module` folders sit right inside the individual environment.
-
-* Jupyter
-Jupyter is a python package, installed into a Python environment.
-You can have multiple python environments, PythonA, PythonB, Conda Environment A, Conda Environment B, etc..
-
-* IPyKernel
-This is the Python package that supports the kernel protocol and is installed into a Python environment.
-I.e. to launch a Python process as a kernel, this package is required.
-All we need to do is run this package in the python environment at let that handle the event loop, its similar to launching a language server or the like for VS Code.
