@@ -120,6 +120,8 @@ For a notebook, we can't use the global interpreter, but rather we start a pylan
 
 ![image](https://user-images.githubusercontent.com/19672699/150237363-d3700808-7acb-48ca-829e-81e6c69ff40c.png)
 
+This is necessary because each pylance needs to have a separate 'interpreter' to use to search for modules.
+
 This means there are now 4 pylance servers running. 
 - 1 for the python extension to handle python files
 - 3 for each notebook that is opened with a different kernel
