@@ -14,6 +14,7 @@
 - [Middleware](#Middleware)
 - - [Actual implementation](#Actual-implementation)
 
+[Future changes](#Future-changes)
 # Intellisense Overview
 
 [Intellisense](https://code.visualstudio.com/docs/editor/intellisense) in VS code works by sending [LSP](https://microsoft.github.io/language-server-protocol/specifications/specification-current/) requests to a separate process (well in most cases, see [this](https://code.visualstudio.com/api/language-extensions/overview) for more info)
@@ -160,3 +161,9 @@ The middleware that makes these decisions can be found
 - [Here](https://github.com/microsoft/vscode-jupyter-lsp-middleware/blob/241b7b225877c658171d29f4b58966823e7f9fd6/src/node/pylanceMiddlewareAddon.ts#L107) for jupyter
 
 Jupyter's mutliplexing code for picking which pylance server to be run can be found [here](https://github.com/microsoft/vscode-jupyter/blob/d712c974bbc49d4c65790c8d24a65994bd5e8173/src/client/datascience/notebook/intellisense/intellisenseProvider.ts#L25).
+
+# Future changes
+
+Having 4 pylance servers running at the same time is rather redundant and a waste of CPU so we'd like to eliminate this need. In order to do that, Pylance would have to support a custom message indicating that certain URIs have different interpreters. 
+
+If that were to happen, we wouldn't need any middleware layers at all. Pylance would just handle all requests for all python files, and the jupyter extension would just need to pass a message indicating certain cells use a different interpreter.
