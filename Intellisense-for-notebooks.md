@@ -9,10 +9,10 @@
 - [How does concatenation actually work](##How-does-concatenation-actually-work)
 
 [Kernel vs Interpreter](#Kernel-vs-Interpreter)
-- [Notebooks interpreter](##Notebooks-interpreter)
-- [Document Selectors and Documents](##Document-Selectors-and-Documents)
-- [Middleware](##Middleware)
-- - [Actual implementation](###Actual-implementation)
+- [Notebooks interpreter](#Notebooks-interpreter)
+- [Document Selectors and Documents](#Document-Selectors-and-Documents)
+- [Middleware](#Middleware)
+- - [Actual implementation](#Actual-implementation)
 
 # Intellisense Overview
 
