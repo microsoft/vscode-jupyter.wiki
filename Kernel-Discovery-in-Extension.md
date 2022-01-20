@@ -16,7 +16,11 @@ But that doesn't mean a kernel cannot support multiple langauges.
 The runtime and the kernel language need not be the same. E.g. you can build a kernel that supports powershell in [.NET](https://github.com/dotnet/interactive) as well as [Python](https://github.com/vors/jupyter-powershell).
 Thus you can have a kernel that requires python, but runs Powershell in the notebook cells. Similarly there are other kernels written in Python that support non-python.
 
-## Finding Kernelspecs
+## Finding/listing Kernelspecs
+* Global Kernelspecs
+* Python Environment specific Kernelspecs
+* Remote Kernel specs
+* Listing Python Environments as Kernels
 
 ### 1. Global Kernelspecs
 They are located in specific folders (see here https://jupyter-client.readthedocs.io/en/stable/kernels.html#kernel-specs).
@@ -32,7 +36,7 @@ Here's the sample kernelspec
 }
 ```
 
-Thus, regsitering kernels with Jupyter is super easy and jupyter looks for kernels on the file system in very specific locations.
+Thus, registering kernels with Jupyter is super easy and jupyter looks for kernels on the file system in very specific locations.
 
 ### 2. Python Environment specific Kernelspecs
 
@@ -48,6 +52,20 @@ By default you'll always find a `Python3` kernelspec under the above folder. Thi
 * BeakerX has plenty (see here https://github.com/twosigma/beakerx)
     * Java, SQL, Scala, etc
 
+### 3. Remote Kernel specs
+
+When connecting to a remote Jupyter server, we can start kernels on the remote server by using the kernel specs available on the remote machine.
+This is done via the [Jupyter Lab API](https://jupyterlab.readthedocs.io/en/stable/api/modules/services.html) exposed by the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) package.
+
+The kernel is started using the APIs provided by the same package.
+
+### 4. Listing Python Environments as Kernels
+
+Assume a user does not have Jupyter installed, but has Python, but would like to run some code against the Python kernel.
+For such a situtation it isn't necessary to register a Python kernel at all, just to start a Python kernel.
+In such situations we create the kernel specification but this isn't persisted on disc, when it comes to starting the kernel we start the Python process the same way as we start a reguler Python kernel which has a Kernelspec json on disc (mentioned earlier, to start a kernel all we need is the CLI to start a process, and we know how to start Python kernels, hence the JSON file doesn't need to exist on disc).
+
+**Exception:** There is one exception to this. In some rare cases we do persist the JSON file to disc and we install Jupyter on the users machine and get Jupyter application to start the kernel (just as we get remote Jupyter servers to start a kernel).
 
 ## Running Kernels
 * Earch kernel open 5 ports 
