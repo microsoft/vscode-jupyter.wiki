@@ -5,7 +5,14 @@
 [Notebooks Architecture](#Intellisense-for-notebooks)
 
 [Concatentation of the notebook cells](#Concatentation-of-the-notebook-cells)
+   
+- [How does concatenation actually work](##How-does-concatenation-actually-work)
 
+[Kernel vs Interpreter](#Kernel-vs-Interpreter)
+- [Notebooks interpreter](##Notebooks-interpreter)
+- [Document Selectors and Documents](##Document-Selectors-and-Documents)
+- [Middleware](##Middleware)
+- - [Actual implementation](###Actual-implementation)
 
 # Intellisense Overview
 
@@ -85,11 +92,11 @@ It is
 
 # Kernel vs Interpreter
 
-When pylance starts up, it is passed an [interpreter](https://docs.python.org/3/tutorial/interpreter.html) that defines what [modules](https://docs.python.org/3/tutorial/modules.html) are installed. For example, in this example, pylance is running with my Python 3.10 environment which is missing scikit-learn:
+When pylance starts up, it is passed an [interpreter](https://docs.python.org/3/tutorial/interpreter.html) that defines what [modules](https://docs.python.org/3/tutorial/modules.html) are installed. In this example, pylance is running with a Python 3.10 environment that is missing scikit-learn:
 
 ![image](https://user-images.githubusercontent.com/19672699/150232744-686a2e3c-8ccc-4316-8251-cb0a98b2a61e.png)
 
-For python files, this interpreter is determined in the bottom left of VS code:
+For python files, this interpreter is set at the bottom left of VS code:
 
 ![image](https://user-images.githubusercontent.com/19672699/150232898-9ee571a7-b9cc-4edb-9a19-29339004c3e0.png)
 
