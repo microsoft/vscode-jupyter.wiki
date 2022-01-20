@@ -1,7 +1,10 @@
 # Table of Contents
 
-[Overview](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks#Intellisense-Overview)
-[Notebooks Architecture](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks#Intellisense-for-notebooks)
+[Overview](#Intellisense-Overview)
+
+[Notebooks Architecture](#Intellisense-for-notebooks)
+
+[Concatentation of the notebook cells](#Concatentation-of-the-notebook-cells)
 
 
 # Intellisense Overview
@@ -105,3 +108,46 @@ This complicates how pylance is started.
 For a normal python file, this is how things are started:
 
 ![image](https://user-images.githubusercontent.com/19672699/150233447-ba71c0c3-ac05-4529-a6d2-016159b21d19.png)
+
+For a notebook, we can't use the global interpreter, but rather we start a pylance server per kernel in use:
+
+![image](https://user-images.githubusercontent.com/19672699/150237363-d3700808-7acb-48ca-829e-81e6c69ff40c.png)
+
+This means there are now 4 pylance servers running. 
+- 1 for the python extension to handle python files
+- 3 for each notebook that is opened with a different kernel
+
+## Document Selectors and Documents
+
+Having multiple language servers running would usually mean each server was assigned to a specific [document selector](https://code.visualstudio.com/api/references/document-selector), otherwise you'd end up with duplicate results for say hover or completion.
+
+However that's not the case. That's because of limitations in how selectors are specified. 
+
+- The can specify a scheme, a language, or a pattern match
+- They cannot run logic (they're static)
+- They cannot exclude things
+
+The python extension's selector is basically ```"language": "python"``` and the jupyter extension's selector is basically ```"scheme":"vscode-notebook-cell"```, then how do we resolve the duplicates?
+
+Both extensions use something called [middleware](https://github.com/microsoft/vscode-languageserver-node/blob/131e85da4545ef68f6b491373a3fa7b4951d9533/client/src/common/client.ts#L604).
+
+## Middleware
+
+The [VS Code language client](https://github.com/microsoft/vscode-languageserver-node) npm module is a library for talking to LSP enabled language servers. Both the Python Extension and the Jupyter extension use it in order to send messages to pylance. The library allows for the creation of a 'Middleware' object that can listen to any LSP request before it is sent to the server.
+
+This provides an opportunity to filter messages based on the outbound document URI. Meaning we can eliminate duplicates in the example above.
+
+- Python extension lets all non notebook requests go through normally and swallows notebook requests (handling the negative case that selectors can't handle)
+- Jupyter extension has one middleware started per kernel. Each middleware piece swallows all requests not notebook related and checks if the request matches the kernel on a server. (handling the 'function' check for a selector)
+
+This diagram shows a request for a specific notebook cell:
+
+![image](https://user-images.githubusercontent.com/19672699/150238168-5a6ed2dc-8d6f-4dc2-ad39-312420f60131.png)
+
+### Actual implementation
+
+The middleware that makes these decisions can be found 
+- [Here](https://github.com/microsoft/vscode-jupyter-lsp-middleware/blob/241b7b225877c658171d29f4b58966823e7f9fd6/src/node/hidingMiddlewareAddon.ts#L92) for python
+- [Here](https://github.com/microsoft/vscode-jupyter-lsp-middleware/blob/241b7b225877c658171d29f4b58966823e7f9fd6/src/node/pylanceMiddlewareAddon.ts#L107) for jupyter
+
+Jupyter's mutliplexing code for picking which pylance server to be run can be found [here](https://github.com/microsoft/vscode-jupyter/blob/d712c974bbc49d4c65790c8d24a65994bd5e8173/src/client/datascience/notebook/intellisense/intellisenseProvider.ts#L25).
