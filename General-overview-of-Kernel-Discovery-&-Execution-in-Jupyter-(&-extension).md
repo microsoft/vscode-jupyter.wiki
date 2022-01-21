@@ -79,6 +79,7 @@ In such situations we create the kernel specification but this isn't persisted o
 **Exception:** There is one exception to this. In some rare cases we do persist the JSON file to disc and we install Jupyter on the users machine and get Jupyter application to start the kernel (just as we get remote Jupyter servers to start a kernel).
 
 ## Launching/Starting Kernels
+
 * Each kernel open 5 ports
 * The CLI used to start a kernel is found in the argv of the kernelspec
 * Generally starting the process using the argv is sufficient.
@@ -98,9 +99,6 @@ In such situations we create the kernel specification but this isn't persisted o
 * Remote kernels are started using the [Jupyter Lab API](https://jupyterlab.readthedocs.io/en/stable/api/modules/services.html) exposed by the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) package.
 
 ## Jupyter Extension
-* List all global kernelspecs
-* List all Python environments as kernels (so user can just run those)
-  * List kernelspecs under each Python environment as kernels as well
 
 #### How does Juptyer extension search for kernels
 * Step 1 - List all global kernel specs
