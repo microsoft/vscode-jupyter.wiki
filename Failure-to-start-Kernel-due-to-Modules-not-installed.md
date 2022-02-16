@@ -1,4 +1,4 @@
-Python kernels can fail to start if some modules such as `pytprocess` `ipykernel`, `pyzmq`, etc are not installed.
+Python kernels can fail to start if some modules such as [ptyprocess](https://pypi.org/project/ptyprocess/), [ipykernel](https://pypi.org/project/ipykernel/), [pyzmq](https://pypi.org/project/pyzmq/), etc are not installed.
 
 ### Recommended solution
 * Please consider installing the missing modules.
