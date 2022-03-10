@@ -67,7 +67,7 @@ Please up-vote these issues to help us prioritize getting these addressed.
 * Kernel crashes when running some code
     * Verify you do not have any python files that could potentially override built-in modules such as `os.py`, `random.py`, `email.py`, and the like.
     * Verify the kernel does not always crash, and only crashes when running a specific cell or using a specific kernel. This helps narrow down the issue to a specific package or environment.
-    * It has been observed that some packages if incorrectly installed or found to be outdated, can result in the kernel crashing.
+    * It has been observed that some packages (such as `tensorflow`) if incorrectly installed or found to be outdated, can result in the kernel crashing.
     * Please verify the same code runs successfully in Jupyter Notebooks or Jupyter Lab. If it fails there too, please consider updating the packages to the latest versions or filing an issue against the corresponding repo or the like.
     * Review the output in the `Jupyter` output panel to understand why the kernel may have crashed. The logs generally point to a Python package that caused the kernel to crash.
 * [Built in modules overridden by user code](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-Kernel-due-to-built-in-modules-being-overridden-by-user-code)
