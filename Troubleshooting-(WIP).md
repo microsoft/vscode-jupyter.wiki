@@ -5,18 +5,15 @@ https://github.com/microsoft/vscode-jupyter/wiki/FAQ---(Frequently-Asked-Questio
 
 ## What to do when things don't work as expected?
 We're sorry you're having trouble and looking for a solution here. Here are a few tips to get you unblocked:
-* Try switching to the [pre-release](https://code.visualstudio.com/updates/v1_63#_pre-release-extensions) version of the Jupyter extension.
-Its possible the issue has already been resolved in the development branch of the extension. Such fixes are available in the pre-release version of the extension (which gets published almost on a daily basis).
-* Verify the same issue does not exist in Jupyter Notebook or Jupyter Lab.
-If the same problem exists in either one, then its most likely and environmental issue or the like.
-You might want to review the environment or the packages used, and file an issue on the appropriate repo or the like.
+* The issue may have already been fixed, try the [pre-release](https://code.visualstudio.com/updates/v1_63#_pre-release-extensions) version of the Jupyter extension.
+* Verify the issue does not exist in Jupyter Notebook/Lab.
+If it does, then please review the environment or the packages used, and file an issue on the appropriate repo or the like.
 * Try updating the packages to the latest version.
-Some times, some Python packages may be outdated. It might not be easy to determine the out dated package, hence might be easier to simply create a new environment (virtual environment or a Conda environment) and try again.
-* If you are running into problems with importing packages or kernel issues due to some packages, consider using `conda install` over pip.
+If this isn't possible try creating a new environment (virtual environment or a Conda environment) and try again.
+* Consider using `conda` when installing ML/AI specific packages.
 Based on our experience we've found `Conda Environments` to be one of the most reliable ways to get Python packages installed.
-Also, please do not mix and match `pip` install with `conda install` when using `conda environments`.
-* Please review some of the below sections to try and get the issue addressed.
-* If all else fails, please do file an issue on the repo and we'd be happy to help you get unblocked.
+* Please review some of the below sections to try and get the issue resolved.
+* If all else fails, please do file an issue and we'd be happy to help you get unblocked.
 
 ## Cannot find my kernel
 
