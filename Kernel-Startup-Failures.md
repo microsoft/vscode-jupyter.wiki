@@ -7,9 +7,18 @@
 * [Outdated version of IPython](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPython-module)
 * [Outdated version of IPyKernel](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPyKernel-module)
 * [Failure to start kernel due to missing package pip](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-missing-package-pip)
+* [Failure to start kernel when using Conda Environments](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-when-using-Conda-Environments)
+
 
 **Notes:**
 * All error information can be found in the Jupyter output panel accessed via the the command `Jupyter: View Outupt`.
 * When installing packages always consider using `%pip install` instead of `!pip install` in the cells. 
 * When installing packages into conda environments consider using `%conda install` instead of `!conda install` in the cells.
 * Always activate the terminal with the environment associated with the Kernel.
+
+**Known issues**  
+Please up-vote these issues to help us prioritize getting these addressed.  
+* A full list of all known issues can be found [here](https://github.com/microsoft/vscode-jupyter/issues).  
+* The `OCAML` kernel does not work  ([#8897](https://github.com/microsoft/vscode-jupyter/issues/8897))
+* Kernels using `32-bit` Python environments installed via `conda` does not work ([#9134](https://github.com/microsoft/vscode-jupyter/issues/9134))
+* `xeus` Python kernel is currently not supported (hence hidden) ([#5469](https://github.com/microsoft/vscode-jupyter/issues/5469))
