@@ -11,6 +11,7 @@ If it does, then please review the environment or the packages used, and file an
 If this isn't possible try creating a new environment (virtual environment or a Conda environment) and try again.
 * Consider using `conda` when installing ML/AI specific packages.
 Based on our experience we've found `Conda Environments` to be one of the most reliable ways to get Python packages installed.
+* Verify you are not using an outdated/unsupported version of Python (see here https://endoflife.date/python)
 * Please review some of the below sections to try and get the issue resolved.
 * If all else fails, please do file an issue and we'd be happy to help you get unblocked.
 
@@ -24,7 +25,7 @@ Based on our experience we've found `Conda Environments` to be one of the most r
 
 
 
-## Cannot start a kernel (or cannot run a single cell)
+## Cannot start a kernel (cannot run a single cell)
 
 * [IPyKernel and other dependencies are not installed](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-and-other-dependencies-are-not-installed)
 * [Outdated version of IPython](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPython-module)
