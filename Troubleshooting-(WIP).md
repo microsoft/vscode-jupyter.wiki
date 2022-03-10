@@ -40,6 +40,7 @@ Based on our experience we've found `Conda Environments` to be one of the most r
 * [Dll load failures](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-in-loading-Dlls)
 * [Errors with Win32api module](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-win32api-module)
 * [Errors with pyzmq module](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-pyzmq-module)
+* [Kernels fail to start as ports are blocked](https://github.com/microsoft/vscode-jupyter/wiki/Kernels-fail-to-start-as-ports-are-blocked)
 
 ### Known issues
 For a full list of all known issues, please see the list of [issues here](https://github.com/microsoft/vscode-jupyter/issues).  
@@ -51,6 +52,7 @@ Please up-vote these issues to help us prioritize getting these addressed.
 
 
 ## Cannot connect to a remote kernel
+* Verify 
 
 ## General execution failures
 * Python packages do not load
