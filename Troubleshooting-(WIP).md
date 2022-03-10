@@ -1,7 +1,6 @@
 TODO:
 * Review 
 https://github.com/microsoft/vscode-jupyter/wiki/FAQ---(Frequently-Asked-Questions)
-* https://github.com/microsoft/vscode-jupyter/wiki/Troubleshooting-Jupyter-issues-in-the-Python-Interactive-Window-or-Notebook-Editor
 
 ## What to do when things don't work as expected?
 We're sorry you're having trouble and looking for a solution here. Here are a few tips to get you unblocked:
