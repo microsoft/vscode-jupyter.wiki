@@ -3,7 +3,9 @@ TODO:
 https://github.com/microsoft/vscode-jupyter/wiki/FAQ---(Frequently-Asked-Questions)
 
 ## What to do when things don't work as expected?
-We're sorry you're having trouble and looking for a solution here. Here are a few tips to get you unblocked:
+We're sorry you're having trouble and looking for a solution here. Jupyter is a vast ecosystem, and getting things working in Jupyter can be challenging primarily due to the number of libraries, tools, frameworks involved. That being said sometimes its as simple as merely installing a missing package.
+This document tries to help users get unblocked when running into issues.  
+Hopefully the following simple checklist would suffice:
 * Verify you are on the latest version of VS Code and Jupyter extension.
 * The issue may have already been fixed, try the [pre-release](https://code.visualstudio.com/updates/v1_63#_pre-release-extensions) version of the Jupyter extension.
 * Verify the issue does not exist in Jupyter Notebook/Lab.
@@ -14,7 +16,9 @@ If this isn't possible try creating a new environment (virtual environment or a 
 Based on our experience we've found `Conda Environments` to be one of the most reliable ways to get Python packages installed.
 * Verify you are not using an outdated/unsupported version of Python (see here https://endoflife.date/python)
 * Please review some of the below sections to try and get the issue resolved.
-* If all else fails, please do file an issue and we'd be happy to help you get unblocked.
+
+
+If all else fails, please do file an issue and we'd be happy to help you get unblocked.
 
 ## Cannot find my kernel
 
