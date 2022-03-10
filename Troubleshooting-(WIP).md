@@ -4,6 +4,7 @@ https://github.com/microsoft/vscode-jupyter/wiki/FAQ---(Frequently-Asked-Questio
 
 ## What to do when things don't work as expected?
 We're sorry you're having trouble and looking for a solution here. Here are a few tips to get you unblocked:
+* Verify you are on the latest version of VS Code and Jupyter extension.
 * The issue may have already been fixed, try the [pre-release](https://code.visualstudio.com/updates/v1_63#_pre-release-extensions) version of the Jupyter extension.
 * Verify the issue does not exist in Jupyter Notebook/Lab.
 If it does, then please review the environment or the packages used, and file an issue on the appropriate repo or the like.
