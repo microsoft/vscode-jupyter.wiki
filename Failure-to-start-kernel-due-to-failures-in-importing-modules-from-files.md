@@ -7,5 +7,9 @@ Sometimes, user code such as `os.py` or `random.py` could also prevent the kerne
     * See here for more info [Failure to start Kernel due to built in modules being overridden by user code](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-Kernel-due-to-built-in-modules-being-overridden-by-user-code)
 * Please consider installing the modules that could not be imported.
 * If they have already been installed, its possible it hasn't been installed correct, hence try the reinstall option as follows:
-    * `python -m pip install <xyz> -U --fore-reinstall`
-    * `conda install --name <environment name> --update-deps --force-reinstall` (if using Conda environments)
+```shell
+# if using a non-conda environment
+python -m pip install <xyz> -U --fore-reinstall
+# If using a conda environment
+conda install --name <environment name> --update-deps --force-reinstall
+```
