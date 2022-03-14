@@ -8,14 +8,14 @@ TODO:
 We're sorry you're having trouble and looking for a solution here. 
 This document tries to help users get unblocked when running into issues.  
 Hopefully the following simple checklist would suffice:
-* Verify you are on the latest version of VS Code and Jupyter extension.
+* [Verify you are on the latest version of VS Code and Jupyter extension.](https://github.com/microsoft/vscode-jupyter/wiki/Verify-you-are-on-the-latest-version-of-VS-Code-and-Jupyter-extension)
 * The issue may have already been fixed, please consider trying the [pre-release](https://code.visualstudio.com/updates/v1_63#_pre-release-extensions) version of the Jupyter extension.
 * Try updating the packages to the latest version.
 If this isn't possible try creating a new environment (virtual environment or a Conda environment) and try again.
 * Verify you are not using an outdated/unsupported version of Python (see here https://endoflife.date/python)
 * Please review some of the below sections to try and get the issue resolved.
 
-If all else fails, consider Ask question on the discussion channel or file an issue and we'd be happy to help you get unblocked. (link)
+If all else fails, consider Ask [question on the discussion channel](https://github.com/microsoft/vscode-jupyter/discussions/new) or [file an issue](https://github.com/microsoft/vscode-jupyter/issues/new/choose) and we'd be happy to help you get unblocked.
 
 ## Cannot find my kernel
 
