@@ -26,32 +26,25 @@ If all else fails, consider Ask [question on the discussion channel](https://git
 
 
 ## Cannot start a kernel (cannot run a single cell)
-
-* [IPyKernel and other dependencies are not installed](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-and-other-dependencies-are-not-installed)
-* [Module not installed](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-Kernel-due-to-Modules-not-installed)
-* [Failure to import modules](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-in-importing-modules)
-* [Dll load failures](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-in-loading-Dlls)
-* [Errors with Win32api module](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-win32api-module)
-* [Errors with pyzmq module](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-pyzmq-module)
-* [Outdated version of IPython](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPython-module)
-* [Failure to start kernel when using Conda Environments](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-when-using-Conda-Environments)
+* [Running cells with 'Python 3.8.12 ('.venvClean': venv)' requires ipykernel package](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-and-other-dependencies-are-not-installed)
+* [The kernel failed to start due to an error with the Win32api module. Consider (re) installing this module.](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-win32api-module)
+* [The kernel failed to start as the dll 'xyz' could not be loaded.](https://aka.ms/kernelFailuresDllLoad)
+* [The kernel failed to start as a dll could not be loaded.](https://aka.ms/kernelFailuresDllLoad)
+* [The kernel failed to start due to an outdated version of IPython. Consider updating this module to the latest version.](https://aka.ms/kernelFailuresOldIPython)
+* [The kernel failed to start due to an outdated version of IPyKernel. Consider updating this module to the latest version.](https://aka.ms/kernelFailuresOldIPyKernel)
+* [The kernel failed to start due to an error with the 'pyzmq' module. Consider re-installing this module.](https://aka.ms/kernelFailuresPyzmq)
+* [The kernel failed to start as 'xyz' could not be imported from 'abc'.](https://aka.ms/kernelFailuresModuleImportErrFromFile)
+* [The kernel failed to start as the module 'xyz' could not be imported.](https://aka.ms/kernelFailuresModuleImportErr)
+* [The kernel failed to start due to the missing module 'xyz'. Consider installing this module.](https://aka.ms/kernelFailuresMissingModule)
+* [Failed to start Jupyter in the environment 'xyz' possibly due to an outdated version of 'traitlets'. Consider updating the 'traitlets' module to '5.1.1' or later.](https://aka.ms/kernelFailuresJupyterTrailtletsOutdated)
+* [The file 'xyz.py' seems to be overriding built in modules and interfering with the startup of the kernel. Consider renaming the file and starting the kernel again](https://aka.ms/kernelFailuresOverridingBuiltInModules)
 * [ipykernel & other dependencies are installed, yet I am asked to install these dependencies](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-&-other-dependencies-are-installed,-yet-I-am-asked-to-install-these-dependencies)
-* [Built in modules overridden by user code](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-Kernel-due-to-built-in-modules-being-overridden-by-user-code)
 * [Kernels fail to start as ports are blocked](https://github.com/microsoft/vscode-jupyter/wiki/Kernels-fail-to-start-as-ports-are-blocked)
-* [Outdated version of IPyKernel](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPyKernel-module)
-* [Failure to start kernel due to missing package pip](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-missing-package-pip)
 
-### Known issues (move to corresponding discussion items)
+### [Known issues] (https://github.com/microsoft/vscode-jupyter/discussions/9117)
+
 For a full list of all known issues, please see the list of [issues here](https://github.com/microsoft/vscode-jupyter/issues).  
 Please up-vote these issues to help us prioritize getting these addressed.  
-
-* The `OCAML` kernel does not work  ([#8897](https://github.com/microsoft/vscode-jupyter/issues/8897))
-* Kernels using `32-bit` Python environments installed via `conda` does not work ([#9134](https://github.com/microsoft/vscode-jupyter/issues/9134))
-* `xeus` Python kernel is currently not supported (hence hidden) ([#5469](https://github.com/microsoft/vscode-jupyter/issues/5469))
-
-* I cannot run any cell (link)
-* I can run some cells (link)
-* I cannot find my kernel (link)
 
 ## General execution failures
 * Python packages do not load
