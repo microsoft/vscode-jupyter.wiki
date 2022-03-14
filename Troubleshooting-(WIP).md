@@ -34,7 +34,7 @@ If all else fails, consider Ask [question on the discussion channel](https://git
 * [ipykernel & other dependencies are installed, yet I am asked to install these dependencies](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-&-other-dependencies-are-installed,-yet-I-am-asked-to-install-these-dependencies)
 * [Kernels fail to start as ports are blocked](https://github.com/microsoft/vscode-jupyter/wiki/Kernels-fail-to-start-as-ports-are-blocked)
 
-### Known issues
+## Known issues
 
 For a full list of all known issues, please see the list of [issues here](https://github.com/microsoft/vscode-jupyter/issues).  
 Please up-vote these issues to help us prioritize getting these addressed.  
