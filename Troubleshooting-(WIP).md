@@ -1,9 +1,3 @@
-TODO:
-* Review 
-https://github.com/microsoft/vscode-jupyter/wiki/FAQ---(Frequently-Asked-Questions)
-TODO:
-* Kernel doctor use IPython console to replicate issues
-
 ## What to do when things don't work as expected?
 We're sorry you're having trouble and looking for a solution here. 
 This document tries to help users get unblocked when running into issues.  
@@ -24,8 +18,7 @@ If all else fails, consider Ask [question on the discussion channel](https://git
     If the Python environment in question is not listed in there either, then its unlikely to be listed in the list of Kernels. Please file an issue against the [Python extension](https://github.com/microsoft/vscode-python) [here](https://github.com/microsoft/vscode-python/issues/new/) and we'll be happy to look into this issue and get you unblocked.
 
 
-
-## Cannot start a kernel (cannot run a single cell)
+## Cannot run a single cell (cannot start a kernel)
 * [Running cells with 'Python 3.8.12 ('.venvClean': venv)' requires ipykernel package](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-and-other-dependencies-are-not-installed)
 * [The kernel failed to start due to an error with the Win32api module. Consider (re) installing this module.](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-win32api-module)
 * [The kernel failed to start as the dll 'xyz' could not be loaded.](https://aka.ms/kernelFailuresDllLoad)
@@ -41,12 +34,13 @@ If all else fails, consider Ask [question on the discussion channel](https://git
 * [ipykernel & other dependencies are installed, yet I am asked to install these dependencies](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-&-other-dependencies-are-installed,-yet-I-am-asked-to-install-these-dependencies)
 * [Kernels fail to start as ports are blocked](https://github.com/microsoft/vscode-jupyter/wiki/Kernels-fail-to-start-as-ports-are-blocked)
 
-### [Known issues] (https://github.com/microsoft/vscode-jupyter/discussions/9117)
+### Known issues
 
 For a full list of all known issues, please see the list of [issues here](https://github.com/microsoft/vscode-jupyter/issues).  
 Please up-vote these issues to help us prioritize getting these addressed.  
+Some of the more common known issues are documented [here](https://github.com/microsoft/vscode-jupyter/discussions/9117).
 
-## General execution failures
+## General execution failures (can run some cells and not others)
 * Python packages do not load
     * Verify the python package has been installed
 ... shell/python commands
