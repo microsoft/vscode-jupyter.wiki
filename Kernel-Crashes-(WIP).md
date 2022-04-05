@@ -11,6 +11,7 @@
 * [Errors with Win32api module](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-win32api-module)
 * [Errors with pyzmq module](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-pyzmq-module)
 * [Kernels fail to start as ports are blocked](https://github.com/microsoft/vscode-jupyter/wiki/Kernels-fail-to-start-as-ports-are-blocked)
+* [Cell fails to complete execution when using IPython 8.0 and pygments < 2.4.0](https://github.com/microsoft/vscode-jupyter/issues/8786)
 
 
 **Notes:**
