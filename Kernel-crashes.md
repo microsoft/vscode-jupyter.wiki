@@ -2,7 +2,7 @@ Jupyter Kernels can crash for a number of reasons and at different points of exe
 The two distinct phases are [Starting a Kernel](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes/_edit#kernel-crashes-when-starring-a-kernel) for the first time and [Running a cell](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes/_edit#kernel-crashes-after-having-started-and-when-running-a-cell) after a kernel has been started.
 This page categorizes failures in to the above two categories to aid users in identifying causes for kernel crashes with the intention of being able to address those issues.
 
-# Kernel Crashes when Starring a Kernel
+# Kernel crashes after having started and when Running a Cell
 
 It has been observed that the most common cause (if not the only cause) of failures for random kernel crashes after it has started is due to incorrectly installed packages. For instance we've found that kernels can crash if `tensorflow` has been incorrectly installed.
 
@@ -10,7 +10,7 @@ It has been observed that the most common cause (if not the only cause) of failu
 * [Kernel crashes when using numpy](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-numpy)
 * [Kernel crashes when using fastparquet](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-fastparquet)
 
-# Kernel crashes after having started and when Running a Cell
+# Kernel Crashes when Starring a Kernel
 
 * [IPyKernel and other dependencies are not installed](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-and-other-dependencies-are-not-installed)
 * [Outdated version of IPython](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPython-module)
