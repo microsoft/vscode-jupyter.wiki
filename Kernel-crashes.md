@@ -1,5 +1,5 @@
 Jupyter Kernels can crash for a number of reasons and at different points of execution phases in a notebook.
-The two distinct phases are [Starting a Kernel] for the first time and [Running a cell] after a kernel has been started.
+The two distinct phases are [Starting a Kernel](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes/_edit#kernel-crashes-when-starring-a-kernel) for the first time and [Running a cell](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes/_edit#kernel-crashes-after-having-started-and-when-running-a-cell) after a kernel has been started.
 This page categorizes failures in to the above two categories to aid users in identifying causes for kernel crashes with the intention of being able to address those issues.
 
 # Kernel Crashes when Starring a Kernel
@@ -26,7 +26,6 @@ It has been observed that the most common cause (if not the only cause) of failu
 * [Errors with pyzmq module](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-pyzmq-module)
 * [Kernels fail to start as ports are blocked](https://github.com/microsoft/vscode-jupyter/wiki/Kernels-fail-to-start-as-ports-are-blocked)
 * [Cell fails to complete execution when using IPython 8.0 and pygments < 2.4.0](https://github.com/microsoft/vscode-jupyter/issues/8786)
-
 
 **Notes:**
 * All error information can be found in the Jupyter output panel accessed via the the command `Jupyter: View Outupt`.
