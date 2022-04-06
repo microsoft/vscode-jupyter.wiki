@@ -1,5 +1,5 @@
 Jupyter Kernels can crash for a number of reasons and at different points of execution phases in a notebook.
-The two distinct phases are [Starting a Kernel](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes/_edit#kernel-crashes-when-starring-a-kernel-cannot-run-even-one-cell) for the first time and [Running a cell](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes/_edit#some-cells-run-successfully-however-kernel-crashes-after-running-another-cell) after a kernel has been started.
+The two distinct phases are [Starting a Kernel](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes/_edit#cannot-run-a-single-cell-kernel-fails-to-start) for the first time and [Running a cell](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes/_edit#some-cells-run-successfully-however-kernel-crashes-after-running-another-cell) after a kernel has been started.
 This page categorizes failures in to the above two categories to aid users in identifying causes for kernel crashes with the intention of being able to address those issues.
 
 # Some cells run successfully, however Kernel crashes after running another Cell
@@ -10,7 +10,7 @@ It has been observed that the most common cause (if not the only cause) of failu
 * [Kernel crashes when using numpy](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-numpy)
 * [Kernel crashes when using fastparquet](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-fastparquet)
 
-# Kernel Crashes when Starring a Kernel (cannot run even one cell)
+# Cannot run a single cell (Kernel fails to start)
 
 * [IPyKernel and other dependencies are not installed](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-and-other-dependencies-are-not-installed)
 * [Outdated version of IPython](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPython-module)
