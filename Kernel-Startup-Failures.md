@@ -1,3 +1,5 @@
+For more information on [Kernel Crahes](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes) please check this [link](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes).
+
 * [IPyKernel and other dependencies are not installed](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-and-other-dependencies-are-not-installed)
 * [Outdated version of IPython](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPython-module)
 * [Outdated version of IPyKernel](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPyKernel-module)
