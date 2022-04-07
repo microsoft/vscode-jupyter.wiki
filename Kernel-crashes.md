@@ -2,15 +2,6 @@ Jupyter Kernels can crash for a number of reasons (incorrectly installed or inco
 The two distinct phases are [Starting a Kernel](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes/_edit#cannot-run-a-single-cell-kernel-fails-to-start) for the first time and [Running a cell](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes/_edit#some-cells-run-successfully-however-kernel-crashes-after-running-another-cell) after a kernel has been started.
 This page categorizes failures in to the above two categories to aid users in identifying causes for kernel crashes with the intention of being able to address those issues.
 
-**Majority of these failures can be attributed to one or more of the following conditions:**
-* Missing dependencies
-* Misconfigured or corrupted Python environment
-* Incorrectly installed Python packages
-* Incompatible Python packages
-* Some times, but rarely caused by bugs in Python packages used by Jupyter
-* Unsupported version of Python or OS (its possible the version of Python is still new and the packages haven't been udpated to support these new versions) 
-
-
 # Some cells run successfully, however Kernel crashes after running another Cell
 
 It has been observed that the most common cause (if not the only cause) of failures for random kernel crashes after it has started is due to incorrectly installed packages. For instance we've found that kernels can crash if `tensorflow` has been incorrectly installed.
