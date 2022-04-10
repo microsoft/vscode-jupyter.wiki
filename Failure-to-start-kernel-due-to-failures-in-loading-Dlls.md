@@ -8,3 +8,7 @@ Python kernels can fail to start if some dlls such as `Win32api` fail to load.
 python -m pip install <xyz> -U --fore-reinstall # if using a non-conda environment
 conda install --name <environment name> --update-deps --force-reinstall # if using Conda environment
 ```
+
+### Re-install Python runtime
+
+On rare occasions you might have to re-install the Python runtime as described by a few users [here](https://github.com/microsoft/vscode-jupyter/issues/8630).
