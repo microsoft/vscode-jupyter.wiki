@@ -27,6 +27,12 @@ Following is a summary of what's involved in adding support for IPyWidgets in VS
    - Local file system
    - Remote Jupyter Server
 
+# Legend (for diagrams)
+* Widget Manager - This is the Jupyter Lab Widget manager found in the following package [@jupyter-widgets/jupyterlab-manager](https://www.npmjs.com/package/@jupyter-widgets/jupyterlab-manager)
+* Jupyter Lab Kernel - This is the Kernel connection interface found here [Kernel.IKernelConnection](https://jupyterlab.readthedocs.io/en/latest/api/interfaces/services.Kernel.IKernelConnection-1.html) in [@jupyter-widgets/jupyterlab-manager](https://www.npmjs.com/package/@jupyter-widgets/jupyterlab-manager)
+* Jupyter Notebook - This is the Notebook (loosely refers to the UI component & all of the corresponding backend components) in Jupyter Notebooks associated with a single notebook file.
+* Proxy Web Socket - Getting access to the Kernel connection interface [Kernel.IKernelConnection](https://jupyterlab.readthedocs.io/en/latest/api/interfaces/services.Kernel.IKernelConnection-1.html) from [@jupyter-widgets/jupyterlab-manager](https://www.npmjs.com/package/@jupyter-widgets/jupyterlab-manager) requires a WebSocket class. As VS Code doesn't always start Jupyter Servers, we end up providing an object that looks like a Web Socket object (hence the term proxy web socket). VS Code starts the kernel process and communites with it using zmq using the `encode` and `decode` methods found in [@nteract/messaging/lib/wire-protocol](https://www.npmjs.com/package/@nteract/messaging)
+
 # Kernel Syncing
 
 Why do we need to do this? IPyWidgets require talking to a kernel within the UI. Since our kernel actually resides on the Extension side, we need to forward messages from our real kernel to a dummy kernel on the UI side:
