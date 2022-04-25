@@ -46,13 +46,13 @@ We achieve this syncing by replacing the websocket in each kernel and making eac
 Under the covers this is done with two classes and bunch of messages between them.
 
 On the UI side there's a file here:
-https://github.com/microsoft/vscode-python/blob/dd82412ef119247a4fee2c3e045996a3319d8768/src/datascience-ui/ipywidgets/kernel.ts#L22
+* [kernel.ts](https://github.com/microsoft/vscode-jupyter/blob/2b726d6a5b2ab045bcf32e4691baebc820b29fc6/src/webviews/webview-side/ipywidgets/common/kernel.ts#L22)
 
 This contains a ProxyKernel that listens for messages from the extension. It forwards these messages onto a real kernel implementation, making sure its state matches the state of the kernel on the extension side.
 
 On the Extension side there's two files:
-https://github.com/microsoft/vscode-python/blob/dd82412ef119247a4fee2c3e045996a3319d8768/src/client/datascience/ipywidgets/ipyWidgetMessageDispatcher.ts#L24
-https://github.com/microsoft/vscode-python/blob/dd82412ef119247a4fee2c3e045996a3319d8768/src/client/datascience/jupyter/jupyterWebSocket.ts#L14
+* [ipyWidgetMessageDispatcher.ts](https://github.com/microsoft/vscode-jupyter/blob/2b726d6a5b2ab045bcf32e4691baebc820b29fc6/src/kernels/ipywidgets-message-coordination/ipyWidgetMessageDispatcher.ts#L32)   
+* [JupyterWebSocket](https://github.com/microsoft/vscode-jupyter/blob/2b726d6a5b2ab045bcf32e4691baebc820b29fc6/src/kernels/jupyter/session/jupyterRequestCreator.node.ts#L52)
 
 The IPyWidgetMessageDispatcher takes messages from the extension's kernel and forwards them onto the UI side. It accomplishes this by adding a couple of hooks into the JupyterWebSocket. 
 - Send Hook - this hook listens to when the extension is sending a message to the real kernel. This hook allows us to setup the kernel on the UI side to have the same set of futures that we have on the extension side. This is necessary so that message hooking on the UI side finds those futures. Message hooks are used in a number of ipyWidgets to control data and where it's displayed.
