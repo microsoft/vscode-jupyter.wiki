@@ -1,25 +1,31 @@
 [IPyWidgets](https://ipywidgets.readthedocs.io/en/latest/user_guide.html) (both the default and custom widgets) are supported.
 
 **TOC**
-* [Basic classes involved](#basic-classes-involved)
-    * [Extension side](#extension-side)
 * [Kernel Syncing](#kernel-syncing)
 * [Loading 3rd party source](#loading-3rd-party-source)
 * [Debugging this mess](#debugging-this-mess)
 
-# Basic classes involved
-There are some basic parts involved in IPyWidgets support
-
-## Extension side
-On the extension side, there's a number of classes involved in talking to jupyter:
-
-![jupyter-notebook](https://user-images.githubusercontent.com/1948812/96940247-10801480-1484-11eb-865a-53d51041de49.png)
-
-IPyWidgets is supported by rewiring the WebSocket in the picture above like so:
-
-![jupyter-ipywidget-socket](https://user-images.githubusercontent.com/1948812/96940242-0fe77e00-1484-11eb-805b-090d9dcb2f58.png)
-
-This websocket rerouting allows us to intercept both inbound and outbound messages to the kernel. 
+# Architecture
+IPyWidgets in general is a very complex piece of functionality hence requires a lot of moving parts and work to get it working in VS Code.
+Following is a summary of what's involved in adding support for IPyWidgets in VS Code:
+* The sample project https://github.com/jupyter-widgets/ipywidgets/blob/master/examples/web3 is used as a basis for hosting Widgets in VS Code.
+   The source for that repo can be found here https://github.com/microsoft/vscode-jupyter-ipywidgets. More information about that repo can be found in the corresponding [README.md](https://github.com/microsoft/vscode-jupyter-ipywidgets/blob/main/README.md) file.
+* The `Widget Manager` from `Jupyter Lab` is hosted in the UI layer (renderer).
+* Introduce a kernel in the UI layer (renderer).
+   Widget Managers are responsible for rendering widgets, and they require access to the kernel (`Kernel.IKernelConnection`).
+   In VS Code the real kernel (`Kernel.IKernelConnection`) is hosted in the extension host process which does not have access to the UI layer (dom/renderer). 
+   Thus, a kernel needs to be re-introduced in the UI layer.
+* Synchronize kernel messages between the extension host & renderer process.
+   Essentially the kernel in the UI layer is no different from the kernel in the extension host.
+   Widgets can use this same kernel (`Kernel.IKernelConnection`) to execute code against the backend kernel and use all of its methods.
+* Base Widgets sources are bundled and shipped with the VS Code extension.
+   All built-in Widgets such as sliders, textboxes, and the like work out of the box.
+* The UI layer (renderer) is sandboxed and does not allow execution and loading of resources from any arbitrary resource. 
+   All 3rd party widget scripts are downloaded and saved into a specific location and then loaded into the UI layer (renderer).
+* 3rd party scripts are loaded from the following 3 sources:
+   - CDN (jsdelivr, unpkg)
+   - Local file system
+   - Remote Jupyter Server
 
 # Kernel Syncing
 
@@ -139,3 +145,31 @@ If for some reason ipywidgets isn't working, the way to debug this is to :
 1. Compare the messages each side gets and the order.
 
 Alternatively you might also run 'jupyter lab' or 'jupyter notebook' with the same code and see what the difference is their implementation. Generally you can set breakpoints in chrome in their kernel implementation too.
+
+# Architecture
+
+Due to the complex nature of IPyWidgets, writing highlevel unit tests isn't sufficient. We have end to end tests that test the following functionality:
+* Rendering widgets
+* Interacting with interactive widgets (verifying updates to the UI)
+* Rendering & interaction of complex 3rd party widgets such as matplotlib, ipyvolume, ipysheets, etc.
+
+Note: A large number of the tests haven't been migrated to support the new Notebook UI in vscode. This is currently a WIP.
+
+<details><summary>Outdated</summary>
+
+# Basic classes involved
+There are some basic parts involved in IPyWidgets support
+
+## Extension side
+On the extension side, there's a number of classes involved in talking to jupyter:
+
+![jupyter-notebook](https://user-images.githubusercontent.com/1948812/96940247-10801480-1484-11eb-865a-53d51041de49.png)
+
+IPyWidgets is supported by rewiring the WebSocket in the picture above like so:
+
+![jupyter-ipywidget-socket](https://user-images.githubusercontent.com/1948812/96940242-0fe77e00-1484-11eb-805b-090d9dcb2f58.png)
+
+This websocket rerouting allows us to intercept both inbound and outbound messages to the kernel. 
+
+</details>
+
