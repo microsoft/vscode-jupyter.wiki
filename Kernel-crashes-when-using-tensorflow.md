@@ -5,4 +5,4 @@ If this does not work, it is also possible other dependent packages could cause 
 
 Finally, when using Conda environments, please avoid using `pip` to install packages, instead use `conda install`. 
 
-Originally filed here https://github.com/microsoft/vscode-jupyter/issues/9283
+Originally filed here https://github.com/microsoft/vscode-jupyter/issues/9283 and here https://github.com/microsoft/vscode-jupyter/issues/9157
