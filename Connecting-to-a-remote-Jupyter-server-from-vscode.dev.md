@@ -33,6 +33,11 @@ or
 
 Using `https://vscode.dev` as the allow_origin doesn't work because vscode-dev doesn't run extensions at the same URL as the UI. This is a security measure to prevent extensions on different tabs from talking to each other.
 
+If you have the wrong `allow_origin` set, the Developer Tools console on the browser will show something like so:
+
+![image](https://user-images.githubusercontent.com/19672699/167733169-3de1ed26-a4b7-4289-9af7-5b67b14ecdab.png)
+
+
 ### Certificate Trust issues
 
 If you're using https, the certificate provided must be trusted by the browser. The jupyter extension can't tell when this is the case, so the best way to enable this is to just open the jupyter server's URI in the browser and it will tell you if it's trusted or not. You can then trust the certificate or not. 
