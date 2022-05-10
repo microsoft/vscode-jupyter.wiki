@@ -17,9 +17,30 @@ This should then allow you to pick a kernel from your jupyter server when openin
 
 If you're starting this server yourself, there are some special requirements to get it to work in the browser:
 
-1. It needs an 'allow_origins' or 'allow_origins_pat' to allow a browser to connect. This should be something like so: `jupyter notebook --no-browser --NotebookApp.allow_origin_pat=https://.*vscode-cdn\.net` or `jupyter notebook --no-browser --NotebookApp.allow_origin=*`. `https://vscode.dev` doesn't work because vscode-dev doesn't run extensions at the same URL as the UI. This is a security measure to prevent extensions on different tabs from talking to each other.
-2. If you're using https, the certificate provided must be trusted by the browser. The jupyter extension can't tell when this is the case, so the best way to enable this is to just open the jupyter server's URI in the browser and it will tell you if it's trusted or not. You can then trust the certificate or not. Here's an example of what happens when you run the jupyter server with an untrusted certificate:
+### Allow_origin
+
+The server has to be started with an 'allow_origin' or 'allow_origin_pat' to allow a browser to connect. 
+
+For vscode.dev, this origin is special. You'd start your server with either of the following:
+
+
+`jupyter notebook --no-browser --NotebookApp.allow_origin_pat=https://.*vscode-cdn\.net` 
+
+or 
+
+`jupyter notebook --no-browser --NotebookApp.allow_origin=*`. 
+
+
+`https://vscode.dev` doesn't work because vscode-dev doesn't run extensions at the same URL as the UI. This is a security measure to prevent extensions on different tabs from talking to each other.
+
+### Certificate Trust issues
+
+If you're using https, the certificate provided must be trusted by the browser. The jupyter extension can't tell when this is the case, so the best way to enable this is to just open the jupyter server's URI in the browser and it will tell you if it's trusted or not. You can then trust the certificate or not. 
+
+
+Here's an example of what happens when you run the jupyter server with an untrusted certificate:
 
 ![image](https://user-images.githubusercontent.com/19672699/167696204-f90ed961-af6e-4142-9668-8364e2e6fa12.png)
 
-If the URL for the server works in the browser, but you still cannot connect, please feel free to log an [issue](https://github.com/microsoft/vscode-jupyter/issues/new/choose)
+### Logging an issue
+If the URL for the server works in the browser, but you still cannot connect, please log an [issue](https://github.com/microsoft/vscode-jupyter/issues/new/choose).
