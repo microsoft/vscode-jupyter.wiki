@@ -40,12 +40,15 @@ If you have the wrong `allow_origin` set, the Developer Tools console on the bro
 
 ### Certificate Trust issues
 
-If you're using https, the certificate provided must be trusted by the browser. The jupyter extension can't tell when this is the case, so the best way to enable this is to just open the jupyter server's URI in the browser and it will tell you if it's trusted or not. You can then trust the certificate or not. 
+If you're using https, the certificate provided must be trusted by the browser. When this error occurs, the jupyter extension just receives unable to fetch. You can see the results in the network tab for Developer Tools:
 
+![image](https://user-images.githubusercontent.com/19672699/167735556-78dfce1f-fb71-4410-8979-c210e052dcf3.png)
 
-Here's an example of what happens when you run the jupyter server with an untrusted certificate:
+The way to enable an untrusted certificate is to open the jupyter server's URI in the browser. It should show something like so:
 
 ![image](https://user-images.githubusercontent.com/19672699/167696204-f90ed961-af6e-4142-9668-8364e2e6fa12.png)
+
+If you trust the server (maybe because it's your local machine), you can add this untrusted certificate to the browser. If you reconnect from vscode.dev after that point, it should work.
 
 ### Logging an issue
 If the URL for the server works in the browser, but you still cannot connect, please log an [issue](https://github.com/microsoft/vscode-jupyter/issues/new/choose).
