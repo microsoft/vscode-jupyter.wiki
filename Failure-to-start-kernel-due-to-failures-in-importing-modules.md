@@ -8,7 +8,7 @@ Sometimes, user code such as `os.py` or `random.py` could also prevent the kerne
 * If they have already been installed, its possible it hasn't been installed correct, hence try the reinstall option as follows:
 ```shell
 # if using a non-conda environment
-python -m pip install <xyz> -U --fore-reinstall
+python -m pip install <xyz> -U --force-reinstall
 # If using a conda environment
 conda install --name <environment name> <xyz> --update-deps --force-reinstall
 ```
