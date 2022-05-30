@@ -1,4 +1,4 @@
-Python kernels can fail to start if some modules such as `pytprocess` `ipykernel`, `pyzmq`, etc fail to load due to improper installation, or upgrading one module and not the related dependencies or the like.
+Python kernels can fail to start if some modules such as `ptyprocess` `ipykernel`, `pyzmq`, etc fail to load due to improper installation, or upgrading one module and not the related dependencies or the like.
 
 Sometimes, user code such as `os.py` or `random.py` could also prevent the kernel from starting.
 
