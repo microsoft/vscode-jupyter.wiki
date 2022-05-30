@@ -2,7 +2,7 @@ Python kernels can fail to start if some modules such as [ptyprocess](https://py
 
 ### Recommended solution(s)
 * Please consider installing the missing modules.
-* If they have already been installed, its possible it hasn't been installed correct, hence try the reinstall option as follows:
+* If they have already been installed, its possible it hasn't been installed correctly, hence try the reinstall option as follows:
 ```shell
 # if using a non-conda environment
 python -m pip install <xyz> -U --force-reinstall
