@@ -5,7 +5,7 @@ Sometimes, user code such as `os.py` or `random.py` could also prevent the kerne
 ### Recommended solution
 
 * Please consider installing the modules that could not be imported.
-* If they have already been installed, its possible it hasn't been installed correct, hence try the reinstall option as follows:
+* If they have already been installed, its possible it hasn't been installed correctly, hence try the reinstall option as follows:
 ```shell
 # if using a non-conda environment
 python -m pip install <xyz> -U --force-reinstall
