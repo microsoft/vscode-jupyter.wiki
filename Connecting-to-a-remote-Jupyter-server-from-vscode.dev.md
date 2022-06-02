@@ -28,7 +28,7 @@ For vscode.dev, this origin is special. You'd start your server with either of t
 
 or 
 
-`jupyter notebook --no-browser --NotebookApp.allow_origin=*`. 
+`jupyter notebook --no-browser --NotebookApp.allow_origin='*'`. 
 
 
 Using `https://vscode.dev` as the allow_origin doesn't work because vscode-dev doesn't run extensions at the same URL as the UI. This is a security measure to prevent extensions on different tabs from talking to each other.
