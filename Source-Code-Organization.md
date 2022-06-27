@@ -27,3 +27,14 @@ In addition to these top components, we have three global utilities which are sh
 * `commands.ts`. Typings for VS Code builtin commands and commands we contribute.
 * `telemetry.ts`. Typings for all our telemetry events and base utilities for sending telemetry.
 * `messageTypes.ts`. Typings for messages between extension node code and webview code. 
+
+## Jupyter for Desktop and Web
+
+We ship the Jupyter extension to both Desktop (run in nodejs environment) and Web (run in web worker environment). Most code in the project is isomorphic and writing code for only Desktop and Web are exceptions.
+
+To distinguish the environments in the product we build, there are entry files that define all the components which will be included in the environment:
+
+* `src/**/serviceRegistry.node.ts` for desktop features
+* `src/**/serviceRegistry.web.ts` for web features
+
+
