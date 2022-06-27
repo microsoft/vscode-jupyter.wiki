@@ -9,7 +9,7 @@ The code under `src` is partitioned into the following layers
 * `webviews`: Webview based features we offer to users, including Variable view, data viewer, and plot viewer. Each feature has an extension side and webview side.
 * `standalone`. This is where we host all other standalone features to offer rich Jupyter development experience. Each component is well decoupled, usually has one single responsibility and doesn't affect how the core system functions. Examples include API (expose extensibility points for external partners to interface with), Intellisense (offer rich language features to Jupyter notebook and IW).
 
-![architecture](https://user-images.githubusercontent.com/876920/175998938-59e2d0a5-0291-4c4b-a3ee-6c5a9746311e.png)
+<img width="913" alt="image" src="https://user-images.githubusercontent.com/876920/176032405-bea3f3aa-7e74-47a0-8b81-c6fa1509b88e.png">
 
 ## Source Organization
 
