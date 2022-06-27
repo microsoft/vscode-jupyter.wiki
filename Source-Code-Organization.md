@@ -37,4 +37,4 @@ To distinguish the environments in the product we build, there are entry files t
 * `src/**/serviceRegistry.node.ts` for desktop features
 * `src/**/serviceRegistry.web.ts` for web features
 
-
+We intentionally append env in file extension if the code is not generic/shared. Code that is used only in Web is named as `*.web.ts` and code only used in Desktop is named as `*.node.ts`
