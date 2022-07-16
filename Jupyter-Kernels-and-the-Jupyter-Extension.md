@@ -19,7 +19,7 @@ The Python Extension can detect many different types of Python environments on a
 
 ## Kernel Selection
 
-When you pick a kernel in the kernel picker that kernel will then be associated with that file and automatically selected the next time that you open it. If nothing has been selected the Jupyter Extension will take a look at the notebook metadata and attempt to select the best kernel for the file. That kernel will be label as the "suggested" kernel. For Python, if no environments look like an exact match the selected active environment of the Python Extension in the given work space will be used.
+When you pick a kernel in the kernel picker that kernel will then be associated with that file and automatically selected the next time that you open it. If nothing has been selected the Jupyter Extension will take a look at the notebook metadata and attempt to select the best kernel for the file. That kernel will be label as the "suggested" kernel. For Python, if no environments look like an exact match the selected active environment of the Python Extension in the given workspace will be used.
 
 <img width="598" alt="image" src="https://user-images.githubusercontent.com/812783/179371013-cf2195c9-56a7-4d6d-88d4-7d21e6ff0812.png">
 
