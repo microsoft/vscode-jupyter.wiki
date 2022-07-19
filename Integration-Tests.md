@@ -147,7 +147,7 @@ You might hit a case were you can't get a test to fail locally (or the same way)
 
 #### Screen Capture
 
-Most of the tests support capturing a [screenshot] when a test fails. (If not you can add a capture to the test teardown).
+Most of the tests support capturing a [screenshot](https://github.com/microsoft/vscode-jupyter/blob/1aaa75995d7ab0ce3bb7f3c5b727e03df92c467c/src/test/datascience/debugger.vscode.test.ts#L76) when a test fails. (If not you can add a capture to the test teardown).
 
 In the CI output, this should generate something like so in the Summary:
 
