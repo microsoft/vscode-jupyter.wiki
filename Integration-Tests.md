@@ -143,8 +143,44 @@ Solution (2): Test may also be dependent upon a previous test to cause it to fai
 
 ### How to debug an integration test during CI
 
-- What a failure looks like
-- Data we capture
-- Looking at logs
-- Adding new log data
-- Looking at the test notebook
+You might hit a case were you can't get a test to fail locally (or the same way) but it continuously fails on CI. There are a number of steps you can take to determine what the problem might be.
+
+#### Screen Capture
+
+Most of the tests support capturing a [screenshot] when a test fails. (If not you can add a capture to the test teardown).
+
+In the CI output, this should generate something like so in the Summary:
+
+![image](https://user-images.githubusercontent.com/19672699/179860107-bfde8f4e-5a9d-4c46-82d7-2e104aa43a44.png)
+
+If you download that file, it will contain a series of PNGs for different test failures. The screenshot should show the state of VS code when the test failed (but before it closes all the notebooks). 
+
+Here's an example:
+
+![image](https://user-images.githubusercontent.com/19672699/179860258-e7038f77-19fc-4aac-8b54-9e4a4f625564.png)
+
+This test failure looks like the interactive window is picking the wrong kernel and tried to show a modal dialog to install something.
+
+#### Using the test failure notebook
+
+Another way to debug a test failure is to download the generated test failure notebook. It looks like this in the artifacts:
+
+![image](https://user-images.githubusercontent.com/19672699/179860417-75da85c4-9cad-4b58-9cef-81d5c5b04a37.png)
+
+That notebook should contain a cell for every test run, and all of the logging output for a test that failed.
+
+Here's an example of a test failure in the notebook:
+
+![image](https://user-images.githubusercontent.com/19672699/179861076-724a674a-61f8-4e2b-9326-a337365fcc0c.png)
+
+
+#### Using the logging output
+
+Every spot in the code where we call [traceInfo](https://github.com/microsoft/vscode-jupyter/blob/c23df7d7e9bdc8316c87736e0001b6b2b90ce406/src/platform/logging/index.ts#L64) or [traceInfoIfCI](https://github.com/microsoft/vscode-jupyter/blob/c23df7d7e9bdc8316c87736e0001b6b2b90ce406/src/platform/logging/index.ts#L64) should generate an entry in the CI test log.
+
+Searching through this can be hard though. 
+
+General tips:
+- Try to see what the test was last doing. Example failure: `Error: Cell 1 did not complete successfully, State = 1`. This means the cell didn't execute. Probably the wrong kernel was picked. Look at the screenshot for the failure to determine what it tried to do.
+- Go to the bottom of the log for a test (test notebook is good for this as it will be the last entry in a cell) and start building a picture in your head of what might have happened. Compare that picture to what the test is actually doing. Generally you'll have to search for log messages in the source to see what the code was doing to generate that trace info.
+- Add more logging around where you think the error is (probably with traceInfoIfCI) and rerun the test. It can be super helpful to do this in the test code itself so you know exactly how far the test got before failure.
