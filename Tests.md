@@ -45,9 +45,19 @@ Mostly we use [ts-mockito](https://github.com/microsoft/vscode-jupyter/blob/dabb
 
 In unit tests we try to follow the pattern of testing the public output of a particular class or function. Embedding internal details of a function class into a unit test ends up meaning the test is a copy of the function itself and makes it hard to maintain.
 
-### How to write a new integration test
+#### Debugging a unit test failure
 
-### How to debug a unit test locally
+When a unit test fails (or you're just starting to write one), you can debug the test.
+
+From the debug drop down in VS code, pick this launch.json entry: 
+
+![image](https://user-images.githubusercontent.com/19672699/179853329-4d99c791-115b-4bba-acfa-1176c83df35a.png)
+
+Then click on the gear icon and edit the `--grep` parameter to match your test.
+
+You should be able to set a breakpoint directly in the test code.
+
+### How to write a new integration test
 
 ### How to debug an integration test locally
 
