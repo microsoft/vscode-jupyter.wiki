@@ -16,11 +16,11 @@ Writing unit tests is pretty straightforward but there are some things to consid
 
 #### Unit test file
 
-The general pattern is that any class that has a unit test, the unit test file is named the same but with a 'unit.test.ts' extension.
+The unit test for a particular class/file should have the same name as the class under test but end with `unit.test.ts` instead. This makes it get picked up automatically when our tests run.
 
-#### Unit test imports
+#### Test structure
 
-We use mocha, sinon, chai, typemoq, ts-mockito and many others to run our tests. They generally follow a pattern like so:
+They generally follow a pattern like so:
 
 ```typescript
 suite(`My new unit test', () => {
@@ -39,7 +39,11 @@ suite(`My new unit test', () => {
 });
 ```
 
-Mostly we use `ts-mockito` to generate mock objects and `sinon` to stub out method calls but using typemoq is possible too. 
+Mostly we use [ts-mockito](https://github.com/microsoft/vscode-jupyter/blob/dabbf13b1d0bfe774a9a479f2be6785f6c580513/src/test/datascience/jupyter/jupyterConnection.unit.test.ts#L83) to generate mock objects and [sinon](https://github.com/microsoft/vscode-jupyter/blob/8955327486f9c95cd36c9391a6c0b171d8f8a299/src/test/datascience/interpreters/environmentActivationService.vscode.test.ts#L116) to stub out method calls. 
+
+#### Try to test public interface
+
+In unit tests we try to follow the pattern of testing the public output of a particular class or function. Embedding internal details of a function class into a unit test ends up meaning the test is a copy of the function itself and makes it hard to maintain.
 
 ### How to write a new integration test
 
