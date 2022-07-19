@@ -59,6 +59,44 @@ You should be able to set a breakpoint directly in the test code.
 
 ### How to write a new integration test
 
+Integration tests look very similar to unit tests but just test higher level functionality:
+
+Example test - widget loads
+```
+    test('Can run a widget notebook (webview-test)', async function () {
+        const { notebook, editor } = await openNotebook(testWidgetNb);
+        await waitForKernelToGetAutoSelected(editor, PYTHON_LANGUAGE);
+        const cell = notebook.cellAt(0);
+
+        // This flag will be resolved when the widget loads
+        const flag = createDeferred<boolean>();
+        flagForWebviewLoad(flag, vscodeNotebook.activeNotebookEditor?.notebook!);
+
+        // Execute cell. It should load and render the widget
+        await runCell(cell);
+        await waitForCellExecutionToComplete(cell);
+
+        // Wait for the flag to be set as it may take a while
+        await waitForCondition(
+            () => flag.promise,
+            defaultNotebookTestTimeout,
+            'Widget did not load successfully during execution'
+        );
+    });
+```
+
+#### High level helpers
+
+Integration tests tend to look like unit tests, but they use higher level rollup functions to do a lot of their work.
+
+Some of the more useful things are described below:
+
+- [waitForCondition](https://github.com/microsoft/vscode-jupyter/blob/1aaa75995d7ab0ce3bb7f3c5b727e03df92c467c/src/test/common.ts#L42) - generic way to wait for something to be true. Generally use this instead of just asserting something happened due to the nature of VS code being very async. 
+- [waitForCellExecutionToComplete](https://github.com/microsoft/vscode-jupyter/blob/19e19a4342695586448ff5a5ad3c4aae545bfa8d/src/test/datascience/notebook/helper.ts#L602) - similar to waitForCondition, this waits for a cell to complete but in a manner that doesn't assume as soon as execution is done, the UI is updated. 
+- [waitForKernelToGetAutoSelected](https://github.com/microsoft/vscode-jupyter/blob/19e19a4342695586448ff5a5ad3c4aae545bfa8d/src/test/datascience/notebook/helper.ts#L470) - similar to waitForCondition, this waits for a kernel to get selected. 
+- [ITestWebViewHost](https://github.com/microsoft/vscode-jupyter/blob/3236ec1dd175d3aef9b8471ded70e3637419f7c0/src/test/datascience/testInterfaces.ts#L6) - custom web view that allows pulling back the html rendered. This allows the testing of changes to a webview.
+- [Common Test API](https://github.com/microsoft/vscode-jupyter/blob/1aaa75995d7ab0ce3bb7f3c5b727e03df92c467c/src/test/common.ts#L168) - set of functions to do things like get an object in the DI container, capture a screenshot during a failing test, start a remote jupyter server.
+
 ### How to debug an integration test locally
 
 ### How to debug an integration test during CI
