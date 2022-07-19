@@ -189,11 +189,14 @@ The settings here tend to map to environment variables used by the test [runner]
 
 #### Troubleshooting debugging
 
-Problem: Test doesn't fail the same way as it did on CI.
+**Problem**: Test doesn't fail the same way as it did on CI.
+
 Solution: You might not have your environment setup correctly. Try debugging the test setup or suite setup to see if something fails earlier.
 
-Problem: Test passes some of the time
+**Problem**: Test passes some of the time
+
 Solution: Make sure the test is waiting for the assertions it's making. Sometimes expected outcomes are async. 
+
 Solution (2): Test may also be dependent upon a previous test to cause it to fail. See what test comes before it and try running that one too.
 
 
