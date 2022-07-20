@@ -3,7 +3,7 @@
 Integration tests look very similar to [unit tests](https://github.com/microsoft/vscode-jupyter/wiki/Unit-Tests) but test higher level functionality.
 
 Example test - widget loads
-```
+```typescript
     test('Can run a widget notebook (webview-test)', async function () {
         const { notebook, editor } = await openNotebook(testWidgetNb);
         await waitForKernelToGetAutoSelected(editor, PYTHON_LANGUAGE);
@@ -84,7 +84,7 @@ There's a launch.json entry that you pick here:
 
 If you edit the json for that entry, you can setup a bunch of stuff:
 
-```
+```jsonc
         {
             // Run this first: https://github.com/microsoft/vscode-jupyter/blob/main/src/test/datascience/setupTestEnvs.cmd
             // Then specify either a grep below or mark a test as 'test.only' to run the test that's failing.
@@ -167,7 +167,7 @@ Another way to debug a test failure is to download the generated test failure no
 
 ![image](https://user-images.githubusercontent.com/19672699/179860417-75da85c4-9cad-4b58-9cef-81d5c5b04a37.png)
 
-That notebook should contain a cell for every test run, and all of the logging output for a test that failed.
+That notebook should contain a cell for every test run, and all of the logging output for a test that failed along with a screenshot of VS Code at the point the test failed.
 
 Here's an example of a test failure in the notebook:
 
