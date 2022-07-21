@@ -2,7 +2,7 @@ There are many forms of debugging in the Jupyter extension. This page seeks to d
 
 The known forms of debugging are:
 
-- Launching a python script in the debugger (not really this extension, but a good way to describe how debugging works in VS code)
+- [Launching a python script in the debugger](https://github.com/microsoft/vscode-jupyter/wiki/How-python-debugging-works) (not really this extension, but a good way to describe how debugging works in VS code)
 - Debugging a cell in the interactive window 
 - Debugging a cell in a notebook
 - Running by line in a cell of a notebook
