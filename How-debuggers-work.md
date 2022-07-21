@@ -11,3 +11,5 @@ For documentation on how to **use** these forms of debugging check here:
 
 - [Python script debugging](https://code.visualstudio.com/docs/python/debugging)
 - [Interactive window debugging](https://code.visualstudio.com/docs/python/jupyter-support-py#_debug-a-jupyter-notebook)
+- [Debugging a cell in a notebook](https://code.visualstudio.com/docs/datascience/jupyter-notebooks#_debug-cell)
+- [Running by line in a notebook](https://code.visualstudio.com/docs/datascience/jupyter-notebooks#_run-by-line)
