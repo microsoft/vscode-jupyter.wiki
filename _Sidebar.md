@@ -8,12 +8,13 @@
 * [Profiling](https://github.com/Microsoft/vscode-jupyter/wiki/profiling)
 * [Coding Guidelines](https://github.com/Microsoft/vscode-jupyter/wiki/Coding-Guidelines)
 
-#### About the Codebase
-* [Extensibility](https://github.com/microsoft/vscode-jupyter/wiki/Extensibility-for-other-extensions)
+#### Code architecture
+* [Kernels](https://github.com/microsoft/vscode-jupyter/wiki/Kernels-(Architecture))
+* [Intellisense](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks)
+* [Debugging](https://github.com/microsoft/vscode-jupyter/wiki/How-python-debugging-works)
 * [IPyWidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets)
     * [Settings](https://github.com/microsoft/vscode-jupyter/wiki/IPyWidget-Support-in-VS-Code-Python)
-* [Intellisense](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks)
-* [Kernels](https://github.com/microsoft/vscode-jupyter/wiki/Kernels-(Architecture))
+* [Extensibility](https://github.com/microsoft/vscode-jupyter/wiki/Extensibility-for-other-extensions)
 
 #### Features
 * [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
