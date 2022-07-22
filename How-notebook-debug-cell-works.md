@@ -1,0 +1,1 @@
+Notebook cell debugging is similar to [python](https://github.com/microsoft/vscode-jupyter/wiki/How-python-debugging-works) debugging works only it does an attach to the kernel using IPython 7's built in debugpy support.
