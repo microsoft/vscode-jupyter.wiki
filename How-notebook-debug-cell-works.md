@@ -46,15 +46,14 @@ The first step is the user clicking the 'Debug cell' button.
 The command handler then generates a launch.json entry that looks something like so:
 
 ```json
-
         {
-            type: "Python Kernel Debug Adapter",
-            name: "mynotebook.ipynb"
-            request: 'attach',
-            justMyCode: true,
-            __mode: "debugCell",
-            __cellIndex: 2
-        };
+            "type": "Python Kernel Debug Adapter",
+            "name": "mynotebook.ipynb",
+            "request": "attach",
+            "justMyCode": true,
+            "__mode": "debugCell",
+            "__cellIndex": 2
+        }
 ```
 
 where
