@@ -119,4 +119,7 @@ Then what happens after the user goes off the end of the cell? From debugpy's po
 
 By disabling the `thread tracing` flag, debugpy will stop listening and normal cells can be executed without debugpy breaking into them.
 
+![image](https://user-images.githubusercontent.com/19672699/180573003-2d3c11ca-6b82-422d-b7c3-61ebf0323a9f.png)
+
+
 
