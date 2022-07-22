@@ -4,7 +4,7 @@ The known forms of debugging are:
 
 - [Launching a python script in the debugger](https://github.com/microsoft/vscode-jupyter/wiki/How-python-debugging-works) (not really this extension, but a good way to describe how debugging works in VS code)
 - [Debugging a cell in the interactive window](https://github.com/microsoft/vscode-jupyter/wiki/How-interactive-debugging-works-(old-way)) 
-- Debugging a cell in a notebook
+- [Debugging a cell in a notebook](https://github.com/microsoft/vscode-jupyter/wiki/How-notebook-debug-cell-works)
 - Running by line in a cell of a notebook
 
 For documentation on how to **use** these forms of debugging check here:
