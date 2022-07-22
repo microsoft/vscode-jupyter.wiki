@@ -63,3 +63,103 @@ The DAP has messages for stuff like:
 ### What happens when a breakpoint hits
 
 ### Looking at messages yourself
+
+Debugpy supports logging all of the DAP messages by setting a few environment variables:
+- PYDEVD_DEBUG=1 
+- DEBUGPY_LOG_DIR=<existing dir>
+- PYDEVD_DEBUG_FILE=<existing dir>
+
+There's a batch script to set these before starting VS code [here](https://github.com/microsoft/vscode-jupyter/blob/6e62922e8942fc24f79d7beb666eb69aa9432499/debugpy_logging.cmd#L1-L3).
+
+This generates logs with data like so:
+
+```json
+D+00000.094: Client[1] --> {
+                 "seq": 1,
+                 "type": "request",
+                 "command": "initialize",
+                 "arguments": {
+                     "clientID": "vscode",
+                     "clientName": "Visual Studio Code",
+                     "adapterID": "python",
+                     "pathFormat": "path",
+                     "linesStartAt1": true,
+                     "columnsStartAt1": true,
+                     "supportsVariableType": true,
+                     "supportsVariablePaging": true,
+                     "supportsRunInTerminalRequest": true,
+                     "locale": "en-us",
+                     "supportsProgressReporting": true,
+                     "supportsInvalidatedEvent": true,
+                     "supportsMemoryReferences": true
+                 }
+             }
+
+D+00000.094: /handling #1 request "initialize" from Client[1]/
+             Capabilities: {
+                 "supportsVariableType": true,
+                 "supportsVariablePaging": true,
+                 "supportsRunInTerminalRequest": true,
+                 "supportsMemoryReferences": true
+             }
+
+D+00000.094: /handling #1 request "initialize" from Client[1]/
+             Expectations: {
+                 "locale": "en-us",
+                 "linesStartAt1": true,
+                 "columnsStartAt1": true,
+                 "pathFormat": "path"
+             }
+
+D+00000.094: /handling #1 request "initialize" from Client[1]/
+             Client[1] <-- {
+                 "seq": 3,
+                 "type": "response",
+                 "request_seq": 1,
+                 "success": true,
+                 "command": "initialize",
+                 "body": {
+                     "supportsCompletionsRequest": true,
+                     "supportsConditionalBreakpoints": true,
+                     "supportsConfigurationDoneRequest": true,
+                     "supportsDebuggerProperties": true,
+                     "supportsDelayedStackTraceLoading": true,
+                     "supportsEvaluateForHovers": true,
+                     "supportsExceptionInfoRequest": true,
+                     "supportsExceptionOptions": true,
+                     "supportsFunctionBreakpoints": true,
+                     "supportsHitConditionalBreakpoints": true,
+                     "supportsLogPoints": true,
+                     "supportsModulesRequest": true,
+                     "supportsSetExpression": true,
+                     "supportsSetVariable": true,
+                     "supportsValueFormattingOptions": true,
+                     "supportsTerminateDebuggee": true,
+                     "supportsGotoTargetsRequest": true,
+                     "supportsClipboardContext": true,
+                     "exceptionBreakpointFilters": [
+                         {
+                             "filter": "raised",
+                             "label": "Raised Exceptions",
+                             "default": false,
+                             "description": "Break whenever any exception is raised."
+                         },
+                         {
+                             "filter": "uncaught",
+                             "label": "Uncaught Exceptions",
+                             "default": true,
+                             "description": "Break when the process is exiting due to unhandled exception."
+                         },
+                         {
+                             "filter": "userUnhandled",
+                             "label": "User Uncaught Exceptions",
+                             "default": false,
+                             "description": "Break when exception escapes into library code."
+                         }
+                     ],
+                     "supportsStepInTargetsRequest": true
+                 }
+             }
+```
+
+This is the debugpy.adapter log and shows the DAP messages and their responses.
