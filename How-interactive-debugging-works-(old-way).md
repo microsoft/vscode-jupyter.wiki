@@ -101,3 +101,22 @@ What if the user debugs one cell but then wants to run the kernel for a number o
 Debugpy has a global flag that essentially turns off this watching. That's what the `enable thread tracing` step does. It enables the global flag for debugpy to start watching execution again.
 
 It's not shown in the diagram above, but after debugging is complete, the flag is turned off.
+
+### Add breakpoint to source
+
+Before we execute the cell from the user, we want the cell to stop on the first line in the cell. You might think, why not just send a breakpoint in the attach initialization (or before we enable tracing).
+
+We didn't do that and instead just put a `breakpoint()` instruction in the code that's about to be executed. The reason for this was to prevent VS code from knowing about the breakpoint and showing it in the UI when the response for the setBreakpoint was received.
+
+### Execute the cell
+Finally the cell is ready to execute. We execute it normally and because the first line has a breakpoint, it stops right after that point. 
+
+### Stop event fires
+Once the stop event fires, debugging the cell is just like debugging any python code. Variable and stack frame requests are made. The user can step in and step out. 
+
+### After debugging
+Then what happens after the user goes off the end of the cell? From debugpy's point of view, the process is just running non user code now, so it just keeps going until non user code is hit. 
+
+By disabling the `thread tracing` flag, debugpy will stop listening and normal cells can be executed without debugpy breaking into them.
+
+
