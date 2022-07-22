@@ -1,5 +1,3 @@
-# Kernels (Architecture)
-
 **Pre-requisites**
 * Please read [Terminology](https://github.com/microsoft/vscode-jupyter/wiki/Terminology)
 
