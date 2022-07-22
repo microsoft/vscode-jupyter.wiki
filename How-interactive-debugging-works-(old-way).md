@@ -47,7 +47,6 @@ That causes debugpy to start a server and returns the port to listen on. We use 
 
 ```
 
-This 
 
 ## Attaching
 
@@ -55,5 +54,28 @@ The launch config generated in the previous step is used to attach the debugger 
 
 VS code then transitions to debug mode. It just sits there waiting for an event from the debuggee.
 
-### Translation of file paths
+### Cell File names
+
+The next step is called out as '[replace run cell](https://github.com/microsoft/vscode-jupyter/blob/8b309169fdc69fb177bd67ded7a8c633f992264a/pythonFiles/vscode_datascience_helpers/kernel/addRunCellHook.py#L1)'. 
+
+What is that code doing? It's replacing the IPython runcell method with a new one so that we can set an environment variable **BEFORE** we run a cell. 
+
+Specifically this code here:
+```python
+                predicted_name = __VSCODE_compute_hash(args[1], args[0].execution_count)
+                os.environ["IPYKERNEL_CELL_NAME"] = predicted_name
+```
+
+Internally IPython uses the environment variable `IPYKERNEL_CELL_NAME` to set the name of the pseudo file associated with any code that's [run](https://ipython.readthedocs.io/en/stable/development/execution.html#running-user-code). 
+
+#### Why the special run cell hook?
+
+If we need an environment variable to be set when running a cell, why not just execute some code in the kernel? This diagram might explain why:
+
+![image](https://user-images.githubusercontent.com/19672699/180570337-9a9f956a-3252-4e13-ba0a-db092f19f174.png)
+
+If we're using cells to change the environment variable, those cells themselves end up with the `IPYKERNEL_CELL_NAME` set for them. In the example above, if CELL_2 calls into code in CELL_1, the debugger won't know that it was the original cell 1, and not the second "cell 1" where the variable was set.
+
+To work around this problem, we instead patch the kernel so it sets the variable itself as it executes code. 
+
 ### Changing cell hashes
