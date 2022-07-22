@@ -1,6 +1,16 @@
-## Pre-requisites
+# Kernels (Architecture)
+
+**Pre-requisites**
 * Please read [Terminology](https://github.com/microsoft/vscode-jupyter/wiki/Terminology)
 
-## Contents
-[General overview of Kernel Discovery & Execution in Jupyter (& extension)](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension))  
-[Kernel Discovery (architecture)](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Discovery-(architecture))
+## Overview
+
+The core functionalities offered by the Kernels component are
+
+* Kernel discovery. Responsible for finding Jupyter kernels on user's machine, connecting to remote jupyter servers and turning Python interpreters into Jupyter environments. More details in [general overview](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)) and [code architecture](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Discovery-(architecture))
+* Kernel launcher. Launching the selected Jupyter kernel with proper environment.
+* Execution. Handling the messages between the extension and Jupyter kernel.
+
+
+<img width="1154" alt="image" src="https://user-images.githubusercontent.com/876920/180491237-eda049dc-70de-4fe6-8e22-0aef6761e9a1.png">
+
