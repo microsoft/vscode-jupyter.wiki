@@ -78,4 +78,12 @@ If we're using cells to change the environment variable, those cells themselves 
 
 To work around this problem, we instead patch the kernel so it sets the variable itself as it executes code. 
 
-### Changing cell hashes
+### Remapping file names.
+
+As you can see in the python code above, the `IPYKERNEL_CELL_NAME` is set to the hash of the cell contents plus the execution count. However in the interactive window, we're running code like so:
+
+![image](https://user-images.githubusercontent.com/19672699/180570895-c9a69145-765c-4227-b0b0-ee8450d9a54c.png)
+
+This means when the debugger returns a stack frame, its [source](https://microsoft.github.io/debug-adapter-protocol/specification#Types_Source) member will be pointing to something like `ipython_34343434343434.py`. This is obviously not the same as `manualTestFile.py` which is where we want the IP indicator to be in VS code when the stop event fires.
+
+Debugpy allows us to send a [custom message](https://github.com/microsoft/vscode-jupyter/blob/c68a25624fb3f46656795ef8a4d66a2db8e368ca/src/interactive-window/debugger/interactiveWindowDebugger.node.ts#L98) to have it remap the `ipython_34343434343434.py` into `manualTestFile.py`. This means when the source locations in the stack frame responses come to VS code, it will just open the correct file.
