@@ -121,5 +121,5 @@ By disabling the `thread tracing` flag, debugpy will stop listening and normal c
 
 ![image](https://user-images.githubusercontent.com/19672699/180573003-2d3c11ca-6b82-422d-b7c3-61ebf0323a9f.png)
 
-
+This is different than normal notebook debugging, where debugpy detaches from the kernel altogether.
 
