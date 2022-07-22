@@ -87,3 +87,17 @@ As you can see in the python code above, the `IPYKERNEL_CELL_NAME` is set to the
 This means when the debugger returns a stack frame, its [source](https://microsoft.github.io/debug-adapter-protocol/specification#Types_Source) member will be pointing to something like `ipython_34343434343434.py`. This is obviously not the same as `manualTestFile.py` which is where we want the IP indicator to be in VS code when the stop event fires.
 
 Debugpy allows us to send a [custom message](https://github.com/microsoft/vscode-jupyter/blob/c68a25624fb3f46656795ef8a4d66a2db8e368ca/src/interactive-window/debugger/interactiveWindowDebugger.node.ts#L98) to have it remap the `ipython_34343434343434.py` into `manualTestFile.py`. This means when the source locations in the stack frame responses come to VS code, it will just open the correct file.
+
+This custom message is sent in the `Remap source files` event in the sequence diagram.
+
+### Enable thread tracing
+
+So the debugger is attached and we have the file paths correct when execution happens, what is the `enable thread tracing` step?
+
+When debugpy is injected into a python process, it watches the execution of every line to see if it should be hitting breakpoints or not. This is really slow. This is okay if we're debugging a cell, but what about afterwards? 
+
+What if the user debugs one cell but then wants to run the kernel for a number of cells afterwards? We don't want the overhead of debugpy watching every line executing.
+
+Debugpy has a global flag that essentially turns off this watching. That's what the 'enable thread tracing' step does. It enables the global flag for debugpy to start watching execution again.
+
+It's not shown in the diagram above, but after debugging is complete, the flag is turned off.
