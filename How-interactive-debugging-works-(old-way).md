@@ -98,6 +98,6 @@ When debugpy is injected into a python process, it watches the execution of ever
 
 What if the user debugs one cell but then wants to run the kernel for a number of cells afterwards? We don't want the overhead of debugpy watching every line executing.
 
-Debugpy has a global flag that essentially turns off this watching. That's what the 'enable thread tracing' step does. It enables the global flag for debugpy to start watching execution again.
+Debugpy has a global flag that essentially turns off this watching. That's what the `enable thread tracing` step does. It enables the global flag for debugpy to start watching execution again.
 
 It's not shown in the diagram above, but after debugging is complete, the flag is turned off.
