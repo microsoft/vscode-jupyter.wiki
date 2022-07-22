@@ -69,7 +69,7 @@ VS code sends DAP messages to the debugger to prepare it for debugging. They gen
 
 ### What happens when a breakpoint hits
 
-Debugging a process isn't really useful unless you can actually 'stop' at some point in the process and inspect state. This is handled by the server sending a [stopped](https://microsoft.github.io/debug-adapter-protocol/specification#Events_Stopped). The stopped event indicates why (you stepped, you hit a breakpoint).
+Debugging a process isn't really useful unless you can actually 'stop' at some point in the process and inspect state. This is handled by the server sending a [stopped](https://microsoft.github.io/debug-adapter-protocol/specification#Events_Stopped) event. The stopped event indicates why it stopped (you stepped, you hit a breakpoint).
 
 VS code then needs to fill out its variable windows, so it sends a bunch of requests:
 - [Threads](https://microsoft.github.io/debug-adapter-protocol/specification#Requests_Threads) to get the list of threads
