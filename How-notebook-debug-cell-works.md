@@ -1,4 +1,4 @@
-Notebook cell debugging is similar to [python](https://github.com/microsoft/vscode-jupyter/wiki/How-python-debugging-works) debugging works. However it uses a DebugAdapter instead of just a DebugAdapterDescriptor.
+Notebook cell debugging is similar to how [python](https://github.com/microsoft/vscode-jupyter/wiki/How-python-debugging-works) debugging works. However it uses a DebugAdapter instead of just a DebugAdapterDescriptor.
 
 There's a number of classes involved. This sequence diagram describes how they interact:
 
