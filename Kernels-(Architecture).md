@@ -23,7 +23,7 @@ Below graphs is a bird view of where kernels are loaded from, how they are launc
     * Before starting kernels from Python environments, we need to activate the environment first to ensure the kernel process have all the required environment variables loaded
 * Once the kernels are started, we can communicate with the kernels through the same library and protocol ([Jupyter Messaging Protocol](https://jupyter-protocol.readthedocs.io/en/latest/messaging.html)). The message handling component is also exposed publicly to allow features to be built on top, including
   * Update notebook cell outputs through `NotebookController`
-  * Handle [ipywidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets)
+  * Handle [IPywidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets)
   * Handle [Debugging](https://github.com/microsoft/vscode-jupyter/wiki/How-debuggers-work)
 
 
