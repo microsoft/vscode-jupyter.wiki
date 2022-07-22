@@ -2,7 +2,7 @@ Notebook cell debugging is similar to [python](https://github.com/microsoft/vsco
 
 There's a number of classes involved. This sequence diagram describes how they interact:
 
-![image](https://user-images.githubusercontent.com/19672699/180578890-67b78390-4fd6-4483-aad1-1a2ec2aba8ca.png)
+![image](https://user-images.githubusercontent.com/19672699/180579411-59e57613-26f0-4ca0-8367-b9802fa00482.png)
 
 <!--
 
@@ -17,7 +17,6 @@ participant DebuggingManager
 participant Debugger
 participant KernelDebugAdapter
 participant DebugCellController
-participant DebugAdapterInlineImplementation
 participant IPython
 VS Code->DebuggingManager:Debug cell clicked
 DebuggingManager->*Debugger:creates with an attach
@@ -25,8 +24,7 @@ Debugger->VS Code:create attach debug session
 VS Code->DebuggingManager:create debug adapter
 DebuggingManager->*KernelDebugAdapter:creates
 DebuggingManager->*DebugCellController:creates
-DebuggingManager->*DebugAdapterInlineImplementation:creates (with KernelDebugAdapter and DebugCellController)
-DebugAdapterInlineImplementation->VS Code:debug adapter
+DebuggingManager->VS Code:returns debug adapter
 VS Code->KernelDebugAdapter:handleMessage - Initialize
 KernelDebugAdapter->KernelDebugAdapter:Translate file paths
 KernelDebugAdapter->IPython:requestDebug - Initialize
@@ -41,5 +39,20 @@ KernelDebugAdapter<->DebugCellController:willSendEvent?
 
 KernelDebugAdapter->VS Code:onDidSendMessage - setBreakpoints response
 
-
 -->
+
+These different steps are described in detail below:
+
+### Debug cell clicked
+### Create of Debugger with an attach
+### Launch attach debug session
+### Creation of KernelDebugAdapter
+### Creation of DebugCellController
+### return DebugAdapter
+### handleMessage Initialize
+### Translate file paths
+### requestDebug - Initialize
+### onIOPubMessage - Initialize response
+### willSendEvent?
+### onDidSendMessage - Initialize response
+
