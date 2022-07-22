@@ -4,7 +4,9 @@ This page will describe how this debugging is implemented under the covers.
 
 ### What does debug cell do?
 
-![image](https://user-images.githubusercontent.com/19672699/180502340-fe59ae64-d349-4514-a3e2-29a29733cd74.png)<!--
+![image](https://user-images.githubusercontent.com/19672699/180502340-fe59ae64-d349-4514-a3e2-29a29733cd74.png)
+
+<!--
  Generated at https://sequencediagram.org/ with the following text:
 title Interactive Window Debugging
 
