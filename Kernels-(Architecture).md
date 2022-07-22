@@ -25,6 +25,7 @@ Below graphs is a bird view of where kernels are loaded from, how they are launc
   * Update notebook cell outputs through `NotebookController`
   * Handle [IPyWidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets)
   * Handle [Debugging](https://github.com/microsoft/vscode-jupyter/wiki/How-debuggers-work)
+  * Exposed to [3rd party extensions](https://github.com/microsoft/vscode-jupyter/wiki/Accessing-Jupyter-Kernels-from-3rd-party-extensions)
 
 
 <img width="1213" alt="image" src="https://user-images.githubusercontent.com/876920/180497952-8c084830-60c3-44bd-b6f3-3e11f507a1e5.png">
