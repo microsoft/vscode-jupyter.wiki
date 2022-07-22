@@ -14,9 +14,15 @@ Below graphs is a bird view of where kernels are from, how they are launched and
 
 * The kernel component can list all kernels found from multiple sources. The source of kernels limits how a kernel can be launched.
   * Globally installed kernel specs are started as separate processes by default and the extension will connect to it through `zeromq`.
-    * If `zeromq` is not available, then we would attempt to launch `jupyter notebook|lab` and connect to the kernels through Jupyter Server API.
+    * If `zeromq` is not available/enabled, then we would attempt to launch `jupyter notebook|lab` and connect to the kernels through Jupyter Server API.
   * Jupyter servers created outside of the extension can be connected and communicated through Jupyter Server API.
-  * Lastly, Python environments can be used as "kernel" (see [details](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#4-listing-python-environments-as-kernels))
+  * Lastly, Python environments can be used as "kernel" (see [details](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#4-listing-python-environments-as-kernels)), we would install `ipykernel` to the Python environment and start the kernel process.
+    * There might be Jupyter kernel specs installed in Python environments, they can be started like the globally installed kernel specs
+    * Before starting kernels from Python environments, we need to activate the environment first to ensure the kernel process have all the required environment variables loaded
+* Once the kernels are started, we can communicate with the kernels through the same library and protocol ([Jupyter Messaging Protocol](https://jupyter-protocol.readthedocs.io/en/latest/messaging.html)). The message handling component is also exposed publicly to allow features to be built on top, including
+  * Update notebook cell outputs through `NotebookController`
+  * Handle [ipywidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets)
+  * Handle [Debugging](https://github.com/microsoft/vscode-jupyter/wiki/How-debuggers-work)
 
-<img width="1154" alt="image" src="https://user-images.githubusercontent.com/876920/180491237-eda049dc-70de-4fe6-8e22-0aef6761e9a1.png">
 
+<img width="1213" alt="image" src="https://user-images.githubusercontent.com/876920/180497952-8c084830-60c3-44bd-b6f3-3e11f507a1e5.png">
