@@ -12,7 +12,7 @@ The core functionalities offered by the Kernels component are
 
 --- 
 
-Below graphs is a bird view of where kernels are from, how they are launched and what's being exposed once kernels are launched and connected:
+Below graphs is a bird view of where kernels are loaded from, how they are launched and what's being exposed once kernels are launched and connected:
 
 * The kernel component can list all kernels found from multiple sources. The source of kernels limits how a kernel can be launched.
   * Globally installed kernel specs are started as separate processes by default and the extension will connect to it through `zeromq`.
