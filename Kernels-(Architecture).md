@@ -10,7 +10,7 @@ The core functionalities offered by the Kernels component are
   * Kernel launcher. [Launching](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#launchingstarting-kernels) the selected Jupyter kernel with proper environment.
 * Execution. Handling the messages between the extension and Jupyter kernel.
 
---- 
+## How does it work end to end
 
 Below graphs is a bird view of where kernels are loaded from, how they are launched and what's being exposed once kernels are launched and connected:
 
