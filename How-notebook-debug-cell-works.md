@@ -2,7 +2,7 @@ Notebook cell debugging is similar to how [python](https://github.com/microsoft/
 
 There's a number of classes involved. This sequence diagram describes how they interact:
 
-![image](https://user-images.githubusercontent.com/19672699/180579411-59e57613-26f0-4ca0-8367-b9802fa00482.png)
+![image](https://user-images.githubusercontent.com/19672699/180581276-900ae071-9db4-4d94-9f5e-d9ffede162cc.png)
 
 <!--
 
@@ -28,17 +28,13 @@ DebuggingManager->VS Code:returns debug adapter
 VS Code->KernelDebugAdapter:handleMessage - Initialize
 KernelDebugAdapter->KernelDebugAdapter:Translate file paths
 KernelDebugAdapter->IPython:requestDebug - Initialize
-IPython->KernelDebugAdapter:onIOPubMessage - Initialize response
+IPython->KernelDebugAdapter:requestDebug - Initialize response
 KernelDebugAdapter<->DebugCellController:willSendEvent?
 KernelDebugAdapter->VS Code:onDidSendMessage - Initialize response
-VS Code->KernelDebugAdapter:handleMessage - setBreakpoints
-KernelDebugAdapter->KernelDebugAdapter:Translate file paths
-KernelDebugAdapter->IPython:requestDebug - setBreakpoints
-IPython->KernelDebugAdapter:onIOPubMessage - setBreakpoints response
+note over VS Code,IPython:normal debugging is established
+IPython->KernelDebugAdapter:onIOPubMessage - stopped event
 KernelDebugAdapter<->DebugCellController:willSendEvent?
-
-KernelDebugAdapter->VS Code:onDidSendMessage - setBreakpoints response
-
+KernelDebugAdapter->VS Code:onDidSendMessage - stopped
 -->
 
 These different steps are described in detail below:
@@ -109,10 +105,29 @@ Now you might wonder did `IPython` implement its own debugger?
 
 No, it actually loads `debugpy` into itself and forwards `DAP` requests to `debugpy`.
 
-### onIOPubMessage - Initialize response
+### requestDebug - Initialize response
 
-[Events](https://jupyter-client.readthedocs.io/en/latest/messaging.html#debug-event) from `debugpy` come back on the IO pub channel.
+Since the `requestDebug` is just a normal jupyter message, the response is handled just like an execute. 
 
 ### willSendEvent?
+
+At this point the `KernelDebugAdapter` has the response from `IPython`. It then gives the `DebugCellController` the chance to swallow the message (or send a different response). For `Initialize` the message is ignored.
+
 ### onDidSendMessage - Initialize response
+
+The `KernelDebugAdapter` then fires an event for VS code to handle that contains the response.
+
+This same pattern is used to handle requests and responses until debugging is setup.
+
+### onIOPubMessage: stopped event
+
+At some point `debugpy` will need to send an event to VS code to indicate the process has stopped. Since there's no 'event' mechanism in the JMP, an out of bound [message](https://jupyter-client.readthedocs.io/en/latest/messaging.html#debug-event) is delivered on the IO Pub channel.
+
+### willSendEvent?
+
+Just like with the responses to `DAP` messages, the `DebugCellController` is given the chance to swallow or change the stopped event. This is where the `RunByLineController` (if it was used here) would make a different choice and alter the behavior of the stopped event.
+
+### onDidSendMessage - stopped
+
+The stopped event is forwarded onto VS code, indicating that the debugger should stop. After this event is received in VS code, just like with [Python](https://github.com/microsoft/vscode-jupyter/wiki/How-python-debugging-works#what-happens-when-a-breakpoint-hits), VS code will then ask the `KernelDebugAdapter` for variables, stack frames, threads, and modules.
 
