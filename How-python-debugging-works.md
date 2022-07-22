@@ -24,7 +24,7 @@ This would look like so in a launch.json:
     },
 ```
 
-ONn launch, VS code will use the launch.json entry descriptors and call into the `DebugAdapterDescriptorFactory::createDebugAdapterDescriptor` for the registered type.
+On launch, VS code will use the launch.json entry descriptors and call into the `DebugAdapterDescriptorFactory::createDebugAdapterDescriptor` for the registered type.
 
 The python extension would then return a structure describing an executable to run. That executable is a 'debug' server that is expected to communicate with VS code over stdio. That server handles 'debugging' the python file.
 
