@@ -60,7 +60,28 @@ The DAP has messages for stuff like:
 
 ### Messages on startup
 
+VS code sends DAP messages to the debugger to prepare it for debugging. They generally follow this order:
+
+- [Initialize](https://microsoft.github.io/debug-adapter-protocol/specification#Requests_Initialize) - First message always. Indicates capabilities supported by the client and the server responds with which capabilities it allows. This might be something like whether or not it supports fetching variable values.
+- [Launch](https://microsoft.github.io/debug-adapter-protocol/specification#Requests_Launch) - Second message when launching. Contains the data in the launch.json. In debugpy's case, this would be python interpreter to use, the script to debug, arguments, environment, and a bunch of other flags. 
+- [Set Breakpoints](https://microsoft.github.io/debug-adapter-protocol/specification#Requests_SetBreakpoints) - Breakpoints are sent prior to a 'configurationDone' message so that the process has all of its breakpoints before the debugging actually starts
+- [Configuration Done](https://microsoft.github.io/debug-adapter-protocol/specification#Requests_ConfigurationDone) - VS code sends this if the debugger supports it, but basically it means no more messages, go ahead and start debugging.
+
 ### What happens when a breakpoint hits
+
+Debugging a process isn't really useful unless you can actually 'stop' at some point in the process and inspect state. This is handled by the server sending a [stopped](https://microsoft.github.io/debug-adapter-protocol/specification#Events_Stopped). The stopped event indicates why (you stepped, you hit a breakpoint).
+
+VS code then needs to fill out its variable windows, so it sends a bunch of requests:
+- [Threads](https://microsoft.github.io/debug-adapter-protocol/specification#Requests_Threads) to get the list of threads
+- [Stack Trace](https://microsoft.github.io/debug-adapter-protocol/specification#Requests_StackTrace) for the active thread to get the list of frames
+- [Scopes](https://microsoft.github.io/debug-adapter-protocol/specification#Requests_Scopes) to get scopes for variables (this would be like current function, global, etc). Scope values contain a reference to retrieve variables for a scope.
+- [Variables](https://microsoft.github.io/debug-adapter-protocol/specification#Requests_Variables) to get the list of variables for the currently showing scope.
+
+You can see in VS code what the result of those different requests look like:
+
+![image](https://user-images.githubusercontent.com/19672699/180487664-4c37856b-3cda-446e-9da2-e0a5b0f9783e.png)
+
+In this image there were multiple scopes for the current stack frame.
 
 ### Looking at messages yourself
 
