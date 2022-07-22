@@ -8,7 +8,7 @@
 * [Profiling](https://github.com/Microsoft/vscode-jupyter/wiki/profiling)
 * [Coding Guidelines](https://github.com/Microsoft/vscode-jupyter/wiki/Coding-Guidelines)
 
-#### Code architecture
+#### Code Architecture
 * [Kernels](https://github.com/microsoft/vscode-jupyter/wiki/Kernels-(Architecture))
 * [Intellisense](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks)
 * [Debugging](https://github.com/microsoft/vscode-jupyter/wiki/How-debuggers-work)
