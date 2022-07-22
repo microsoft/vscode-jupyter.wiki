@@ -12,6 +12,8 @@ In order to hook into that workflow, the Python extension calls `registerDebugAd
 
 This sets up VS code to call the Python extension whenever a debug launch of type `python` occurs.
 
+#### Launch.json
+
 This would look like so in a launch.json:
 
 ```json
