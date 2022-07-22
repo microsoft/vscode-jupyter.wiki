@@ -56,7 +56,7 @@ VS code then transitions to debug mode. It just sits there waiting for an event 
 
 ### Cell File names
 
-The next step is called out as '[replace run cell](https://github.com/microsoft/vscode-jupyter/blob/8b309169fdc69fb177bd67ded7a8c633f992264a/pythonFiles/vscode_datascience_helpers/kernel/addRunCellHook.py#L1)'. 
+The next step is called out as '[Replace kernel's run cell handler](https://github.com/microsoft/vscode-jupyter/blob/8b309169fdc69fb177bd67ded7a8c633f992264a/pythonFiles/vscode_datascience_helpers/kernel/addRunCellHook.py#L1)'. 
 
 What is that code doing? It's replacing the IPython runcell method with a new one so that we can set an environment variable **BEFORE** we run a cell. 
 
