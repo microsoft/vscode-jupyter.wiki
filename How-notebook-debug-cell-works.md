@@ -43,7 +43,7 @@ These different steps are described in detail below:
 
 The first step is the user clicking the 'Debug cell' button.  
 
-The command handler then generates a launch.json entry that looks something like so:
+The command handler then generates a [launch configuration](https://code.visualstudio.com/Docs/editor/debugging#_launch-configurations) entry that looks something like so (it's not literally json, but rather a struct in memory):
 
 ```json
         {
@@ -57,8 +57,8 @@ The command handler then generates a launch.json entry that looks something like
 ```
 
 where
-- the type relates to a registered [DebugAdapterDescriptorFactory](https://code.visualstudio.com/api/references/vscode-api#DebugAdapterDescriptorFactory) that generates [DebugAdapterInlineImplementation](https://code.visualstudio.com/api/references/vscode-api#DebugAdapterInlineImplementation) objects. 
-- it attaches to the kernel
+- the "type" relates to a registered [DebugAdapterDescriptorFactory](https://code.visualstudio.com/api/references/vscode-api#DebugAdapterDescriptorFactory) that generates [DebugAdapterInlineImplementation](https://code.visualstudio.com/api/references/vscode-api#DebugAdapterInlineImplementation) objects. 
+- the "request" is an attach
 - it has extra properties indicating which cell and whether or not it's debug cell or run by line. 
 
 ### Create of Debugger with an attach
