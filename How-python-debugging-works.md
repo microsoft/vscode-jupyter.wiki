@@ -34,8 +34,8 @@ The structure describing the server would look something like so:
 
 ```json
 {
-   executable: "c:\\users\\rich\\miniconda\\envs\\myenv\\scripts\\python.exe"
-   args: [
+   "executable": "c:\\users\\rich\\miniconda\\envs\\myenv\\scripts\\python.exe"
+   "args": [
       "'c:\\Users\\rich\\.vscode\\extensions\\ms-python.python-2022.10.1\\pythonFiles\\lib\\python\\debugpy\\launcher'",
       "57624",
       "--",
