@@ -2,17 +2,27 @@ What is the difference between `raw` mode and `jupyter` mode for kernels? What r
 
 #### `Jupyter' kernels
 
-The original way we connected to kernels was by just connecting to a running jupyter server using the [jupyterlab services](https://www.npmjs.com/package/@jupyterlab/services) API. 
+The jupyter organization provides a [server](https://jupyter-server.readthedocs.io/en/latest/) that allows for connecting to different kernels. Something like so:
 
-Essentially you create a connection settings object that describes the URI for the server and pass it into the `jupyterlab services` API. 
+![image](https://user-images.githubusercontent.com/19672699/180885115-d9acc71b-e0cb-45c8-a0c0-cb2e0d78462d.png)
 
-We still support this method for two reasons:
-1. Remote connections - Users can bring their own jupyter servers. With their own jupyter servers, they simply provide a URI and we use the `jupyterlab API` to connect to them.
-2. Raw not supported - 
+In the jupyter extension, we call this [jupyter](https://github.com/microsoft/vscode-jupyter/tree/main/src/kernels/jupyter) kernels. 
+
+Essentially you create a connection settings object that describes the URI for the server and pass it into the [jupyterlab services](https://www.npmjs.com/package/@jupyterlab/services) API. The API will then allow us to:
+- List existing kernels
+- List existing sessions
+- Start new kernels
+- Execute code on those kernels
 
 #### `Raw' Kernels
 
-Raw for us means without a Jupyter server in the middle. 
+What then are [raw kernels](https://github.com/microsoft/vscode-jupyter/tree/main/src/kernels/raw)? This is the same diagram but with raw kernels instead:
+
+![image](https://user-images.githubusercontent.com/19672699/180885774-09674dd2-5dd8-449f-97f0-5258c999558f.png)
+
+Raw kernels means talking directly to the kernel process instead of going through the jupyter server.
+
+### How does raw work differently than Jupyter?
 
 Given this kernelspec:
 ```json
