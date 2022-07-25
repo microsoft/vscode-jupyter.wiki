@@ -2,7 +2,7 @@ Notebook cell debugging is similar to how [python](https://github.com/microsoft/
 
 There's a number of classes involved. This sequence diagram describes how they interact:
 
-![image](https://user-images.githubusercontent.com/19672699/180581276-900ae071-9db4-4d94-9f5e-d9ffede162cc.png)
+![image](https://user-images.githubusercontent.com/19672699/180843965-692c4b40-716a-4ba0-8767-907f497c40fd.png)
 
 <!--
 
@@ -31,6 +31,13 @@ KernelDebugAdapter->IPython:requestDebug - Initialize
 IPython->KernelDebugAdapter:requestDebug - Initialize response
 KernelDebugAdapter<->DebugCellController:willSendEvent?
 KernelDebugAdapter->VS Code:onDidSendMessage - Initialize response
+VS Code->KernelDebugAdapter:handleMessage - ConfigurationDone
+KernelDebugAdapter->KernelDebugAdapter:Translate file paths
+KernelDebugAdapter->IPython:requestDebug - ConfigurationDone
+IPython->KernelDebugAdapter:requestDebug - ConfiguratioDone response
+KernelDebugAdapter<->DebugCellController:willSendEvent
+DebugCellController->IPython:execute cell
+KernelDebugAdapter->VS Code:onDidSendMessage - ConfigurationDone response
 note over VS Code,IPython:normal debugging is established
 IPython->KernelDebugAdapter:onIOPubMessage - stopped event
 KernelDebugAdapter<->DebugCellController:willSendEvent?
@@ -117,6 +124,12 @@ At this point the `KernelDebugAdapter` has the response from `IPython`. It then 
 The `KernelDebugAdapter` then fires an event for VS code to handle that contains the response.
 
 This same pattern is used to handle requests and responses until debugging is setup.
+
+### ConfigurationDone message exception
+
+Except for the [ConfigurationDone](https://microsoft.github.io/debug-adapter-protocol/specification#Requests_ConfigurationDone) message. When this message comes back from the debugger, it means debugging is established. VS code is now 'attached' to the kernel.
+
+This is when the `DebugCellController` intercepts the message and tells the kernel to start executing a cell.
 
 ### onIOPubMessage: stopped event
 
