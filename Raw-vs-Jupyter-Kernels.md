@@ -49,7 +49,7 @@ whereas a jupyter kernel will:
 
 Why did we bother with this? All of those extra steps seem unnecessary when the `jupyter lab` services API is so simple.
 
-There's a number of reasons:
+There are a number of reasons:
 
 | Reason   |     Description |
 |----------|-------------|
