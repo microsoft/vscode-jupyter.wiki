@@ -1,6 +1,6 @@
 What is the difference between `raw` mode and `jupyter` mode for kernels? What reasons did we have to make this difference?
 
-#### `Jupyter' kernels
+### `Jupyter' kernels
 
 The jupyter organization provides a [server](https://jupyter-server.readthedocs.io/en/latest/) that allows for connecting to different kernels. Something like so:
 
@@ -14,9 +14,9 @@ Essentially you create a connection settings object that describes the URI for t
 - Start new kernels
 - Execute code on those kernels
 
-#### `Raw' Kernels
+### `Raw' Kernels
 
-What then are [raw kernels](https://github.com/microsoft/vscode-jupyter/tree/main/src/kernels/raw)? This is the same diagram but with raw kernels instead:
+What then are [raw kernels](https://github.com/microsoft/vscode-jupyter/tree/main/src/kernels/raw)? This is the same diagram but with raw kernels:
 
 <img src="https://user-images.githubusercontent.com/19672699/180885774-09674dd2-5dd8-449f-97f0-5258c999558f.png" height=400/>
 
@@ -45,7 +45,7 @@ whereas a jupyter kernel will:
 - Compute a [connection info](https://github.com/microsoft/vscode-jupyter/blob/98d802e2c626a6767a38a552c41fa9e431cf8c3b/src/kernels/jupyter/jupyterConnection.ts#L63) for the server URI
 - Connect using a normal Web socket to the URI and the 'name' of the kernel. 
 
-#### Why use raw?
+### Why use raw?
 
 Why did we bother with this? All of those extra steps seem unnecessary when the `jupyter lab` services API is so simple.
 
@@ -64,3 +64,14 @@ There are a number of reasons:
 | Raw kernels don't write notebook checkpoint files | [vscode-jupyter 6510](https://github.com/microsoft/vscode-jupyter/issues/6510) |
 | Raw kernels can use private ports. |Jupyter opens public ports on the machine.|
 | Raw kernels are easier to setup environment variables. | Since the jupyter server starts with an environment, all kernels share this environment unless the kernelspec has an override. This means for a jupyter kernel, the kernel spec has to be updated just before running a kernel. In the raw case, we just compute the environment in memory and pass it to the raw kernel |
+| Jupyter server flakiness | We consistently found startup issues when running jupyter in our CI tests. This seems to have calmed down, but anytime there's more code involved in a way to do something, there's more points of failure. Using raw eliminates a big chunk of code in the middle. |
+
+### Why keep jupyter kernels around then?
+
+We still support jupyter kernels for a number of reasons:
+
+| Reason   |     Description |
+|----------|-------------|
+| ZeroMQ not supported everywhere | ZeroMQ uses native node modules, so we can't ship support for every OS out there. It also has some libstdc++ dependencies that may or may not be installed on a Unix machine. If we want to run everywhere, we need to use Jupyter sometimes |
+| Remote| We support connecting to a remote server URI to allow people to bring their own hardware. In fact this is the only way web support works at the moment|
+
