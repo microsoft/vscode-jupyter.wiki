@@ -44,3 +44,13 @@ VS Code-#pink>KernelDebugAdapter:handleMessage "step in"
 KernelDebugAdapter-#pink>IPython:requestDebug "step in"
 
 -->
+
+Differences are described below.
+
+### Different controller
+
+Instead of a `DebugCellController`, a `RunByLineController` is created. This class intercepts messages from the debugger differently than the `DebugCellController` does. This intercepting is done in the willSendEvent override.
+
+### Overriding what happens on a stop event
+
+In a _run by line_ situation, the IP indicator is only supposed to step over lines in the cell. Internally this is done by doing a step into over and over. If the step into falls into another cell (or another module), the `RunByLineController` issues another step to continue until the IP indicator lands in the cell again.
