@@ -1,13 +1,13 @@
 Notebook Run by line is very close to [debugging a cell](https://github.com/microsoft/vscode-jupyter/wiki/How-notebook-debug-cell-works). The differences in the sequence diagram are highlighted below:
 
-![image](https://user-images.githubusercontent.com/19672699/180845309-8712b8e3-93bb-431c-a3e1-1878e6a448d8.png)
+![image](https://user-images.githubusercontent.com/19672699/180846833-5bd8e04d-ceac-4c3f-8123-f1bfba157874.png)
 
 
 <!-- 
 
 Generated at https://sequencediagram.org/ with this code:
 
-title Notebook Cell Debugging
+title Notebook Run By Line
 
 participant VS Code
 participant DebuggingManager
