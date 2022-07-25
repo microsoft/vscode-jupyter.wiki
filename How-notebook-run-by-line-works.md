@@ -54,3 +54,11 @@ Instead of a `DebugCellController`, a `RunByLineController` is created. This cla
 ### Overriding what happens on a stop event
 
 In a _run by line_ situation, the IP indicator is only supposed to step over lines in the cell. Internally this is done by doing a step into over and over. If the step into falls into another cell (or another module), the `RunByLineController` issues another step to continue until the IP indicator lands in the cell again.
+
+That is happening in this sequence of events above:
+- willSendEvent for stopped event
+- willSendEvent says true, so `KernelDebugAdapter` does not send the stopped event to VS code
+- willSendEvent issues a 'stepin' request to the adapter
+- `KernelDebugAdapter` issues a 'customRequest' to the debugger
+- `VS Code` turns that custom request into a message
+- `KernelDebugAdapter` sends the request to debugpy inside the kernel
