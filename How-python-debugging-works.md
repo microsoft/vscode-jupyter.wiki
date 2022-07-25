@@ -2,7 +2,7 @@ This page talks about how the python extension debugs a local python script from
 
 If you want to know how to **use** the python debugger, go [here](https://code.visualstudio.com/docs/python/debugging)
 
-### Pieces involved
+### How does VS code allow for custom debuggers?
 
 ![image](https://user-images.githubusercontent.com/19672699/180329737-3b93db23-4e80-4088-bb1b-e711d44d0ec0.png)
 
@@ -10,7 +10,7 @@ If you want to know how to **use** the python debugger, go [here](https://code.v
 
 In order to hook into that workflow, the Python extension calls `registerDebugAdapterDescriptorFactory` with a type of `python`. (See [here](https://code.visualstudio.com/api/references/vscode-api) for a description of the registerDebugAdapterDescriptorFactory API)
 
-This sets up VS code to call the Python extension whenever a debug launch of type `python` occurs.
+This tells VS code to call the Python extension whenever a debug launch of type `python` occurs.
 
 #### Launch.json
 
