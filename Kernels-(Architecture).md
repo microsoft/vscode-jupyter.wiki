@@ -9,6 +9,7 @@ The core functionalities offered by the Kernels component are
   * Discovery. Responsible for finding Jupyter [kernel specs](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#kernel-specs) on user's machine, connecting to [remote jupyter servers](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#3-remote-kernel-specs) and [turning Python Environments](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#4-listing-python-environments-as-kernels) into Jupyter specs. 
   * Kernel launcher. [Launching](https://github.com/microsoft/vscode-jupyter/wiki/General-overview-of-Kernel-Discovery-&-Execution-in-Jupyter-(&-extension)#launchingstarting-kernels) the selected Jupyter kernel with proper environment.
 * Execution. Handling the messages between the extension and Jupyter kernel.
+* Raw vs Jupyter kernels. There are [two types](https://github.com/microsoft/vscode-jupyter/wiki/Raw-vs-Jupyter-Kernels) of connections we create.
 
 ## How does it work end to end
 
