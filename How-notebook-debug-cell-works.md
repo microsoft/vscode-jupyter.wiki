@@ -103,6 +103,14 @@ The `KernelDebugAdapter` then parses the contents of the message and translates 
 
 How does it know the file paths? `IPython` has a new special message - [dumpCell](https://jupyter-client.readthedocs.io/en/stable/messaging.html#additions-to-the-dap). This takes the contents of a cell and generates a temporary file for it. That temporary file is used as the translated file path.
 
+#### Why do we need dumpCell? 
+
+Why not just translate the paths in the message to the <ipython-hash.py> format? This has a couple of advantages:
+
+- Stepping into other cells from the point of the view of the debugger is just another file.
+- dumpCell is on the remote machine so file paths are always local to the kernel
+- ipykernel didn't need a [custom message](https://github.com/microsoft/vscode-jupyter/wiki/How-interactive-debugging-works-(old-way)#remapping-file-names) so that debugpy knew how to map files
+
 ### requestDebug - Initialize
 
 The `Initialize` message is then sent to `IPython` by making the jupyter [requestDebug](https://jupyter-client.readthedocs.io/en/latest/messaging.html#debug-request) call.
