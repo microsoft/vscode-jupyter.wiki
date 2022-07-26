@@ -6,9 +6,9 @@ The jupyter organization provides a [server](https://jupyter-server.readthedocs.
 
 <img src="https://user-images.githubusercontent.com/19672699/180885115-d9acc71b-e0cb-45c8-a0c0-cb2e0d78462d.png" height=400/>
 
-In the jupyter extension, we call this [jupyter](https://github.com/microsoft/vscode-jupyter/tree/main/src/kernels/jupyter) kernels. 
+In the jupyter extension, we call these [jupyter](https://github.com/microsoft/vscode-jupyter/tree/main/src/kernels/jupyter) kernels. 
 
-Essentially you create a connection settings object that describes the URI for the server and pass it into the [jupyterlab services](https://www.npmjs.com/package/@jupyterlab/services) API. The API will then allow us to:
+To use them, we just create a connection settings object that describes the URI for the server and pass it to the [jupyterlab services](https://www.npmjs.com/package/@jupyterlab/services) API. The API will then allow us to:
 - List existing kernels
 - List existing sessions
 - Start new kernels
