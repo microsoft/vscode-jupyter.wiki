@@ -105,7 +105,7 @@ How does it know the file paths? `IPython` has a new special message - [dumpCell
 
 ### requestDebug - Initialize
 
-The `Initialize` message is then sent to `IPython` by making the jupyter `[requestDebug](https://jupyter-client.readthedocs.io/en/latest/messaging.html#debug-request)` call.
+The `Initialize` message is then sent to `IPython` by making the jupyter [requestDebug](https://jupyter-client.readthedocs.io/en/latest/messaging.html#debug-request) call.
 
 Now you might wonder did `IPython` implement its own debugger? 
 
