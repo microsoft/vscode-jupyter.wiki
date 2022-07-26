@@ -99,7 +99,7 @@ The `KernelDebugAdapter`'s handleMessage is called with the contents of the `Ini
 
 ### Translate file paths
 
-The `KernelDebugAdapter` then parses the contents of the message and translates the cell URI's in it to the expected `file name` paths debugpy will be seeing in `IPython`.
+The `KernelDebugAdapter` then parses the contents of the message and translates the cell URI's in it to the expected `file name` paths debugpy will be seeing in `IPython`. This has to happen on every request (well because each request has the cell URI and not the paths the debugger expects)
 
 How does it know the file paths? `IPython` has a new special message - [dumpCell](https://jupyter-client.readthedocs.io/en/stable/messaging.html#additions-to-the-dap). This takes the contents of a cell and generates a temporary file for it. That temporary file is used as the translated file path.
 
