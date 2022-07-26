@@ -80,7 +80,7 @@ The `DebuggingManager` just starts debugging with the configuration. This switch
 
 Because a `DebugAdapterDescriptorFactory` was registered and its type was passed in the launch config, VS code will then attempt to create a DebugAdapterDescriptor. 
 
-The [KernelDebugAdapter](https://github.com/microsoft/vscode-jupyter/blob/c68a25624fb3f46656795ef8a4d66a2db8e368ca/src/notebooks/debugger/kernelDebugAdapterBase.ts) is created as a result of this call and passed as the implementation to the [DebugAdapterInlineImplementation] https://code.visualstudio.com/api/references/vscode-api#DebugAdapterInlineImplementation
+The [KernelDebugAdapter](https://github.com/microsoft/vscode-jupyter/blob/c68a25624fb3f46656795ef8a4d66a2db8e368ca/src/notebooks/debugger/kernelDebugAdapterBase.ts) is created as a result of this call and passed as the implementation to the [DebugAdapterInlineImplementation](https://code.visualstudio.com/api/references/vscode-api#DebugAdapterInlineImplementation)
 
 The `KernelDebugAdapter` is an in memory server that is supposed to listen to [DAP](https://microsoft.github.io/debug-adapter-protocol/) messages. For more information on handling `DAP` messages, see the description of [Python](https://github.com/microsoft/vscode-jupyter/wiki/How-python-debugging-works) debugging.
 
