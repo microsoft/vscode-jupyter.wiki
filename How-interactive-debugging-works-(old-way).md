@@ -49,7 +49,7 @@ That causes debugpy to start a server and returns the port to listen on. We use 
 
 #### Where does debugpy come from?
 
-Debugpy ships with the python extension. We add the path on disk where the python extension has debugpy before we attach. For remote debugging is disabled anyway, so we don't have to worry about supporting this for remote.
+Debugpy ships with the python extension. We add the path on disk where the python extension has debugpy before we attach. In a remote situation, debugging is disabled anyway, so we don't have to worry about supporting this for remote.
 
 
 ## Attaching
@@ -127,3 +127,8 @@ By disabling the `thread tracing` flag, debugpy will stop listening and normal c
 
 This is different than normal notebook debugging, where debugpy detaches from the kernel altogether.
 
+### What about remote?
+
+As mentioned above, this isn't supported in remote. Why is that? Two reasons mainly:
+1. Debugpy is loaded from the python extension, we didn't want to sync it to the remote machine and load it into the remote kernel.
+1. Debugpy starts a debug server listening on a port. We didn't think users would want to open another port on their machine.
