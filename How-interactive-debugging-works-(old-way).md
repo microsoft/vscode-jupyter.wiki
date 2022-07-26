@@ -47,6 +47,10 @@ That causes debugpy to start a server and returns the port to listen on. We use 
 
 ```
 
+#### Where does debugpy come from?
+
+Debugpy ships with the python extension. We add the path on disk where the python extension has debugpy before we attach. For remote debugging is disabled anyway, so we don't have to worry about supporting this for remote.
+
 
 ## Attaching
 
