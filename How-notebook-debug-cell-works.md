@@ -70,7 +70,7 @@ where
 
 ### Create of Debugger with an attach
 
-The debugging manager then creates a [DebuggingManager](https://github.com/microsoft/vscode-jupyter/blob/dc9f22ea162903f8fbcc4977f1bd4f6aad5b4e35/src/platform/debugger/debugger.ts#L17) with this configuration. 
+The debugging manager then creates a [Debugger](https://github.com/microsoft/vscode-jupyter/blob/dc9f22ea162903f8fbcc4977f1bd4f6aad5b4e35/src/platform/debugger/debugger.ts#L17) with this configuration. 
 
 ### Launch attach debug session
 
