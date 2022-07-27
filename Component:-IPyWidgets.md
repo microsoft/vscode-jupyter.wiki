@@ -90,6 +90,7 @@ IPyWidgetMessageDispatcher->ProxyKernel:<background:#white>'comm' message
 ProxyKernel->Widget:onCommMessage
 -->
 
+The hooks allow the proxy kernel to handle messages before the CellExecution layer does. This allows the UI to register comm targets and other hooks prior to any output messages coming through.
 
 # Loading 3rd party source
 
