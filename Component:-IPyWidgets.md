@@ -78,7 +78,8 @@ sequenceDiagram
     Notebook (WebView)->>WidgetManager: Render Widget
     WidgetManager->>Notebook (WebView): Request Widget Source
     Notebook (WebView)->>IPyWidgetScriptSource: Request Widget Source
-    IPyWidgetScriptSource->>Notebook (WebView): Return Widget Source
+    IPyWidgetScriptSource<<->>ScriptUriConverter: Convert to Webview URI
+    IPyWidgetScriptSource->>Notebook (WebView): Return converted Widget Source
     loop RequireJs
         Notebook (WebView)->>Notebook (WebView): Register Scripts with requirejs
     end
