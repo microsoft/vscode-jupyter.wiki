@@ -4,8 +4,8 @@ This page describes the different modules installed by the Jupyter extension and
 
 * [Modules](#modules)
 * [How packages get installed](#how-packages-get-installed)
-* [Environment Type]()
-* [Version Dependencies]()
+* [Environment Type](#how-is-environment-type-determined)
+* [Version Dependencies](#version-dependencies)
 
 # Modules
 
