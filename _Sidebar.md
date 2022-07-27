@@ -15,7 +15,7 @@
 * [IPyWidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets)
     * [Settings](https://github.com/microsoft/vscode-jupyter/wiki/IPyWidget-Support-in-VS-Code-Python)
 * [Extensibility](https://github.com/microsoft/vscode-jupyter/wiki/Extensibility-for-other-extensions)
-* [Modules](https://github.com/microsoft/vscode-jupyter/wiki/modules)
+* [Module Dependencies](https://github.com/microsoft/vscode-jupyter/wiki/Module-Dependencies)
 
 #### Features
 * [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
