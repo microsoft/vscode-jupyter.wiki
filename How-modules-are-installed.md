@@ -34,6 +34,14 @@ For local (when the python environment is running on the same machine as the ext
 |Global|Same as pip : `python -m pip install <module>`. |
 |System|Same as pip : `python -m pip install <module>`. |
 
+For remote, we cannot detect the environment type so we generally just do this:
+
+`%pip install <module>`
+
+This is an [IPython magic](https://ipython.readthedocs.io/en/stable/interactive/magics.html#magic-pip) that finds the pip needed to install into a running kernel.
+
+We might be able to detect conda at a later date, and use `%conda` in that situation.
+
 # How is [Environment Type](https://github.com/microsoft/vscode-jupyter/blob/90c43b863698cdcd511210fc919a58d8f346b4fb/src/platform/pythonEnvironments/info/index.ts#L21) determined?
 
 The Python extension does provide the `EnvironmentType` for every interpreter, but we also make sure that we can run the associated package manager before we run an install. If we can't, everything defaults back to pip.
