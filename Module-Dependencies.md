@@ -1,15 +1,15 @@
-This page describes the different modules installed by the Jupyter extension and all the different ways we install them.
+This page describes the different python modules needed by the Jupyter Extension.
 
 # TOC
 
 * [Modules](#modules)
-* [How packages get installed](#how-packages-get-installed)
+* [How packages get installed](#how-modules-get-installed)
 * [Environment Type](#how-is-environment-type-determined)
 * [Version Dependencies](#version-dependencies)
 
 # Modules
 
-The Jupyter Extension installs these different [modules](https://github.com/microsoft/vscode-jupyter/blob/b2a6d67e7a2571382b389a77c415436948bd3b64/src/kernels/installer/types.ts#L15):
+The Jupyter Extension requires these different [modules](https://github.com/microsoft/vscode-jupyter/blob/b2a6d67e7a2571382b389a77c415436948bd3b64/src/kernels/installer/types.ts#L15):
 
 | Module   |      What it's used for |
 |------|-----|
@@ -22,7 +22,7 @@ The Jupyter Extension installs these different [modules](https://github.com/micr
 |pip| [Pip](https://pypi.org/project/pip/) is one of the ways to install packages in Python. It is our most common method for installing|
 |ensurepip| [ensurepip](https://docs.python.org/3/library/ensurepip.html) is a way to check for pip if it's not found. We check this module to see if we can use it when pip is missing. If this module isn't available, we run a get-pip script.|
 
-# How packages get installed. 
+# How modules get installed. 
 
 There are number of ways modules can be installed. Almost all of them are similar to [pip](https://pypi.org/project/pip/) but depend upon the [package manager](https://blog.inedo.com/python-managing-python-packages) that the user has.
 
@@ -57,6 +57,21 @@ The Python extension does provide the `EnvironmentType` for every interpreter, b
 
 Each of the modules we install have a set of versions that we support because they modify behavior of the module.
 
-| Module | Version | Why |
-|----|----|----|
-|Jupyter| 
+### [Jupyter](https://pypi.org/project/jupyter/)
+
+Jupyter isn't really a module, but a series of submodules. Their are two important to us - notebook and nbconvert
+
+### [notebook](https://pypi.org/project/notebook)
+
+| Version | Consequences | Do we verify |
+|----|----|
+| 5.0 | Oldest we tested. | We don't check version here, but we probably should.|
+| 6.4 | Main release in use.| No |
+
+### [IPython](https://pypi.org/project/ipython/)
+
+| Version | Consequences | Do we verify |
+|----|----|
+| 7.0 | Oldest we tested | We don't check version here, but we probably should.|
+| 8.0 | Required for notebook debugging support. | We don't _currently_ upgrade if below this, but instead put up a warning message |
+| 8.4 | With Python 3.10, this is required for full debugging support because of bugs in the implementation. | Not checked |
