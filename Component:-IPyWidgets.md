@@ -60,7 +60,7 @@ The IPyWidgetMessageDispatcher takes messages from the extension's kernel and fo
 
 This sequence diagram outlines how that works:
 
-![image](https://user-images.githubusercontent.com/19672699/181360631-bee025ea-e246-4de8-934c-0bd00b96e564.png)
+![image](https://user-images.githubusercontent.com/19672699/181362410-69f65f30-26de-49ac-b8d3-862517e2f835.png)
 
 <!-- Generated at sequencediagram.org with the following source:
 
@@ -81,10 +81,13 @@ Kernel->IPyWidgetMessageDispatcher:<background:#white>hooked 'execute' message
 IPyWidgetMessageDispatcher->ProxyKernel:<background:#white>'execute' message
 ProxyKernel->ProxyKernel:create future
 ProxyKernel->Widget:onIOPubMessage
-Kernel->CellExecution:'execute' message
 Widget->ProxyKernel:registerCommTarget
 ProxyKernel->IPyWidgetMessageDispatcher:<background:#white>'register commtarget' message
 IPyWidgetMessageDispatcher->Kernel:registerCommTarget
+ProxyKernel->IPyWidgetMessageDispatcher:<background:#white>'execute' message response
+IPyWidgetMessageDispatcher->Kernel:<background:#white>Hook finished
+Kernel->CellExecution:'execute' message
+note over Kernel:Execution starts
 Kernel->IPyWidgetMessageDispatcher:<background:#white>hooked 'comm' message
 IPyWidgetMessageDispatcher->ProxyKernel:<background:#white>'comm' message
 ProxyKernel->Widget:onCommMessage
