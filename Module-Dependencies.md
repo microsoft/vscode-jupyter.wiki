@@ -63,15 +63,33 @@ Jupyter isn't really a module, but a series of submodules. Their are two importa
 
 ### [notebook](https://pypi.org/project/notebook)
 
-| Version | Consequences | Do we verify |
-|----|----|
+| Version | Why| Do we verify |
+|----|----|----|
 | 5.0 | Oldest we tested. | We don't check version here, but we probably should.|
 | 6.4 | Main release in use.| No |
 
 ### [IPython](https://pypi.org/project/ipython/)
 
-| Version | Consequences | Do we verify |
-|----|----|
+| Version | Why| Do we verify |
+|----|----|----|
 | 7.0 | Oldest we tested | We don't check version here, but we probably should.|
 | 8.0 | Required for notebook debugging support. | We don't _currently_ upgrade if below this, but instead put up a warning message |
-| 8.4 | With Python 3.10, this is required for full debugging support because of bugs in the implementation. | Not checked |
+| 8.4 | With Python 3.10, this is required for full debugging support because of bugs in the implementation. With Python 3.9, version 8.0 will work. | Not checked |
+
+### [pandas](https://pypi.org/project/pandas/)
+
+| Version | Why| Do we verify |
+|----|----|----|
+| 0.20 | Required for DataFrame viewing because of ability to generate JSON | We ask the user to install a newer version if not found. Works while debugging too.|
+
+### [nbconvert](https://pypi.org/project/nbconvert/)
+
+| Version | Why| Do we verify |
+|----|----|----|
+| 6.0.0 | Oldest tested.| Not verified |
+
+### [traitlets](https://pypi.org/project/traitlets/)
+
+| Version | Why| Do we verify |
+|----|----|----|
+| 5.1.1 | There was a known issue with this package. | Verified when a specific error message comes up. See [error checking](https://github.com/microsoft/vscode-jupyter/blob/90c43b863698cdcd511210fc919a58d8f346b4fb/src/platform/errors/errorUtils.ts#L551) |
