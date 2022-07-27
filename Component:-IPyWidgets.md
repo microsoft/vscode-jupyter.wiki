@@ -3,6 +3,7 @@
 **TOC**
 * [Kernel Syncing](#kernel-syncing)
 * [Loading 3rd party source](#loading-3rd-party-source)
+* [Proxy Kernels](#proxy-kernels)
 * [Debugging this mess](#debugging-this-mess)
 
 # Architecture
@@ -161,6 +162,46 @@ Most of its functionality is then forwarded onto the inner Widget Manager.
 #### inner (separate npm package) WidgetManager
 
 This WidgetManager actually handles the rendering of widgets. It's a subclass of [@jupyter-widgets/jupyterlab-manager](https://www.npmjs.com/package/@jupyter-widgets/jupyterlab-manager) that allows us to hook loading of the widget class objects. This is where our custom script loading is injected.
+
+# Proxy Kernel
+
+IPywidgets are powerful because they allow 3rd parties to actually communicate with the kernel. In Jupyter this is relatively easy, as the Kernel object lives in the webpage. For the Jupyter Extension our Kernel lives in a separate process. 
+
+How did we solve this? With a ProxyKernel.
+
+This diagram shows how hooks in the Kernel allow messages to be forwarded to the Widget in the Webview:
+
+![image](https://user-images.githubusercontent.com/19672699/181360631-bee025ea-e246-4de8-934c-0bd00b96e564.png)
+
+<!-- Generated at sequencediagram.org with the following source:
+
+title Proxy Kernel Messages
+
+participantgroup #lightblue **Webview**
+participant Widget
+participant ProxyKernel
+end
+participantgroup #lightpink **Extension**
+participant IPyWidgetMessageDispatcher
+participant CellExecution
+participant Kernel
+end
+IPyWidgetMessageDispatcher->Kernel:addHook
+CellExecution->Kernel:requestExecute
+Kernel->IPyWidgetMessageDispatcher:<background:#white>hooked 'execute' message
+IPyWidgetMessageDispatcher->ProxyKernel:<background:#white>'execute' message
+ProxyKernel->ProxyKernel:create future
+ProxyKernel->Widget:onIOPubMessage
+Kernel->CellExecution:'execute' message
+Widget->ProxyKernel:registerCommTarget
+ProxyKernel->IPyWidgetMessageDispatcher:<background:#white>'register commtarget' message
+IPyWidgetMessageDispatcher->Kernel:registerCommTarget
+Kernel->IPyWidgetMessageDispatcher:<background:#white>hooked 'comm' message
+IPyWidgetMessageDispatcher->ProxyKernel:<background:#white>'comm' message
+ProxyKernel->Widget:onCommMessage
+-->
+
+The 
 
 # Debugging this mess
 If for some reason ipywidgets isn't working, the way to debug this is to :
