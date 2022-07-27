@@ -1,5 +1,12 @@
 This page describes the different modules installed by the Jupyter extension and all the different ways we install them.
 
+# TOC
+
+* [Modules](#modules)
+* [How packages get installed](#how-packages-get-installed)
+* [Environment Type]()
+* [Version Dependencies]()
+
 # Modules
 
 The Jupyter Extension installs these different [modules](https://github.com/microsoft/vscode-jupyter/blob/b2a6d67e7a2571382b389a77c415436948bd3b64/src/kernels/installer/types.ts#L15):
@@ -45,3 +52,11 @@ We might be able to detect conda at a later date, and use `%conda` in that situa
 # How is [Environment Type](https://github.com/microsoft/vscode-jupyter/blob/90c43b863698cdcd511210fc919a58d8f346b4fb/src/platform/pythonEnvironments/info/index.ts#L21) determined?
 
 The Python extension does provide the `EnvironmentType` for every interpreter, but we also make sure that we can run the associated package manager before we run an install. If we can't, everything defaults back to pip.
+
+# Version Dependencies
+
+Each of the modules we install have a set of versions that we support because they modify behavior of the module.
+
+| Module | Version | Why |
+|----|----|----|
+|Jupyter| 
