@@ -71,6 +71,7 @@ Besides kernel syncing, IPyWidgets requires loading JS files into the UI that ar
 **Loading Widgets and registering with requirejs**
 <details><summary>Diagram</summary>
 <p>
+# To recreate, open an issue and paste this code into the issue. Wikis don't support mermaid yet but issues do.
 ```mermaid
 sequenceDiagram
     participant WidgetManager
@@ -92,7 +93,7 @@ sequenceDiagram
 </p>
 </details>
 
-![Screen Shot 2020-04-10 at 12 58 37](https://user-images.githubusercontent.com/1948812/79019372-0f604900-7b2b-11ea-97d8-0f58f2ae50ba.png)
+![image](https://user-images.githubusercontent.com/19672699/181341883-e7bc4d2a-31e3-41ee-a0fd-17be7472c135.png)
 
 **Loading from various sources**
 <details><summary>Diagram</summary>
