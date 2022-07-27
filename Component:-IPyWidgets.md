@@ -143,6 +143,24 @@ sequenceDiagram
 * Loading from remote Jupyter server doesn't work in the case of Jupyter Labs.
 	* Jupyter labs creates new bundles as and when widgest (python packages) are installed.
 
+### Two widget managers
+
+To add more confusion to how this all works, there are actually 2 WidgetManagers.
+- [Jupyter Extension WidgetManager](https://github.com/microsoft/vscode-jupyter/blob/64c92a8dc4068961be5ef5d9a88b39374553cc40/src/webviews/webview-side/ipywidgets/common/manager.ts#L26)
+- [IPyWidget NPM WidgetManager](https://github.com/microsoft/vscode-jupyter-ipywidgets/blob/main/src/manager.ts)
+
+What's the difference?
+
+#### Jupyter Extension Widget Manager
+The Extension's WidgetManager is a wrapper around the npm WidgetManager. It provides the messaging infrastructure in order to forward messages appropriately from the inner WidgetManager to the Extension host. 
+
+![image](https://user-images.githubusercontent.com/19672699/181349292-8aff92a6-5645-4db0-9ea3-b85ddfd451d7.png)
+
+Most of its functionality is then forwarded onto the inner Widget Manager. 
+
+#### inner (separate npm package) WidgetManager
+
+This WidgetManager actually handles the rendering of widgets. It's a subclass of [@jupyter-widgets/jupyterlab-manager](https://www.npmjs.com/package/@jupyter-widgets/jupyterlab-manager) that allows us to hook loading of the widget class objects. This is where our custom script loading is injected.
 
 # Debugging this mess
 If for some reason ipywidgets isn't working, the way to debug this is to :
