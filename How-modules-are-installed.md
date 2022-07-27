@@ -1,0 +1,1 @@
+This page describes the different modules installed by the Jupyter extension and all the different ways we install them.
