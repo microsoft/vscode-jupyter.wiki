@@ -14,3 +14,26 @@ The Jupyter Extension installs these different [modules](https://github.com/micr
 |pandas| Pandas is required to view [dataframes](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html) (or types that can be converter into a dataframe).|
 |pip| [Pip](https://pypi.org/project/pip/) is one of the ways to install packages in Python. It is our most common method for installing|
 |ensurepip| [ensurepip](https://docs.python.org/3/library/ensurepip.html) is a way to check for pip if it's not found. We check this module to see if we can use it when pip is missing. If this module isn't available, we run a get-pip script.|
+
+# How packages get installed. 
+
+There are number of ways modules can be installed. Almost all of them are similar to [pip](https://pypi.org/project/pip/) but depend upon the [package manager](https://blog.inedo.com/python-managing-python-packages) that the user has.
+
+For local (when the python environment is running on the same machine as the extension host), we do the following based on the environment type:
+
+| [Environment Type](https://github.com/microsoft/vscode-jupyter/blob/90c43b863698cdcd511210fc919a58d8f346b4fb/src/platform/pythonEnvironments/info/index.ts#L21) |  How an install happens |
+|------|-----|
+|Default or `Unknown`| Pip: `python -m pip install <module>`|
+|[Conda](https://docs.conda.io/en/latest/)| Conda: `conda activate <env name> && conda install <module>`|
+|VirtualEnv or [Venv](https://docs.python.org/3/library/venv.html)| `<env folder>\scripts\activate && python -m pip install <module>`|
+|[PipEnv](https://pipenv.pypa.io/en/latest/)| `pipenv install <module>`|
+|[PyEnv](https://github.com/pyenv/pyenv)| Not really supported. We just use pip : `python -m pip install <module>`. Should [work](https://stackoverflow.com/questions/52060867/how-to-use-pip-for-pyenv) though because of how pyenv is setup.|
+|WindowsStore|Same as pip : `python -m pip install <module>`. |
+|[Poetry](https://python-poetry.org/)|`<path to poetry exe> add <module>`|
+|[VirtualEnvWrapper](https://doughellmann.com/projects/virtualenvwrapper/)|Same as pip : `python -m pip install <module>`. |
+|Global|Same as pip : `python -m pip install <module>`. |
+|System|Same as pip : `python -m pip install <module>`. |
+
+# How is [Environment Type](https://github.com/microsoft/vscode-jupyter/blob/90c43b863698cdcd511210fc919a58d8f346b4fb/src/platform/pythonEnvironments/info/index.ts#L21) determined?
+
+The Python extension does provide the `EnvironmentType` for every interpreter, but we also make sure that we can run the associated package manager before we run an install. If we can't, everything defaults back to pip.
