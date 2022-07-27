@@ -3,7 +3,6 @@
 **TOC**
 * [Kernel Syncing](#kernel-syncing)
 * [Loading 3rd party source](#loading-3rd-party-source)
-* [Proxy Kernels](#proxy-kernels)
 * [Debugging this mess](#debugging-this-mess)
 
 # Architecture
@@ -58,6 +57,39 @@ On the Extension side there's two files:
 The IPyWidgetMessageDispatcher takes messages from the extension's kernel and forwards them onto the UI side. It accomplishes this by adding a couple of hooks into the JupyterWebSocket. 
 - Send Hook - this hook listens to when the extension is sending a message to the real kernel. This hook allows us to setup the kernel on the UI side to have the same set of [futures](https://github.com/jupyterlab/jupyterlab/blob/b57ec962a7b8cda65bb89a72223f195564f8387a/packages/services/src/kernel/future.ts) that we have on the extension side. This is necessary so that message hooking on the UI side finds those futures. Message hooks are used in a number of ipyWidgets to control data and where it's displayed.
 - Receive Hook - this hook listens to messages that come back from the real kernel but before the extension receives them. We send each message to the UI side so that any listeners for messages in the UI will get them before we use them in the extension. This is necessary so that events in the UI (which can generate more requests) happen before the extension finishes a request.
+
+This sequence diagram outlines how that works:
+
+![image](https://user-images.githubusercontent.com/19672699/181360631-bee025ea-e246-4de8-934c-0bd00b96e564.png)
+
+<!-- Generated at sequencediagram.org with the following source:
+
+title Proxy Kernel Messages
+
+participantgroup #lightblue **Webview**
+participant Widget
+participant ProxyKernel
+end
+participantgroup #lightpink **Extension**
+participant IPyWidgetMessageDispatcher
+participant CellExecution
+participant Kernel
+end
+IPyWidgetMessageDispatcher->Kernel:addHook
+CellExecution->Kernel:requestExecute
+Kernel->IPyWidgetMessageDispatcher:<background:#white>hooked 'execute' message
+IPyWidgetMessageDispatcher->ProxyKernel:<background:#white>'execute' message
+ProxyKernel->ProxyKernel:create future
+ProxyKernel->Widget:onIOPubMessage
+Kernel->CellExecution:'execute' message
+Widget->ProxyKernel:registerCommTarget
+ProxyKernel->IPyWidgetMessageDispatcher:<background:#white>'register commtarget' message
+IPyWidgetMessageDispatcher->Kernel:registerCommTarget
+Kernel->IPyWidgetMessageDispatcher:<background:#white>hooked 'comm' message
+IPyWidgetMessageDispatcher->ProxyKernel:<background:#white>'comm' message
+ProxyKernel->Widget:onCommMessage
+-->
+
 
 # Loading 3rd party source
 
@@ -162,46 +194,6 @@ Most of its functionality is then forwarded onto the inner Widget Manager.
 #### inner (separate npm package) WidgetManager
 
 This WidgetManager actually handles the rendering of widgets. It's a subclass of [@jupyter-widgets/jupyterlab-manager](https://www.npmjs.com/package/@jupyter-widgets/jupyterlab-manager) that allows us to hook loading of the widget class objects. This is where our custom script loading is injected.
-
-# Proxy Kernel
-
-IPywidgets are powerful because they allow 3rd parties to actually communicate with the kernel. In Jupyter this is relatively easy, as the Kernel object lives in the webpage. For the Jupyter Extension our Kernel lives in a separate process. 
-
-How did we solve this? With a ProxyKernel.
-
-This diagram shows how hooks in the Kernel allow messages to be forwarded to the Widget in the Webview:
-
-![image](https://user-images.githubusercontent.com/19672699/181360631-bee025ea-e246-4de8-934c-0bd00b96e564.png)
-
-<!-- Generated at sequencediagram.org with the following source:
-
-title Proxy Kernel Messages
-
-participantgroup #lightblue **Webview**
-participant Widget
-participant ProxyKernel
-end
-participantgroup #lightpink **Extension**
-participant IPyWidgetMessageDispatcher
-participant CellExecution
-participant Kernel
-end
-IPyWidgetMessageDispatcher->Kernel:addHook
-CellExecution->Kernel:requestExecute
-Kernel->IPyWidgetMessageDispatcher:<background:#white>hooked 'execute' message
-IPyWidgetMessageDispatcher->ProxyKernel:<background:#white>'execute' message
-ProxyKernel->ProxyKernel:create future
-ProxyKernel->Widget:onIOPubMessage
-Kernel->CellExecution:'execute' message
-Widget->ProxyKernel:registerCommTarget
-ProxyKernel->IPyWidgetMessageDispatcher:<background:#white>'register commtarget' message
-IPyWidgetMessageDispatcher->Kernel:registerCommTarget
-Kernel->IPyWidgetMessageDispatcher:<background:#white>hooked 'comm' message
-IPyWidgetMessageDispatcher->ProxyKernel:<background:#white>'comm' message
-ProxyKernel->Widget:onCommMessage
--->
-
-The 
 
 # Debugging this mess
 If for some reason ipywidgets isn't working, the way to debug this is to :
