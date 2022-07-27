@@ -133,7 +133,7 @@ sequenceDiagram
 * The widget sources located from (CDN/localFS/remote jupyter) needs to be registered with `requirejs`.
 	* IPyWidgets uses `requirejs` to locate/load widget sources.
 * Loading from local file system (widgets located in `<python sysprefix>/share/jupyter/nbextensions/<widget>`) does not always work due to the fact that:
-    * Widgets might have other dependencies defined in `extension.js`.
+    * Widgets might have other dependencies defined in `extension.js`. (`extension.js` is the main entrypoint for the widget UI in jupyter. It usually has an `index.js` as well)
     * Widgets might have style sheets embedded in `extension.js` file.
 	* Loading `extension.js` is not possible due to the following reasons:
 		* It is specific to jupyter lab/notebooks.
