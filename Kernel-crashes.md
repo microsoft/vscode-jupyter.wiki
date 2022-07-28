@@ -8,10 +8,10 @@ It has been observed that the most common cause (if not the only cause) of failu
 
 | Link to solution | Symptom | Example Issues |
 |----|----|----|
-| [Kernel crashes when using tensorflow](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-tensorflow) | | |
-| [Kernel crashes when using numpy](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-numpy) | | |
-| [Kernel crashes when using fastparquet](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-fastparquet) | | |
-| [Kernel crashes when using ibm-db](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-ibm-db) | | |
+| [Kernel crashes when using tensorflow](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-tensorflow) | Kernel dies when loading any tensorflow code | [*7600](https://github.com/microsoft/vscode-jupyter/issues/7600) |
+| [Kernel crashes when using numpy](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-numpy) | Kernel dies when using numpy or potentially when using other code that uses numpy| [#9283](https://github.com/microsoft/vscode-jupyter/issues/9283) |
+| [Kernel crashes when using fastparquet](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-fastparquet) | Kernel dies when transforming types into parquet| [*](https://github.com/microsoft/vscode-jupyter/issues/9368)|
+| [Kernel crashes when using ibm-db](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-ibm-db) | Kernel dies when connecting to the db | [*9347](https://github.com/microsoft/vscode-jupyter/issues/9347) |
 
 # Cannot run a single cell (Kernel fails to start)
 
