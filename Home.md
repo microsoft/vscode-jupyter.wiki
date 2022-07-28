@@ -2,7 +2,6 @@
 
 ### Troubleshooting Jupyter Kernels
 * [Kernel Crashes](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes)
-* [Kernel Startup Failures](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-Startup-Failures)
 
 ### Usage Information
 * [Jupyter Kernels and the Jupyter Extension](https://github.com/microsoft/vscode-jupyter/wiki/Jupyter-Kernels-and-the-Jupyter-Extension)
