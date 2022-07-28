@@ -4,7 +4,7 @@ Below are some of the most common issues & solutions resulting in failures to st
 
 | Link to solution | Symptom | Example Issues |
 |----|----|----|
-| [IPyKernel and other dependencies are not installed](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-and-other-dependencies-are-not-installed)| Kernel fails to start with an error about ipykernel not being installed |
+| [IPyKernel and other dependencies are not installed](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-and-other-dependencies-are-not-installed)| Kernel fails to start with an error about ipykernel not being installed | [#2626](https://github.com/microsoft/vscode-jupyter/issues/2626) [#3800](https://github.com/microsoft/vscode-jupyter/issues/3800)
 | [Outdated version of IPython](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPython-module)| Messages about missing modules when starting. |
 | [Outdated version of IPyKernel](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPyKernel-module) | Messages about missing modules when starting. |
 | [Failure to start kernel due to missing package pip](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-missing-package-pip) | IPykernel will fail to be found and attempting to install it will fail with an error about pip missing. |
