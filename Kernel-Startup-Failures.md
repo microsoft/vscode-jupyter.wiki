@@ -1,4 +1,6 @@
-Jupyter Kernels can fail to start for number of reasons (incorrectly installed or incompatible packages, unsupported OS or version of Python, etc). For more information on general [Kernel Crashes](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes) please check this [link](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes).
+Jupyter Kernels can fail to start for number of reasons (incorrectly installed or incompatible packages, unsupported OS or version of Python, etc). For more information on general kernel crashes please check this [link](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes).
+
+# Common Issues 
 
 Below are some of the most common issues & solutions resulting in failures to start a kernel (hence inability to run a cell):
 
