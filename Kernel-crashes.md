@@ -6,12 +6,17 @@ This page categorizes failures in to the above two categories to aid users in id
 
 It has been observed that the most common cause (if not the only cause) of failures for random kernel crashes after it has started is due to incorrectly installed packages. For instance we've found that kernels can crash if `tensorflow` has been incorrectly installed.
 
-* [Kernel crashes when using tensorflow](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-tensorflow)
-* [Kernel crashes when using numpy](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-numpy)
-* [Kernel crashes when using fastparquet](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-fastparquet)
-* [Kernel crashes when using ibm-db](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-ibm-db)
+| Link to solution | Symptom | Example Issues |
+|----|----|----|
+
+| [Kernel crashes when using tensorflow](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-tensorflow) | | |
+| [Kernel crashes when using numpy](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-numpy) | | |
+| [Kernel crashes when using fastparquet](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-fastparquet) | | |
+| [Kernel crashes when using ibm-db](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-ibm-db) | | |
 
 # Cannot run a single cell (Kernel fails to start)
+
+Below are some of the most common issues & solutions resulting in failures to start a kernel (hence inability to run a cell):
 
 | Link to solution | Symptom | Example Issues |
 |----|----|----|
