@@ -2,22 +2,22 @@ Jupyter Kernels can fail to start for number of reasons (incorrectly installed o
 
 Below are some of the most common issues & solutions resulting in failures to start a kernel (hence inability to run a cell):
 
-| Issue | Symptom |
-|----|----|
-| [IPyKernel and other dependencies are not installed](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-and-other-dependencies-are-not-installed)| |
-| [Outdated version of IPython](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPython-module)| |
-| [Outdated version of IPyKernel](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPyKernel-module) | |
-| [Failure to start kernel due to missing package pip](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-missing-package-pip) | |
-| [Failure to start kernel when using Conda Environments](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-when-using-Conda-Environments) | |
-| [ipykernel & other dependencies are installed, yet I am asked to install these dependencies](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-&-other-dependencies-are-installed,-yet-I-am-asked-to-install-these-dependencies) | |
-| [Built in modules overridden by user code](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-Kernel-due-to-built-in-modules-being-overridden-by-user-code) | |
-| [Module not installed](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-Kernel-due-to-Modules-not-installed) | |
-| [Failure to import modules](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-in-importing-modules) | |
-| [Dll load failures](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-in-loading-Dlls) | |
-| [Errors with Win32api module](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-win32api-module) | |
-| [Errors with pyzmq module](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-pyzmq-module) | |
-| [Kernels fail to start as ports are blocked](https://github.com/microsoft/vscode-jupyter/wiki/Kernels-fail-to-start-as-ports-are-blocked) | |
-| [Cell fails to complete execution when using IPython 8.0 and pygments < 2.4.0](https://github.com/microsoft/vscode-jupyter/issues/8786) | |
+| Link to solution | Symptom | Example Issues |
+|----|----|----|
+| [IPyKernel and other dependencies are not installed](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-and-other-dependencies-are-not-installed)| Kernel fails to start with an error about ipykernel not being installed |
+| [Outdated version of IPython](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPython-module)| Messages about missing modules when starting. |
+| [Outdated version of IPyKernel](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-the-use-of-outdated-IPyKernel-module) | Messages about missing modules when starting. |
+| [Failure to start kernel due to missing package pip](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-missing-package-pip) | IPykernel will fail to be found and attempting to install it will fail with an error about pip missing. |
+| [Failure to start kernel when using Conda Environments](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-when-using-Conda-Environments) | Kernel will fail to start with potentially a message about conda failing to initialize. | |
+| [ipykernel & other dependencies are installed, yet I am asked to install these dependencies](https://github.com/microsoft/vscode-jupyter/wiki/IPyKernel-&-other-dependencies-are-installed,-yet-I-am-asked-to-install-these-dependencies) | User is asked to install ipykernel over and over again |
+| [Built in modules overridden by user code](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-Kernel-due-to-built-in-modules-being-overridden-by-user-code) | Kernel fails to start with random functions not being available. |
+| [Module not installed](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-Kernel-due-to-Modules-not-installed) | Kernel fails with Module not found messages. | |
+| [Failure to import modules](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-in-importing-modules) | Kernel fails to start with Module not found messages. |
+| [Dll load failures](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-in-loading-Dlls) | Kernel fails to start with DLL load failures| |
+| [Errors with Win32api module](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-win32api-module) | Kernel fails to start with specific DLL load failures | |
+| [Errors with pyzmq module](https://github.com/microsoft/vscode-jupyter/wiki/Failure-to-start-kernel-due-to-failures-related-to-pyzmq-module) | Kernel fails to start with zmq related functions missing. |
+| [Kernels fail to start as ports are blocked](https://github.com/microsoft/vscode-jupyter/wiki/Kernels-fail-to-start-as-ports-are-blocked) | Kernel fails to start with errors about ports not usable |
+| [Cell fails to complete execution when using IPython 8.0 and pygments < 2.4.0](https://github.com/microsoft/vscode-jupyter/issues/8786) | Kernel fails to start with 'process_carriers' not defined. | [#8786](https://github.com/microsoft/vscode-jupyter/issues/8786) | 
 
 
 **Notes:**
