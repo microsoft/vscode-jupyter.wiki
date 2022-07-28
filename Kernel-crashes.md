@@ -8,7 +8,6 @@ It has been observed that the most common cause (if not the only cause) of failu
 
 | Link to solution | Symptom | Example Issues |
 |----|----|----|
-
 | [Kernel crashes when using tensorflow](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-tensorflow) | | |
 | [Kernel crashes when using numpy](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-numpy) | | |
 | [Kernel crashes when using fastparquet](https://github.com/microsoft/vscode-jupyter/wiki/Kernel-crashes-when-using-fastparquet) | | |
