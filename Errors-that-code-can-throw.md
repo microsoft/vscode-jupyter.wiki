@@ -1,0 +1,3 @@
+- List of errors
+- What causes the error
+- How is it handled
