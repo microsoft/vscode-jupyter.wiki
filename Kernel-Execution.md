@@ -81,6 +81,8 @@ A number of ways:
 
 All of those ways will generate different [messages](https://jupyter-client.readthedocs.io/en/stable/messaging.html#messages-on-the-iopub-pub-sub-channel) as the code executes
 
+- Todo: Sequence diagram with example code and what happens
+
 ### Execution result translation
 
 ### How renderers fit in
