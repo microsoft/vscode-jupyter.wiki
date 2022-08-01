@@ -60,9 +60,11 @@ The [requestExecute](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/
 
 IPython is setup like so:
 
-![image](https://user-images.githubusercontent.com/19672699/182216926-c6dc7151-9037-42db-8395-c06ad76f6556.png)
+![image](https://user-images.githubusercontent.com/19672699/182220136-2315bd7c-cfc5-4063-babb-8c0fefe9a506.png)
 
-There's a [Tornado](https://github.com/tornadoweb/tornado) server listening on the opened ports. It translates the 'requestExecute' message into a 'run_cell' request.
+There's a [Tornado](https://github.com/tornadoweb/tornado) server listening on the opened ports. It handles the `requestExecute` message and forwards it to the IPyKernel module.
+
+IPyKernel then turns the `requestExecute` into a [run_cell](https://github.com/ipython/ipython/blob/63cb21b62de3bbae68b5504ede57946133eecbbc/IPython/core/interactiveshell.py#L2752) request on IPython. 
 
 ### How does IPython take over 'print'
 
