@@ -1,7 +1,7 @@
 This page describes what happens when we execute a cell in a notebook (or interactive window).
 
 ### Sequence Diagram
-![image](https://user-images.githubusercontent.com/19672699/181860870-652e4380-9fe1-49ce-917e-f61b580a9861.png)
+![image](https://user-images.githubusercontent.com/19672699/182199339-dc8d224d-9831-42da-8c68-6af5e10e4bdd.png)
 
 <!-- Generated at mermaid.live
 
@@ -40,6 +40,7 @@ sequenceDiagram
         CellExecutionMessageHandler->>VS Code:add to NotebookExecution outputs
         note over VS Code:output appears
     end
+    note over CellExecution:request done promise completes
     CellExecution->>VS Code:NotebookCellExecution end
     note over VS Code:Cell stops spinng
     
