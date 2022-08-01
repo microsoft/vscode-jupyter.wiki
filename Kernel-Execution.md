@@ -56,7 +56,13 @@ Once the spinner is running on the cell, the actual [execution](https://github.c
 
 ### What happens in IPython
 
-The [requestExecute](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html#requestexecute) made by the typescript code travels to an 
+The [requestExecute](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html#requestexecute) made by the typescript code travels to the IPython kernel through a [zeromq](https://zeromq.org/) socket.
+
+IPython is setup like so:
+
+![image](https://user-images.githubusercontent.com/19672699/182216926-c6dc7151-9037-42db-8395-c06ad76f6556.png)
+
+There's a [Tornado](https://github.com/tornadoweb/tornado) server listening on the opened ports. It translates the 'requestExecute' message into a 'run_cell' request.
 
 ### How does IPython take over 'print'
 
