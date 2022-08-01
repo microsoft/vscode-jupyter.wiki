@@ -48,7 +48,7 @@ sequenceDiagram
 
 ### Controller and NotebookExecution
 
-The first step is VS code calling into the handler passed in the [createNotebookController](https://github.com/microsoft/vscode/blob/21504708043941c1e9e45b7d0892a9a8a03470d7/src/vscode-dts/vscode.d.ts#L13823) function. This is the Jupyter Extension's main entry point to execution (Interactive Window is similar, but instead of the VS code calling into the controller, the IW does it itself)
+The first step is VS code calling into the handler (`handleExecute` in the diagram above) passed into the [createNotebookController](https://github.com/microsoft/vscode/blob/21504708043941c1e9e45b7d0892a9a8a03470d7/src/vscode-dts/vscode.d.ts#L13823) function. This is the Jupyter Extension's main entry point to execution (Interactive Window is similar, but instead of the VS code calling into the controller, the IW does it itself)
 
 This cell execution goes into a queue of executions (in case multiple cells are run at the same time). The queue then processes the first item in the list and uses that cell to generate a [NotebookCellExecution](https://github.com/microsoft/vscode/blob/21504708043941c1e9e45b7d0892a9a8a03470d7/src/vscode-dts/vscode.d.ts#L13579). This tells VS code the cell is starting to execute. 
 
@@ -66,7 +66,20 @@ There's a [Tornado](https://github.com/tornadoweb/tornado) server listening on t
 
 IPyKernel then turns the `requestExecute` into a [run_cell](https://github.com/ipython/ipython/blob/63cb21b62de3bbae68b5504ede57946133eecbbc/IPython/core/interactiveshell.py#L2752) request on IPython. 
 
-### How does IPython take over 'print'
+`run_cell` then [compiles](https://github.com/ipython/ipython/blob/63cb21b62de3bbae68b5504ede57946133eecbbc/IPython/core/interactiveshell.py#L2996) the code and [evals](https://github.com/ipython/ipython/blob/63cb21b62de3bbae68b5504ede57946133eecbbc/IPython/core/interactiveshell.py#L3261) it one AST node at a time. 
+
+### IOPub Message - output
+
+The next step is messages coming back for things like ```print("foo")```.
+
+How do these messages get generated?
+
+A number of ways:
+- [stdout](https://github.com/ipython/ipykernel/blob/cac560af411cd6725c61442de5556cb3d2fe9516/ipykernel/kernelapp.py#L456) is replaced with a custom stream 
+- A [display hook](https://docs.python.org/3/library/sys.html#sys.displayhook) is [added](https://github.com/ipython/ipykernel/blob/cac560af411cd6725c61442de5556cb3d2fe9516/ipykernel/kernelapp.py#L475) so that just running a line with an object will print
+- Explicit [display](https://ipython.readthedocs.io/en/stable/api/generated/IPython.display.html?highlight=display#functions) calls made by different packages. For example, matplotlib does [this](https://ipython.readthedocs.io/en/stable/config/integrating.html?highlight=display#custom-methods) to generate plots.
+
+All of those ways will generate different [messages](https://jupyter-client.readthedocs.io/en/stable/messaging.html#messages-on-the-iopub-pub-sub-channel) as the code executes
 
 ### Execution result translation
 
