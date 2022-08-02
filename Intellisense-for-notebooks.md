@@ -16,7 +16,7 @@ If that setting is false, the [old way](https://github.com/microsoft/vscode-jupy
 
 [Concatentation of the notebook cells](#Concatentation-of-the-notebook-cells)
    
-[New LSP Messages](#new-lsp-messages)
+[Understanding notebooks in the server](#Understanding-notebooks-in-the-server)
 
 [Pylance can now understand notebooks](#pylance-can-now-understand-notebooks)
 
@@ -52,9 +52,9 @@ In that example, the pandas import crosses the cell boundary.
 
 This means pylance cannot just analyze each cell individually.
 
-# New LSP Messages
+# Understanding notebooks in the server
 
-The solution was changes to LSP:
+The solution was to have messages in the [LSP](https://microsoft.github.io/language-server-protocol/) to teach Pylance about notebooks:
 
 | Message | When it is sent | What it's for |
 |----|----|----|
@@ -66,7 +66,7 @@ The solution was changes to LSP:
 
 # Pylance can now understand notebooks
 
-These 4 new messages means that pylance knows the relative order of all of the cells in a notebook. Here's generally the sequence of events:
+These 4 new messages means that pylance knows the relative order and contents of all of the cells in a notebook. Here's generally the sequence of events:
 
 ![image](https://user-images.githubusercontent.com/19672699/182486371-0a4aa716-5f55-47ed-9d1c-0c64d0b85389.png)
 
@@ -95,7 +95,6 @@ sequenceDiagram
 From this pylance knows that:
 - There are 3 cells 
 - They belong to the notebook `foo.ipynb`
-- Their order is 3, 1, 2
 
 So if the notebook looked like so:
 
