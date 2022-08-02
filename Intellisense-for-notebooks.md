@@ -6,15 +6,16 @@
 
 [Concatentation of the notebook cells](#Concatentation-of-the-notebook-cells)
    
-- [How does concatenation actually work](##How-does-concatenation-actually-work)
+[New LSP Messages](#new-lsp-messages)
 
-[Finding modules](#Finding-modules)
-- [Notebooks complication](#Notebooks-complication)
-- [Document Selectors and Documents](#Document-Selectors-and-Documents)
-- [Middleware](#Middleware)
-- - [Actual implementation](#Actual-implementation)
+[Pylance can now understand notebooks](#pylance-can-now-understand-notebooks)
 
-[Future changes](#Future-changes)
+[Active interpreter?](#active-interpreter)
+
+- [Custom API](#custom-api)
+
+[Tooling](#tooling)
+
 # Intellisense Overview
 
 [Intellisense](https://code.visualstudio.com/docs/editor/intellisense) in VS code works by sending [LSP](https://microsoft.github.io/language-server-protocol/specifications/specification-current/) requests to a separate process (well in most cases, see [this](https://code.visualstudio.com/api/language-extensions/overview) for more info)
@@ -47,8 +48,8 @@ The solution was changes to LSP:
 
 | Message | When it is sent | What it's for |
 |----|----|----|
-|[DidOpenNotebookDocument](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notebookDocument_didOpen) | On notebook open | Let's the server know what documents are part of a notebook so that they can be concatenated together |
-|[DidChangeNotebookDocument](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notebookDocument_didChange) | On moving, deleting or adding cells | Let's the server update its representation of the notebook cell order |
+|[DidOpenNotebookDocument](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notebookDocument_didOpen) | On notebook open | Sends the cells and their contents on open |
+|[DidChangeNotebookDocument](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notebookDocument_didChange) | On moving, deleting or adding cells | For cell changes, moves, deletes, and adds |
 |[DidSaveNotebookDocument](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notebookDocument_didSave) | On notebook save | When the notebook is saved its relative path is established. This is necessary to determine location with respect to imports. |
 |[DidCloseNotebookDocument](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notebookDocument_didClose) | On notebook close | Server can clean up in memory state about the notebook. |
 
@@ -90,7 +91,7 @@ So if the notebook looked like so:
 
 ![image](https://user-images.githubusercontent.com/19672699/182486558-92107369-5b53-454e-be44-5abfb858aa58.png)
 
-Internally pylance could have a concatenated document like so:
+Internally pylance could have a concatenated document like so (pylance may or may not concat the cells):
 
 ```python
 # Cell 1
@@ -105,19 +106,19 @@ df.head()
 
 There's still one missing part in this design. How does pylance know what interpreter to use?
 
-When Pylance is started, the Python extension tells it what the `pythonPath` is:
+When Pylance is started, the Python extension tells it what the `pythonPath` is through the `workspace/configuration` message:
 
-[picture of pylance and python extension]
+![image](https://user-images.githubusercontent.com/19672699/182487092-5ad940c0-beea-4c54-95f8-1b39766250f7.png)
 
 But a notebook uses a kernel. The kernel isn't tied to the global `pythonPath`. 
 
 ### Custom API
 
-To workaround this problem, a custom message is sent from Pylance : `foobar`
+To workaround this problem, pylance sends the `workspace/configuration` for every notebook opened.
 
-The Python extension handles this message and then [asks](jupyter extension location) if it knows the `pythonPath` for a URI. 
+The Python extension handles this message and then [asks](https://github.com/microsoft/vscode-jupyter/blob/2adefe9614c3e95234573ddfdbff4689b09e5859/src/standalone/intellisense/notebookPythonPathService.node.ts#L47) if it knows the `pythonPath` for a URI. 
 
-[picture of jupyter with pylance and python]
+![image](https://user-images.githubusercontent.com/19672699/182487828-f512c489-5725-45bd-aed8-67cb6868faf9.png)
 
 If Jupyter has a kernel active for a notebook, it returns the known `pythonPath` for that kernel.
 
