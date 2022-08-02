@@ -81,7 +81,31 @@ A number of ways:
 
 All of those ways will generate different [messages](https://jupyter-client.readthedocs.io/en/stable/messaging.html#messages-on-the-iopub-pub-sub-channel) as the code executes
 
-- Todo: Sequence diagram with example code and what happens
+<!-- Generated with mermaid.live
+
+sequenceDiagram
+
+    participant Jupyter Extension
+    participant IPython
+    autonumber
+    Jupyter Extension->>IPython:execute 'print(4)'
+    IPython->>IPython:compile and eval `print(4)`
+    note over IPython:print writes to stdout
+    note over IPython:stdout is redirected to custom OutStream
+    IPython->>Jupyter Extension:'stream' message with `4`
+    Jupyter Extension->>IPython:execute 'myobj'
+    IPython->>IPython:compile and eval `myobj`
+    note over IPython:myobj __repr__ is redirected with sys.displayhook
+    note over IPython:custom displayhook sends message
+    IPython->>Jupyter Extension:'execute_result' message with `myobj __repr__ results`
+    Jupyter Extension->>IPython:execute 'matplotlib.show(p)'
+    IPython->>IPython:compile and eval `matplotlib.show(p)`
+    note over IPython:matplotlib uses IPython.display to generate html data
+    IPython->>Jupyter Extension:'display_data' message with `<img/>` tag
+
+-->
+
+![image](https://user-images.githubusercontent.com/19672699/182459288-b9ec0d8e-8c0d-484a-97e1-03a01e2d0af6.png)
 
 ### Execution result translation
 
