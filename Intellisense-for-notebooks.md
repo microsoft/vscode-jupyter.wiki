@@ -138,11 +138,15 @@ Sometimes things go wrong with intellisense. And one of the most difficult parts
 
 Pylance logs a lot of data about each document and their changes in this output window here:
 
+![image](https://user-images.githubusercontent.com/19672699/182494278-a8a38f01-f0cb-458e-b514-c5a77fc1d98c.png)
+
 This window is almost like a history window. It contains the state of a notebook and every change that was typed into it.
 
 ### Pylance log replay tool (old mode)
 
 If you're in [old mode](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks-(old-way)), there's a separate language server output for each kernel path. Example:
+
+![image](https://user-images.githubusercontent.com/19672699/182495011-c0328b61-0857-4cca-a931-e5cfa31fb32c.png)
 
 You can ask the user to turn on full logging for this window with these settings: 
 
@@ -157,13 +161,14 @@ To replay the log:
 - Save output of Pylance to a .log file
 - Build Jupyter extension locally
 - Create an empty notebook
-- Name it the same as the notebook in the original issue
-- Run the 'Jupyter (Dev): Replay Pylance Log` command
+- Name it the same as the notebook in the original issue (you can generally find the name in the cell URIs in the log)
+- Run the `Jupyter (Dev): Replay Pylance Log` command
 - Open the log you saved
-- Run the `Jupyter (Dev): Step Pylance Log` command
+- This should fill in all the cells that were in the original file. Path matters so you might have to replicate the user's path.
+- Run the `Jupyter (Dev): Step Pylance Log` command over and over
 
-Theoretically it will make all the edits to the notebook that the user made.
+Theoretically it will make all the edits to the notebook that the user made. (Edit : it doesn't work with newer VS code [because fragment URIs](https://github.com/microsoft/vscode-jupyter/blob/2adefe9614c3e95234573ddfdbff4689b09e5859/src/standalone/intellisense/logReplayService.node.ts#L154) have changed, it uses this to compute indices)
 
 ### Adapting to new mode
 
-The replay tool understands `textDocument/didOpen` and 'textDocument/didChange` events. If it was modified to understand the notebook messages, it could theoretically replay logs from customers in the 'new' mode for notebook intellisense.
+The replay tool understands `textDocument/didOpen` and 'textDocument/didChange` events. If it was modified to understand the notebook messages, it could theoretically replay logs from customers in the 'new' mode for notebook intellisense without the fragment problems because the notebook messages should be enough to fully recreate the notebook.
