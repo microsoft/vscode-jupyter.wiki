@@ -171,4 +171,4 @@ Theoretically it will make all the edits to the notebook that the user made. (Ed
 
 ### Adapting to new mode
 
-The replay tool understands `textDocument/didOpen` and 'textDocument/didChange` events. If it was modified to understand the notebook messages, it could theoretically replay logs from customers in the 'new' mode for notebook intellisense without the fragment problems because the notebook messages should be enough to fully recreate the notebook.
+The replay [tool](https://github.com/microsoft/vscode-jupyter/blob/main/src/standalone/intellisense/logReplayService.node.ts) understands `textDocument/didOpen` and `textDocument/didChange` events. If it was modified to understand the notebook messages, it could theoretically replay logs from customers in the 'new' mode for notebook intellisense without the fragment problems because the notebook messages should be enough to fully recreate the notebook.
