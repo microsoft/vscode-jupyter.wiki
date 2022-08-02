@@ -16,6 +16,8 @@
 
 [Tooling](#tooling)
 
+[Old way of doing intellisense](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks-(old-way))
+
 # Intellisense Overview
 
 [Intellisense](https://code.visualstudio.com/docs/editor/intellisense) in VS code works by sending [LSP](https://microsoft.github.io/language-server-protocol/specifications/specification-current/) requests to a separate process (well in most cases, see [this](https://code.visualstudio.com/api/language-extensions/overview) for more info)
