@@ -126,7 +126,7 @@ But a notebook uses a kernel. The kernel isn't tied to the global `pythonPath`.
 
 To workaround this problem, pylance sends the `workspace/configuration` for every notebook opened.
 
-The Python extension handles this message and then [asks](https://github.com/microsoft/vscode-jupyter/blob/2adefe9614c3e95234573ddfdbff4689b09e5859/src/standalone/intellisense/notebookPythonPathService.node.ts#L47) if it knows the `pythonPath` for a URI. 
+The Python extension handles this message and then [asks](https://github.com/microsoft/vscode-jupyter/blob/2adefe9614c3e95234573ddfdbff4689b09e5859/src/standalone/intellisense/notebookPythonPathService.node.ts#L47) if Jupyter knows the `pythonPath` for a URI. 
 
 ![image](https://user-images.githubusercontent.com/19672699/182487828-f512c489-5725-45bd-aed8-67cb6868faf9.png)
 
