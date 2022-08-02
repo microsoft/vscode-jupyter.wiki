@@ -45,9 +45,62 @@ This means pylance cannot just analyze each cell individually.
 
 The solution was changes to LSP:
 
-- message 1
-- message 2
+| Message | When it is sent | What it's for |
+|----|----|----|
+|[DidOpenNotebookDocument](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notebookDocument_didOpen) | On notebook open | Let's the server know what documents are part of a notebook so that they can be concatenated together |
+|[DidChangeNotebookDocument](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notebookDocument_didChange) | On moving, deleting or adding cells | Let's the server update its representation of the notebook cell order |
+|[DidSaveNotebookDocument](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notebookDocument_didSave) | On notebook save | When the notebook is saved its relative path is established. This is necessary to determine location with respect to imports. |
+|[DidCloseNotebookDocument](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notebookDocument_didClose) | On notebook close | Server can clean up in memory state about the notebook. |
+
 
 # Pylance can now understand notebooks
-# Pylance still needs the active interpreter per notebook
+
+These 4 new messages means that pylance knows the relative order of all of the cells in a notebook. Here's generally the sequence of events:
+
+[sequence diagram of lsp messages]
+
+From this pylance knows that:
+- There are 3 python documents 
+- They belong to the notebook `foo.ipynb`
+- Their order is 3, 1, 2
+
+So if the notebook looked like so:
+
+[picture of notebook with 3 cells]
+
+Internally pylance could have a concatenated document like so:
+
+```python
+# Cell 1
+import pandas as pd
+# Cell 2
+df = pd.read_csv('./data/test.csv')
+# Cell 3
+df.head()
+```
+
+# Active interpreter?
+
+There's still one missing part in this design. How does pylance know what interpreter to use?
+
+When Pylance is started, the Python extension tells it what the `pythonPath` is:
+
+[picture of pylance and python extension]
+
+But a notebook uses a kernel. The kernel isn't tied to the global `pythonPath`. 
+
+### Custom API
+
+To workaround this problem, a custom message is sent from Pylance : `foobar`
+
+The Python extension handles this message and then [asks](jupyter extension location) if it knows the `pythonPath` for a URI. 
+
+[picture of jupyter with pylance and python]
+
+If Jupyter has a kernel active for a notebook, it returns the known `pythonPath` for that kernel.
+
 # Tooling 
+
+Sometimes things go wrong with intellisense. And one of the most difficult parts of diagnosing these failures is reproing the problem. 
+
+Pylance logs a lot of data about 
