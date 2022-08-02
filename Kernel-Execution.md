@@ -137,8 +137,11 @@ It uses the VS code NotebookCellOutputItem to convert the Jupyter format output 
 So in the example above, it would do something like so:
 
 ```typescript
-   const item = NotebookCellOutputItem.stdout(output.text); // stdout helper generates a NotebookCellOutputItem from the text
+   // Use stdout helper to generate NotebookCellOutputItem from the text
+   const item = NotebookCellOutputItem.stdout(output.text);
+   // Add item to a new output
    const output = new NotebookCellOutput([item]);
+   // Add output into the current cell execution. This is what gets the output to show up
    currentExecution.appendOutput([output]);
 ```
 
