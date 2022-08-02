@@ -57,16 +57,38 @@ The solution was changes to LSP:
 
 These 4 new messages means that pylance knows the relative order of all of the cells in a notebook. Here's generally the sequence of events:
 
-[sequence diagram of lsp messages]
+![image](https://user-images.githubusercontent.com/19672699/182486371-0a4aa716-5f55-47ed-9d1c-0c64d0b85389.png)
+
+<!-- generated at mermaid.live 
+
+sequenceDiagram
+
+    participant VS Code
+    participant Python
+    participant Pylance
+    autonumber
+    VS Code->>Pylance:Initialize request
+    activate Pylance
+    Pylance->>VS Code:Initialize response (with notebookDocumentSync enabled)
+    Pylance->>Python:Workspace configuration request
+    Python->>Pylance:Workspace response (with `pythonPath`)
+    note over VS Code:user opens notebook with 3 cells
+    VS Code->>Pylance:notebookDocument/didOpen (with 3 cells, their contents, and order)
+    note over Pylance:builds notebook representation
+    note over VS Code:user types in cell 2
+    VS Code->>Pylance:notebookDocument/didChange (cell 2's changes)
+    note over Pylance:updates cell 2's representation
+
+-->
 
 From this pylance knows that:
-- There are 3 python documents 
+- There are 3 cells 
 - They belong to the notebook `foo.ipynb`
 - Their order is 3, 1, 2
 
 So if the notebook looked like so:
 
-[picture of notebook with 3 cells]
+![image](https://user-images.githubusercontent.com/19672699/182486558-92107369-5b53-454e-be44-5abfb858aa58.png)
 
 Internally pylance could have a concatenated document like so:
 
