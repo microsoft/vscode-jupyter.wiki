@@ -1,7 +1,7 @@
 This page describes what happens when we execute a cell in a notebook (or interactive window).
 
 ### Sequence Diagram
-![image](https://user-images.githubusercontent.com/19672699/182199339-dc8d224d-9831-42da-8c68-6af5e10e4bdd.png)
+[![](https://user-images.githubusercontent.com/19672699/182199339-dc8d224d-9831-42da-8c68-6af5e10e4bdd.png)](https://user-images.githubusercontent.com/19672699/182199339-dc8d224d-9831-42da-8c68-6af5e10e4bdd.png)
 
 <!-- Generated at mermaid.live
 
