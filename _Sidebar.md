@@ -7,6 +7,7 @@
 * [Coding Standards](https://github.com/Microsoft/vscode-jupyter/blob/master/CODING_STANDARDS.md)
 * [Profiling](https://github.com/Microsoft/vscode-jupyter/wiki/profiling)
 * [Coding Guidelines](https://github.com/Microsoft/vscode-jupyter/wiki/Coding-Guidelines)
+* [Component Governance](https://github.com/microsoft/vscode-jupyter/wiki/Resolving-Component-Governance-and-Dependabot-issues-(updating-package-lock.json))
 
 #### Code Architecture
 * [Kernels](https://github.com/microsoft/vscode-jupyter/wiki/Kernels-(Architecture))
