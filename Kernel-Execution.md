@@ -161,6 +161,11 @@ So in the example above, it would do something like so:
    // Add output into the current cell execution. This is what gets the output to show up
    currentExecution.appendOutput([output]);
 ```
+#### Why the weird 'stream' output_type
+
+You might be asking yourself why there's a 'stream' type. This is so the NotebookCellOutput can behave like a stdout stream. In stream mode, the text is continually concatenated onto the same output item. Meaning if we get a whole bunch of stream outputs, they all just end up in one output section in the notebook.
+
+'Text' output is different. It would show up as unique outputs in the notebook. 
 
 ### How renderers fit in
 
