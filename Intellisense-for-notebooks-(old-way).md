@@ -1,4 +1,4 @@
-**Deprecated**
+# *Deprecated*
 
 This page describes the _old way_ that notebook intellisense worked. It's used if the `python.pylanceLspNotebooksEnabled` setting is `false`.
 
@@ -8,6 +8,8 @@ Once this experiment is pushed out to 100%, the following code could be eliminat
 - [src/standalone/intellisense/fileBasedCancellationStrategy.node.ts](https://github.com/microsoft/vscode-jupyter/blob/main/src/standalone/intellisense/intellisenseProvider.node.ts) - sets up the custom middleware pieces
 - [src/standalone/intellisense/languageServer.node.ts](https://github.com/microsoft/vscode-jupyter/blob/main/src/standalone/intellisense/fileBasedCancellationStrategy.node.ts) - starts the custom pylance servers
 - [vscode-python/src/client/activation/languageClientMiddleware.ts](https://github.com/microsoft/vscode-python/blob/ed6f4eb7be9a58c85a11a5f0ea404741613a0f4e/src/client/activation/languageClientMiddleware.ts#L12) - creates a middleware that 'hides' requests for notebook cells.
+
+***
 
 
 # Table of Contents
