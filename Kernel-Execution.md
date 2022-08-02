@@ -164,3 +164,16 @@ So in the example above, it would do something like so:
 
 ### How renderers fit in
 
+Notebook [Renderers](https://code.visualstudio.com/api/extension-guides/notebook#notebook-renderer) are extra javascript that runs in order to display specific [MIME types](https://docs.jupyter.org/en/latest/reference/mimetype.html). A MIME type is just a string representing the type of some data. In the previous example, the MIME type is 'application/vnd.code.notebook.stdout'. Each NotebookCellOutput has a MIME type associated with it.
+
+Each NotebookCellOutput then lets the user pick which renderer to run:
+
+![image](https://user-images.githubusercontent.com/19672699/182468787-6538daa7-c4de-4fbc-bc91-f9199e09347b.png)
+
+![image](https://user-images.githubusercontent.com/19672699/182468857-d4c2b9df-96e1-460b-9f88-23104c111838.png)
+
+We have renderers for the following MIME type:
+
+| MIME Type | Renderer Source | What it renders |
+|----|----|----|
+| application/vnd.jupyter.widget-view+json | 
