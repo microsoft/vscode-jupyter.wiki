@@ -1,3 +1,13 @@
+# The new and improved way
+
+This page describes how intellisense works for notebooks (and the interactive window) when the following experiment is enabled:
+
+```json
+  "python.pylanceLspNotebooksEnabled": true
+```
+
+If that setting is false, the [old way](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks-(old-way)) is used instead.
+
 # Table of Contents
 
 [Overview](#Intellisense-Overview)
@@ -15,8 +25,6 @@
 - [Custom API](#custom-api)
 
 [Tooling](#tooling)
-
-[Old way of doing intellisense](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks-(old-way))
 
 # Intellisense Overview
 
