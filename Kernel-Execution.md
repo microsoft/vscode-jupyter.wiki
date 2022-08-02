@@ -50,7 +50,7 @@ sequenceDiagram
 
 The first step is VS code calling into the handler (`handleExecute` in the diagram above) passed into the [createNotebookController](https://github.com/microsoft/vscode/blob/21504708043941c1e9e45b7d0892a9a8a03470d7/src/vscode-dts/vscode.d.ts#L13823) function. This is the Jupyter Extension's main entry point to execution (Interactive Window is similar, but instead of the VS code calling into the controller, the IW does it itself)
 
-This cell execution goes into a queue of executions (in case multiple cells are run at the same time). The queue then processes the first item in the list and uses that cell to generate a [NotebookCellExecution](https://github.com/microsoft/vscode/blob/21504708043941c1e9e45b7d0892a9a8a03470d7/src/vscode-dts/vscode.d.ts#L13579). This tells VS code the cell is starting to execute. 
+This cell execution goes into a queue of executions (in case multiple cells are run at the same time). The queue then processes the first item in the list and uses that cell to find and start the [NotebookCellExecution](https://github.com/microsoft/vscode/blob/21504708043941c1e9e45b7d0892a9a8a03470d7/src/vscode-dts/vscode.d.ts#L13579). This tells VS code the cell is starting to execute. 
 
 Once the spinner is running on the cell, the actual [execution](https://github.com/microsoft/vscode-jupyter/blob/5ff36bf0ed340195d671e5abd283d8a8c9700c9e/src/kernels/execution/cellExecution.ts#L322) is started. This makes a [requestExecute](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html#requestexecute) on the actual kernel.
 
