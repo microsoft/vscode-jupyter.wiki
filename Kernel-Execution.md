@@ -109,5 +109,25 @@ sequenceDiagram
 
 ### Execution result translation
 
+The messages sent back from `IPython` contain the output we need to display in the notebook. Here's an example of one:
+
+```json
+```
+
+VS code does not accept this raw json though, so we go through a translation to what VS code uses. This happens in the [CellExecutionMessageHandler](https://github.com/microsoft/vscode-jupyter/blob/2adefe9614c3e95234573ddfdbff4689b09e5859/src/kernels/execution/cellExecutionMessageHandler.ts#L477) in the sequence diagram.
+
+It uses the VS code NotebookCellOutputItem to convert the Jupyter format output into VS code output:
+
+```typescript
+	export class NotebookCellOutputItem {
+		static text(value: string, mime?: string): NotebookCellOutputItem;
+		static json(value: any, mime?: string): NotebookCellOutputItem;
+		static stdout(value: string): NotebookCellOutputItem;
+		static stderr(value: string): NotebookCellOutputItem;
+		static error(value: Error): NotebookCellOutputItem;
+		constructor(data: Uint8Array, mime: string);
+	}
+```
+
 ### How renderers fit in
 
