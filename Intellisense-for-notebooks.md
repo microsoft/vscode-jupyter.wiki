@@ -136,4 +136,34 @@ If Jupyter has a kernel active for a notebook, it returns the known `pythonPath`
 
 Sometimes things go wrong with intellisense. And one of the most difficult parts of diagnosing these failures is reproing the problem. 
 
-Pylance logs a lot of data about 
+Pylance logs a lot of data about each document and their changes in this output window here:
+
+This window is almost like a history window. It contains the state of a notebook and every change that was typed into it.
+
+### Pylance log replay tool (old mode)
+
+If you're in [old mode](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks-(old-way)), there's a separate language server output for each kernel path. Example:
+
+You can ask the user to turn on full logging for this window with these settings: 
+
+```
+  "notebook-intellisense.logLevel": "Trace",
+  "notebook-intellisense.trace.server.verbosity": "Verbose",
+```
+
+The output in this window constitutes the log of everything sent to the language server. We can use this to replay what happened to a notebook to try and recreate the state that caused a bug.
+
+To replay the log:
+- Save output of Pylance to a .log file
+- Build Jupyter extension locally
+- Create an empty notebook
+- Name it the same as the notebook in the original issue
+- Run the 'Jupyter (Dev): Replay Pylance Log` command
+- Open the log you saved
+- Run the `Jupyter (Dev): Step Pylance Log` command
+
+Theoretically it will make all the edits to the notebook that the user made.
+
+### Adapting to new mode
+
+The replay tool understands `textDocument/didOpen` and 'textDocument/didChange` events. If it was modified to understand the notebook messages, it could theoretically replay logs from customers in the 'new' mode for notebook intellisense.
