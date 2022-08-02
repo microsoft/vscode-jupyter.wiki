@@ -62,7 +62,7 @@ There are a number of reasons:
 | Raw kernels use less CPU and less memory. |There's no middleman process in the way. That middleman can also start other processes on the side to handle other things it doesn't need to do in our scenario. With raw, there is only the kernel process.|
 | Raw kernels don't need write permissions for folders| Jupyter requires kernelspecs and the location for a notebook to be writable |
 | Raw kernels don't write notebook checkpoint files | [vscode-jupyter 6510](https://github.com/microsoft/vscode-jupyter/issues/6510) |
-| Raw kernels can use private ports. |Jupyter opens public ports on the machine.|
+| Raw kernels can use [domain sockets](https://en.wikipedia.org/wiki/Unix_domain_socket). |Jupyter opens public ports on the machine. **Note** this was never implemented and is a theoretical advantage |
 | Raw kernels are easier to setup environment variables. | Since the jupyter server starts with an environment, all kernels share this environment unless the kernelspec has an override. This means for a jupyter kernel, the kernel spec has to be updated just before running a kernel. In the raw case, we just compute the environment in memory and pass it to the raw kernel |
 | Jupyter server flakiness | We consistently found startup issues when running jupyter in our CI tests. This seems to have calmed down, but anytime there's more code involved in a way to do something, there's more points of failure. Using raw eliminates a big chunk of code in the middle. |
 
