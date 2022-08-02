@@ -60,7 +60,24 @@ The [requestExecute](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/
 
 IPython is setup like so:
 
-![image](https://user-images.githubusercontent.com/19672699/182220136-2315bd7c-cfc5-4063-babb-8c0fefe9a506.png)
+![image](https://user-images.githubusercontent.com/19672699/182465954-e4e53ea6-5f53-4a92-88a2-8afbe4de3f4a.png)
+
+<!-- sequence diagram code:
+sequenceDiagram
+
+    participant Tornado
+    participant IPyKernel
+    participant IPython
+    autonumber
+    IPyKernel->>Tornado:start listening on zeromq port
+    loop listening for ZMQ messages
+        Tornado->>IPyKernel:`requestExecute` message received
+        IPyKernel->>IPython:runCell
+        IPython->>Tornado:send `output` messages
+    end
+    
+
+-->
 
 There's a [Tornado](https://github.com/tornadoweb/tornado) server listening on the opened ports. It handles the `requestExecute` message and forwards it to the IPyKernel module.
 
