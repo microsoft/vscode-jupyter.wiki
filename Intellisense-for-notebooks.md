@@ -24,7 +24,9 @@ If that setting is false, the [old way](https://github.com/microsoft/vscode-jupy
 
 - [Custom API](#custom-api)
 
-[Tooling](#tooling)
+[Troubleshooting](#troubleshooting)
+
+- [Log Replay](#Pylance-log-replay-tool-old-mode)
 
 # Intellisense Overview
 
@@ -131,7 +133,7 @@ The Python extension handles this message and then [asks](https://github.com/mic
 
 If Jupyter has a kernel active for a notebook, it returns the known `pythonPath` for that kernel.
 
-# Tooling 
+# Troubleshooting
 
 Sometimes things go wrong with intellisense. And one of the most difficult parts of diagnosing these failures is reproing the problem. 
 
