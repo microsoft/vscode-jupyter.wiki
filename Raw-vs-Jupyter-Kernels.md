@@ -39,7 +39,7 @@ A raw kernel will [launch](https://github.com/microsoft/vscode-jupyter/blob/main
 - Start the correct python process with the args in the `argv` setting
 - Connect using the [zeromq](https://www.npmjs.com/package/zeromq) package to the ports opened
 - Create a [raw websocket](https://github.com/microsoft/vscode-jupyter/blob/98d802e2c626a6767a38a552c41fa9e431cf8c3b/src/kernels/raw/session/rawSocket.node.ts#L37). This allows us to use the same  [jupyterlab services](https://www.npmjs.com/package/@jupyterlab/services) API to control the kernel. 
-- Use a patched version of the [jupyterlab services](https://www.npmjs.com/package/@jupyterlab/services) API to connect to those ports. Patched because we have to do our own serialization of the messages as the kernel expects the messages serialized, but the zeromq library doesn't do that on its own.
+- Use a patched version of the [jupyterlab services](https://github.com/microsoft/vscode-jupyter/wiki/Using-the-jupyterlab-services-API) API to connect to those ports. Patched because we have to do our own serialization of the messages as the kernel expects the messages serialized, but the zeromq library doesn't do that on its own.
 
 whereas a jupyter kernel will:
 - Compute a [connection info](https://github.com/microsoft/vscode-jupyter/blob/98d802e2c626a6767a38a552c41fa9e431cf8c3b/src/kernels/jupyter/jupyterConnection.ts#L63) for the server URI
