@@ -19,6 +19,7 @@
 * [Extensibility](https://github.com/microsoft/vscode-jupyter/wiki/Extensibility-for-other-extensions)
 * [Module Dependencies](https://github.com/microsoft/vscode-jupyter/wiki/Module-Dependencies)
 * [Errors thrown](https://github.com/microsoft/vscode-jupyter/wiki/Errors-that-code-can-throw)
+* [Jupyter API](https://github.com/microsoft/vscode-jupyter/wiki/Using-the-jupyterlab-services-API)
 
 #### Features
 * [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
