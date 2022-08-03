@@ -17,11 +17,11 @@ The Jupyter org has provided the [@jupyterlab/services](https://www.npmjs.com/pa
 
 This npm module:
 
-- Opens a [websocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) to the notebook server (see [raw vs jupyter](https://github.com/microsoft/vscode-jupyter/wiki/Raw-vs-Jupyter-Kernels) for what we do when not using a Jupyter server)
+- Opens a [websocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) to the notebook server (see [raw zmq](#raw-zmq) for what we do when not using a Jupyter server)
 - Creates an [IKernelConnection](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html) interface for talking to the kernel
 - Translates calls on the [IKernelConnection](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html) to [message](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernelmessage.imessage.html) structures
 - Serializes the [message](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernelmessage.imessage.html) structures into a specific [wire-protocol](https://jupyter-client.readthedocs.io/en/latest/messaging.html#the-wire-protocol) that all kernels must implement
-- Sends the serialized message over the [websocket](https://jupyter-kernel-gateway.readthedocs.io/en/latest/websocket-mode.html#websocket-resources) to the server. The server will multiplex the message to the correct [0MQ socket](https://zeromq.org/socket-api/).
+- Sends the serialized message over the [websocket](https://jupyter-kernel-gateway.readthedocs.io/en/latest/websocket-mode.html#websocket-resources) to the [server](https://jupyter-notebook.readthedocs.io/en/stable/public_server.html). The server will multiplex the message to the correct [0MQ socket](https://zeromq.org/socket-api/).
 - Deserializes result [messages](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernelmessage.imessage.html) from the [wire-protocol](https://jupyter-client.readthedocs.io/en/latest/messaging.html#the-wire-protocol) back into messages, which in turn get changed into [events](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html#iopubmessage) in javascript.
 
 The npm module essentially handles all communication to and from a kernel so that javascript can treat the kernel like a local object. 
@@ -52,7 +52,19 @@ sequenceDiagram
 
 -->
 
-# How we use it
+# Raw ZMQ 
+
+We started with the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) because the first version of the Jupyter extension always talked to a [notebook server](https://jupyter-notebook.readthedocs.io/en/stable/public_server.html), either by us starting one or the user providing one.
+
+There were frequent issues with that and we switched to a [more direct](https://github.com/microsoft/vscode-jupyter/wiki/Raw-vs-Jupyter-Kernels) approach.
+
+The direct (or raw as it's called elsewhere) doesn't talk to a notebook server. Instead it talks directly to the kernels over zmq:
+
+<img src="https://user-images.githubusercontent.com/19672699/180885774-09674dd2-5dd8-449f-97f0-5258c999558f.png" height=300/>
+
+This means 
+
+
 # Futures and what they mean
 # Deserializing/Serializing
 # Differences with raw
