@@ -133,6 +133,20 @@ The Python extension handles this message and then [asks](https://github.com/mic
 
 If Jupyter has a kernel active for a notebook, it returns the known `pythonPath` for that kernel.
 
+# Jupyter kernel completions
+
+There's another provider for intellisense for notebooks, the jupyter kernel itself. Jupyter provides a [completions](https://jupyter-client.readthedocs.io/en/stable/messaging.html#msging-completion) message that can provide completions at a code location.
+
+### How this is combined with pylance
+
+We [register](https://code.visualstudio.com/api/references/vscode-api#languages) a separate completion [provider](https://github.com/microsoft/vscode-jupyter/blob/main/src/standalone/intellisense/pythonKernelCompletionProvider.ts) that queries the jupyter kernel for completions. 
+
+VS code calls into this completion provider when the user types (the same as all other completion providers, like the one the Python extension registered to talk to Pylance). 
+
+There's a problem though. The Jupyter completions will end up being dupes of the pylance data. With the [old way](https://github.com/microsoft/vscode-jupyter/wiki/Intellisense-for-notebooks-(old-way)) of intellisense, the Jupyter extension had a direct connection to the pylance server and could eliminate dupes from the Kernel completions.
+
+With the new way, [dupes](https://github.com/microsoft/vscode-jupyter/issues/11038) are currently not eliminated.
+
 # Troubleshooting
 
 Sometimes things go wrong with intellisense. And one of the most difficult parts of diagnosing these failures is reproing the problem. 
