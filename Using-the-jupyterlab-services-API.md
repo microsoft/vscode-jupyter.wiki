@@ -6,13 +6,13 @@ Jupyter [kernels](https://docs.jupyter.org/en/latest/projects/kernels.html#kerne
 
 In this diagram below, those messages are sent over the [0MQ](https://zeromq.org/get-started/?language=python#) portion.
 
-![image](https://user-images.githubusercontent.com/19672699/182706796-3b2b7199-059e-4526-b060-038716e2c7ac.png)
+<img src="https://user-images.githubusercontent.com/19672699/182707869-fc7933c8-89d2-422c-b2e3-bff71df10a88.png" height=100/>
 
 We (the Jupyter Extension) need to send these messages to and from a Jupyter kernel. 
 
 The Jupyter org has provided an [npm module](https://www.npmjs.com/package/@jupyterlab/services) to help us do just that. 
 
-![image](https://user-images.githubusercontent.com/19672699/182707317-f083f73b-4739-47ef-85d6-04ffd759ee6e.png)
+<img src="https://user-images.githubusercontent.com/19672699/182707317-f083f73b-4739-47ef-85d6-04ffd759ee6e.png" height=100/>
 
 
 This npm module:
@@ -25,6 +25,32 @@ This npm module:
 - Deserializes result [messages](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernelmessage.imessage.html) from the [wire-protocol](https://jupyter-client.readthedocs.io/en/latest/messaging.html#the-wire-protocol) back into messages, which in turn get changed into [events](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html#iopubmessage) in javascript.
 
 The npm module essentially handles all communication to and from a kernel so that javascript can treat the kernel like a local object. 
+
+![image](https://user-images.githubusercontent.com/19672699/182709341-26a608e5-0cba-42e7-ba86-f596619d4981.png)
+
+
+<!-- Diagram created at mermaid.live 
+
+sequenceDiagram
+
+    participant Jupyter Extension
+    participant @JupyterLab/Services
+    participant Notebook Server
+    participant Kernel
+    autonumber
+    Jupyter Extension->>@JupyterLab/Services:create IKernelConnection
+    @JupyterLab/Services->>Notebook Server:open websocket
+    Jupyter Extension->>@JupyterLab/Services:IKernelConnection::requestExecute
+    @JupyterLab/Services->>@JupyterLab/Services:create message
+    @JupyterLab/Services->>@JupyterLab/Services:serialize message
+    @JupyterLab/Services->>Notebook Server:send to websocket
+    Notebook Server->>Kernel:send on correct channel
+    Kernel->>Notebook Server:receive response
+    Notebook Server->>@JupyterLab/Services:receive response
+    @JupyterLab/Services->>@JupyterLab/Services:deserialize message
+    @JupyterLab/Services->>Jupyter Extension:IKernelConnection:onIOPubMessage
+
+-->
 
 # How we use it
 # Futures and what they mean
