@@ -24,6 +24,8 @@ If that setting is false, the [old way](https://github.com/microsoft/vscode-jupy
 
 - [Custom API](#custom-api)
 
+[Jupyter Kernel Completions](#Jupyter-kernel-completions)
+
 [Troubleshooting](#troubleshooting)
 
 - [Log Replay](#Pylance-log-replay-tool-old-mode)
