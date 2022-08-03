@@ -6,11 +6,16 @@ Jupyter [kernels](https://docs.jupyter.org/en/latest/projects/kernels.html#kerne
 
 In this diagram below, those messages are sent over the [0MQ](https://zeromq.org/get-started/?language=python#) portion.
 
-![Kernel Messaging](https://docs.jupyter.org/en/latest/_images/notebook_components.png)
+![image](https://user-images.githubusercontent.com/19672699/182706796-3b2b7199-059e-4526-b060-038716e2c7ac.png)
 
 We (the Jupyter Extension) need to send these messages to and from a Jupyter kernel. 
 
-The Jupyter org has provided an [npm module](https://www.npmjs.com/package/@jupyterlab/services) to help us do just that. This npm module:
+The Jupyter org has provided an [npm module](https://www.npmjs.com/package/@jupyterlab/services) to help us do just that. 
+
+![image](https://user-images.githubusercontent.com/19672699/182707317-f083f73b-4739-47ef-85d6-04ffd759ee6e.png)
+
+
+This npm module:
 
 - Opens a [websocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) to the notebook server (see [raw vs jupyter](https://github.com/microsoft/vscode-jupyter/wiki/Raw-vs-Jupyter-Kernels) for what we do when not using a Jupyter server)
 - Creates an [IKernelConnection](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html) interface for talking to the kernel
