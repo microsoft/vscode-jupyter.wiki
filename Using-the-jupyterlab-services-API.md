@@ -101,5 +101,27 @@ In the diagram, the `Notebook Server` has now been replaced by a `RawSocket`. Th
 
 Since the `RawSocket` is talking directly to the kernel, it needs to serialize/deserialize on its own. To facilitate this, we replace the serialization in the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) with empty functions. That happens in an npm [post install](https://github.com/microsoft/vscode-jupyter/blob/98d802e2c626a6767a38a552c41fa9e431cf8c3b/build/ci/postInstall.js#L19) hook. 
 
-# Futures and what they mean
-# Widgets
+# Listening to messages
+
+In this part of the sequence diagram:
+
+![image](https://user-images.githubusercontent.com/19672699/182723873-1dc895a3-5c1a-475e-8e04-161786f65e62.png)
+
+the Jupyter extension calling `requestExecute` will generate something [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) calls a [future](https://github.com/jupyterlab/jupyterlab/blob/7b57518f284fea3ceeb0479352897c720779500d/packages/services/src/kernel/future.ts#L19)
+
+This kernel `future` is one of the ways [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) signals messages as they come in for a request. 
+
+The other way is something called a [signal](https://jupyterlab.github.io/lumino/signaling/classes/signal.html). The kernel has a signal for messages on different channels.
+
+In the sequence diagram, the `signal` for an IOPubMessage (message on the `iopub` channel) is handled by listening to the signal named [onIOPubMessage](https://github.com/jupyterlab/jupyterlab/blob/b57ec962a7b8cda65bb89a72223f195564f8387a/packages/services/src/kernel/default.ts#L1486)
+
+### Why is this important? 
+
+Futures and signals are how messages are handled from the kernel. That in itself is just an implementation detail, but it's important because of [ipywidgets](https://github.com/microsoft/vscode-jupyter/wiki/Component:-IPyWidgets#kernel-syncing). 
+
+In this sequence diagram here, we needed to make sure the `future`s used by widgets are setup correctly on the UI side: 
+
+![image](https://user-images.githubusercontent.com/19672699/182726708-c768decf-f2bd-4f58-b0a7-a8169f86ed67.png)
+
+That means understanding what drives a `future` and what messages we needed to keep in sync so that the `future` would behave correctly in the widgets. Most widgets also use the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) npm module, and so we had to make sure the `future`s on the UI side behaved like the ones on the extension side.
+
