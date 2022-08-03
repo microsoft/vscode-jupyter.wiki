@@ -1,4 +1,4 @@
-This page describes how the Jupyter extension uses the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) API to connect and control Jupyter kernels.
+This page describes how the Jupyter extension uses the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) npm module to connect and control Jupyter kernels.
 
 # What is it and why do we need it?
 
@@ -10,7 +10,7 @@ In this diagram below, those messages are sent over the [0MQ](https://zeromq.org
 
 We (the Jupyter Extension) need to send these messages to and from a Jupyter kernel. 
 
-The Jupyter org has provided an [npm module](https://www.npmjs.com/package/@jupyterlab/services) to help us do just that. 
+The Jupyter org has provided the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) npm module to help us do just that. 
 
 <img src="https://user-images.githubusercontent.com/19672699/182707317-f083f73b-4739-47ef-85d6-04ffd759ee6e.png" height=100/>
 
