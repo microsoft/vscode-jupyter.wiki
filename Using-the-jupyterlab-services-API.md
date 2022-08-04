@@ -8,14 +8,14 @@ In the diagram below, JMP messages are the messages sent over [0MQ](https://zero
 
 <img src="https://user-images.githubusercontent.com/19672699/182707869-fc7933c8-89d2-422c-b2e3-bff71df10a88.png" height=100/>
 
-We (the Jupyter Extension) need to send these messages to and from a Jupyter kernel. 
+A browser (or any client) connects to a `Notebook Server` and sends it JMP messages through a websocket interface. The `Notebook Server` then dispatches them to the appropriate kernel.
 
-The Jupyter org has provided the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) npm module to help us do just that. 
+The Jupyter org has provided the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) npm module to help clients do just that.
 
 <img src="https://user-images.githubusercontent.com/19672699/182707317-f083f73b-4739-47ef-85d6-04ffd759ee6e.png" height=100/>
 
 
-This npm module:
+The [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) npm module:
 
 - Opens a [websocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) to the notebook server (see [raw zmq](#raw-zmq) for what we do when not using a Jupyter server)
 - Creates an [IKernelConnection](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html) interface for talking to the kernel
