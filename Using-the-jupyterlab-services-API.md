@@ -104,7 +104,7 @@ the Jupyter extension calling `requestExecute` will generate something [@jupyter
 
 This kernel `future` is one of the ways [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) signals messages as they come in for a request. 
 
-The other way is something called a [signal](https://jupyterlab.github.io/lumino/signaling/classes/signal.html). The kernel has a signal for messages on different channels.
+The other way is something called a [signal](https://jupyterlab.github.io/lumino/signaling/classes/signal.html) (which is just like a VS code event). The kernel has a signal for messages on different channels. Futures are a promise and a set of signals. 
 
 In the sequence diagram, the `signal` for an IOPubMessage (message on the `iopub` channel) is handled by listening to the signal named [onIOPubMessage](https://github.com/jupyterlab/jupyterlab/blob/b57ec962a7b8cda65bb89a72223f195564f8387a/packages/services/src/kernel/default.ts#L1486)
 
