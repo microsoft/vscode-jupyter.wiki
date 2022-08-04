@@ -53,7 +53,7 @@ The direct (or raw as it's called elsewhere) doesn't talk to a notebook server t
 
 <img src="https://user-images.githubusercontent.com/19672699/180885774-09674dd2-5dd8-449f-97f0-5258c999558f.png" height=300/>
 
-This means we don't have a websocket to connect to. However, since we were using the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services)::IKernelConnection as the standard way of communicating with kernels, we `tricked` jupyterlab services into thinking it was still talking to a server.
+This means we don't have a websocket to connect to. However, since we were using the [IKernelConnection](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html) as the standard way of communicating with kernels, we `tricked` jupyterlab services into thinking it was still talking to a server.
 
 Essentially this part here:
 
