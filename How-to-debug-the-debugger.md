@@ -24,11 +24,119 @@ Okay so what if all of those entry points look good but debugpy just doesn't see
 There are three things you can do to debug debugpy:
 
 ### Turn on logging
-### Debug debugpy's 
 
-- Maybe have to debug VS code itself
-- Where to put breakpoints there
-- Debug debugpy
-- Turn on logging
-- Attach to the listener process (using another instance)
-- pydevd is all logging (replace code in _vendored)
+The easiest thing to do is turn on logging for debugpy with some environment variables:
+
+| Environment Variable | Value | 
+|----|----|
+|PYDEVD_DEBUG | true |
+|DEBUGPY_LOG_DIR | directory that already exists |
+|PYDEVD_DEBUG_FILE | directory that already exists - use same as previous variable |
+
+Launching VS code with these environment variables set will generate files like so in the directory specified:
+
+![image](https://user-images.githubusercontent.com/19672699/182938188-e47bc58a-fba4-44bc-8e83-f9c0ced88df8.png)
+
+These files are:
+- debugpy.adapter - messages logged by the adapter process (process that is speaking DAP with VS code)
+- debugpy.pydevd - messages logged by pydevd (generally has more information)
+- debugpy.server - messages logged when debugpy is started in listen mode (more DAP messages)
+
+Opening the adapter log should list out the the DAP messages and their contents. Here's an example:
+
+```json
+D+00000.234: Client[1] --> {
+                 "seq": 1,
+                 "type": "request",
+                 "command": "initialize",
+                 "arguments": {
+                     "clientID": "vscode",
+                     "clientName": "Visual Studio Code - Insiders",
+                     "adapterID": "Python Interactive Window Debug Adapter",
+                     "pathFormat": "path",
+                     "linesStartAt1": true,
+                     "columnsStartAt1": true,
+                     "supportsVariableType": true,
+                     "supportsVariablePaging": true,
+                     "supportsRunInTerminalRequest": true,
+                     "locale": "en",
+                     "supportsProgressReporting": true,
+                     "supportsInvalidatedEvent": true,
+                     "supportsMemoryReferences": true
+                 }
+             }
+```
+
+This is:
+- a message sent from the client (VS Code) indicated by `Client[1] -->` 
+- an initialize message (first DAP message)
+
+A response from the server would look like: 
+
+```json
+D+00000.281: Server[1] --> {
+                 "pydevd_cmd_id": 502,
+                 "seq": 10,
+                 "type": "response",
+                 "request_seq": 5,
+                 "success": true,
+                 "command": "initialize",
+                 "body": {
+                     "supportsConfigurationDoneRequest": true,
+                     "supportsFunctionBreakpoints": true,
+                     "supportsConditionalBreakpoints": true,
+                     "supportsHitConditionalBreakpoints": true,
+                     "supportsEvaluateForHovers": true,
+                     "exceptionBreakpointFilters": [
+                         {
+                             "filter": "raised",
+                             "label": "Raised Exceptions",
+                             "default": false
+                         },
+                         {
+                             "filter": "uncaught",
+                             "label": "Uncaught Exceptions",
+                             "default": true
+                         },
+                         {
+                             "filter": "userUnhandled",
+                             "label": "User Uncaught Exceptions",
+                             "default": false
+                         }
+                     ],
+                     "supportsStepBack": false,
+                     "supportsSetVariable": true,
+                     "supportsRestartFrame": false,
+                     "supportsGotoTargetsRequest": true,
+                     "supportsStepInTargetsRequest": true,
+                     "supportsCompletionsRequest": true,
+                     "completionTriggerCharacters": [],
+                     "supportsModulesRequest": true,
+                     "additionalModuleColumns": [],
+                     "supportedChecksumAlgorithms": [],
+                     "supportsRestartRequest": false,
+                     "supportsExceptionOptions": true,
+                     "supportsValueFormattingOptions": true,
+                     "supportsExceptionInfoRequest": true,
+                     "supportTerminateDebuggee": true,
+                     "supportsDelayedStackTraceLoading": true,
+                     "supportsLoadedSourcesRequest": false,
+                     "supportsLogPoints": true,
+                     "supportsTerminateThreadsRequest": false,
+                     "supportsSetExpression": true,
+                     "supportsTerminateRequest": true,
+                     "supportsDataBreakpoints": false,
+                     "supportsReadMemoryRequest": false,
+                     "supportsDisassembleRequest": false,
+                     "supportsClipboardContext": true,
+                     "supportsDebuggerProperties": true,
+                     "pydevd": {
+                         "processId": 21600
+                     }
+                 }
+             }
+```
+
+### Debug debugpy's DAP server
+### Add extra logging to pydevd
+
