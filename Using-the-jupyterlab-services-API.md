@@ -4,7 +4,7 @@ This page describes how the Jupyter extension uses the [@jupyterlab/services](ht
 
 Jupyter [kernels](https://docs.jupyter.org/en/latest/projects/kernels.html#kernels) are processes that handle a set of messages called the [Jupyter Messaging Protocol](https://jupyter-client.readthedocs.io/en/stable/messaging.html) (or JMP for short).
 
-In this diagram below, those messages are sent over the [0MQ](https://zeromq.org/get-started/?language=python#) portion.
+In the diagram below, JMP messages are the messages sent over [0MQ](https://zeromq.org/get-started/?language=python#).
 
 <img src="https://user-images.githubusercontent.com/19672699/182707869-fc7933c8-89d2-422c-b2e3-bff71df10a88.png" height=100/>
 
