@@ -92,6 +92,8 @@ In the diagram, the `Notebook Server` has now been replaced by a `RawSocket`. Th
 
 Since the `RawSocket` is talking directly to the kernel, it needs to serialize/deserialize on its own. To facilitate this, we replace the serialization in the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) with empty functions. That happens in an npm [post install](https://github.com/microsoft/vscode-jupyter/blob/98d802e2c626a6767a38a552c41fa9e431cf8c3b/build/ci/postInstall.js#L19) hook. 
 
+The `raw` version uses this modified [@jupyterlab/services](https://github.com/microsoft/vscode-jupyter/blob/2adefe9614c3e95234573ddfdbff4689b09e5859/src/kernels/raw/session/rawKernel.node.ts#L298) while the `jupyter` version uses the original. 
+
 # Listening to messages
 
 In this part of the sequence diagram:
