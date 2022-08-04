@@ -10,7 +10,7 @@ You can debug these entry points just like debugging anything in the extension:
 - Perform the user task to start debugging 
 
 | Entry Point | Why you might start here | What the cause might be |
-|----|----|
+|----|----|----|
 | [Debugging Manager::startDebuggingConfig](https://github.com/microsoft/vscode-jupyter/blob/2adefe9614c3e95234573ddfdbff4689b09e5859/src/notebooks/debugger/debuggingManagerBase.ts#L101) | Debug cell isn't starting the debugger. This is the main entrypoint and it's what tells VS code to start the debugger | Debug config may not match, so check the config when starting. |
 | [Kernel Debug Adapter::handleMessage](https://github.com/microsoft/vscode-jupyter/blob/2adefe9614c3e95234573ddfdbff4689b09e5859/src/notebooks/debugger/kernelDebugAdapterBase.ts#L164) | Debug cell is starting the debugger (or entering debug mode) but breakpoints don't hit or the cell never looks like it's running. | The correct [DAP](https://microsoft.github.io/debug-adapter-protocol/specification) messages are note being sent to the kernel. |
 | [Kernel Debug Adapter::onIOPubMessage](https://github.com/microsoft/vscode-jupyter/blob/2adefe9614c3e95234573ddfdbff4689b09e5859/src/notebooks/debugger/kernelDebugAdapterBase.ts#L153) | Debug cell is starting the debugger (or entering debug mode) but breakpoints don't hit or the cell never looks like it's running. | The resulting [DAP](https://microsoft.github.io/debug-adapter-protocol/specification) messages from the debugpy are referencing invalid paths or showing an error. |
