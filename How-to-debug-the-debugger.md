@@ -137,6 +137,13 @@ D+00000.281: Server[1] --> {
              }
 ```
 
+You can then verify that the server is responding with the expected messages and that they have expected results. For example you might verify that breakpoints on for the correct files, or that the stack frame response has the correct file in it.
+
 ### Debug debugpy's DAP server
+
+Okay so what if the server isn't sending the correct messages? 
+
+You can actually debug debugpy's adapter server itself. It's the process that is sitting and listening to messages from VS code and 
+
 ### Add extra logging to pydevd
 
