@@ -143,7 +143,35 @@ You can then verify that the server is responding with the expected messages and
 
 Okay so what if the server isn't sending the correct messages? 
 
-You can actually debug debugpy's adapter server itself. It's the process that is sitting and listening to messages from VS code and 
+You can actually debug debugpy's adapter server itself. It's the process that is sitting and listening to messages from VS code. For example on my machine, debugging a cell in a notebook creates an adapter process like so:
+
+![image](https://user-images.githubusercontent.com/19672699/182941750-a7f41db1-21b5-4b89-9d54-06cb9d5bd3c4.png)
+
+That process (in this case it's pid 12428) can be attached to just like any other python process (debugpy debugging itself). You'd create a launch.json target like so:
+
+```json
+        {
+            "name": "Python: Attach using Process Id",
+            "type": "python",
+            "request": "attach",
+            "processId": "${command:pickProcess}",
+            "justMyCode": false
+        }
+```
+
+Then attach VS code to the adapter process (12428):
+
+![image](https://user-images.githubusercontent.com/19672699/182942175-0fb4d3b6-688c-4f0d-b314-96e407afc0cd.png)
+
+In order to set breakpoints, you could open the site-packages folder for the kernel you're running. For example, this is where the debugpy installation is for my `debugPyLatest` conda kernel:
+
+```
+C:\Users\aku91\miniconda3\envs\debugPyLatest\Lib\site-packages\debugpy
+```
+
+#### Debugging the attach
+
+If you open the `
 
 ### Add extra logging to pydevd
 
