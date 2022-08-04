@@ -2,18 +2,9 @@ This page describes how the Jupyter extension uses the [@jupyterlab/services](ht
 
 # What is it and why do we need it?
 
-Jupyter [kernels](https://docs.jupyter.org/en/latest/projects/kernels.html#kernels) are processes that handle a set of messages called the [Jupyter Messaging Protocol](https://jupyter-client.readthedocs.io/en/stable/messaging.html) (or JMP for short).
-
-In the diagram below, JMP messages are the messages sent over [0MQ](https://zeromq.org/get-started/?language=python#).
-
-<img src="https://user-images.githubusercontent.com/19672699/182707869-fc7933c8-89d2-422c-b2e3-bff71df10a88.png" height=100/>
-
-A browser (or any client) connects to a `Notebook Server` and sends it JMP messages through a websocket interface. The `Notebook Server` then dispatches them to the appropriate kernel.
-
-The Jupyter org has provided the [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) npm module to help clients do just that.
+The Jupyter org has provided a [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) npm module to help clients connect to Jupyter servers and through the server, talk to Jupyter kernels.
 
 <img src="https://user-images.githubusercontent.com/19672699/182707317-f083f73b-4739-47ef-85d6-04ffd759ee6e.png" height=100/>
-
 
 The [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) npm module:
 
@@ -24,7 +15,7 @@ The [@jupyterlab/services](https://www.npmjs.com/package/@jupyterlab/services) n
 - Sends the serialized message over the [websocket](https://jupyter-kernel-gateway.readthedocs.io/en/latest/websocket-mode.html#websocket-resources) to the [server](https://jupyter-notebook.readthedocs.io/en/stable/public_server.html). The server will multiplex the message to the correct [0MQ socket](https://zeromq.org/socket-api/).
 - Deserializes result [messages](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernelmessage.imessage.html) from the [wire-protocol](https://jupyter-client.readthedocs.io/en/latest/messaging.html#the-wire-protocol) back into messages, which in turn get changed into [events](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html#iopubmessage) in javascript.
 
-The npm module essentially handles all communication to and from a kernel so that javascript can treat the kernel like a local object. 
+The npm module essentially handles all communication to and from a kernel so that javascript can treat the kernel like a local object. Meaning the Jupyter extension really only needs to know about [IKernelConnection](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html) 
 
 ![image](https://user-images.githubusercontent.com/19672699/182709341-26a608e5-0cba-42e7-ba86-f596619d4981.png)
 
