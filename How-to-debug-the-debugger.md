@@ -23,7 +23,7 @@ Okay so what if all of those entry points look good but debugpy just doesn't see
 
 There are three things you can do to debug debugpy:
 
-### Turn on logging
+## Turn on logging
 
 The easiest thing to do is turn on logging for debugpy with some environment variables:
 
@@ -139,7 +139,7 @@ D+00000.281: Server[1] --> {
 
 You can then verify that the server is responding with the expected messages and that they have expected results. For example you might verify that breakpoints on for the correct files, or that the stack frame response has the correct file in it.
 
-### Debug debugpy's DAP server
+## Debug debugpy's DAP server
 
 Okay so what if the server isn't sending the correct messages? 
 
@@ -147,7 +147,23 @@ You can actually debug debugpy's adapter server itself. It's the process that is
 
 ![image](https://user-images.githubusercontent.com/19672699/182941750-a7f41db1-21b5-4b89-9d54-06cb9d5bd3c4.png)
 
-That process (in this case it's pid 12428) can be attached to just like any other python process (debugpy debugging itself). You'd create a launch.json target like so:
+#### Special variable
+
+You need to set a special environment variable though. This variable lets debugpy debug itself (as of this [commit](https://github.com/microsoft/debugpy/commit/6c19aba462d2a9b6ea79d5cbce2886bd961823eb), which will likely be in 1.63 of debugpy). 
+
+DEBUGPY_TRACE_DEBUGPY=1
+
+Normally this should be off as it exposes all the hidden details of debugpy to VS code itself (messes up justmycode).
+
+You need to set this before starting the kernel. There's a number of options to get the kernel to have this environment variable:
+
+- Globally
+- Terminal that you start VS code from
+- `.env` file that the kernel uses on launche
+
+#### Attach and debug
+
+Once the kernel has that environment variable, you'd start a new instance of VS code and setup a launch.json like so in the new instance:
 
 ```json
         {
@@ -155,23 +171,29 @@ That process (in this case it's pid 12428) can be attached to just like any othe
             "type": "python",
             "request": "attach",
             "processId": "${command:pickProcess}",
-            "justMyCode": false
+            "justMyCode": false // This has to be false
         }
 ```
 
-Then attach VS code to the adapter process (12428):
+the you'd attach to the `adapter` process (12428 from before):
 
 ![image](https://user-images.githubusercontent.com/19672699/182942175-0fb4d3b6-688c-4f0d-b314-96e407afc0cd.png)
 
-In order to set breakpoints, you could open the site-packages folder for the kernel you're running. For example, this is where the debugpy installation is for my `debugPyLatest` conda kernel:
+#### Where to set breakpoints?
+
+Debugpy's adapter process is the middleman between VS code and [pydevd](https://github.com/fabioz/PyDev.Debugger) in the kernel. It handles [DAP](https://microsoft.github.io/debug-adapter-protocol/) messages and then forwards them onto [pydevd](https://github.com/fabioz/PyDev.Debugger). 
+
+In order to set breakpoints, you open the site-packages folder for the kernel you're running. For example, this is where the debugpy installation is for my `debugPyLatest` conda kernel:
 
 ```
 C:\Users\aku91\miniconda3\envs\debugPyLatest\Lib\site-packages\debugpy
 ```
 
-#### Debugging the attach
+Some useful spots to set breakpionts:
 
-If you open the `
+|Source location| Site-packages location | What it handles |
+|----|----|
+| [Log write](https://github.com/rchiodo/debugpy/blob/10d8839a4cac4bdaf99cfe44ca2ee5479c95c003/src/debugpy/common/log.py#L128) | <environment root>\Lib\site-packages\debugpy\common\log.py | Every write to the log goes through here. If you break at this location you can use it to figure out how the adapter is structured |
 
-### Add extra logging to pydevd
+## Add extra logging to pydevd
 
