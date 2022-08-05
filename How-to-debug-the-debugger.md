@@ -192,7 +192,7 @@ C:\Users\aku91\miniconda3\envs\debugPyLatest\Lib\site-packages\debugpy
 Some useful spots to set breakpionts:
 
 |Source location| Site-packages location | What it handles |
-|----|----|
+|----|----|----|
 | [Log write](https://github.com/rchiodo/debugpy/blob/10d8839a4cac4bdaf99cfe44ca2ee5479c95c003/src/debugpy/common/log.py#L128) | <environment root>\Lib\site-packages\debugpy\common\log.py | Every write to the log goes through here. If you break at this location you can use it to figure out how the adapter is structured |
 
 ## Add extra logging to pydevd
