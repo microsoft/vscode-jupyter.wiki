@@ -41,6 +41,19 @@ Okay so what if all of those entry points look good but debugpy just doesn't see
 
 There are three things you can do to debug debugpy:
 
+- [Turn on logging](#turn-on-logging)
+
+- [Debug the DAP adapter process](#Debug-debugpys-DAP-server)
+
+  - [Special variable](#special-variable)
+
+  - [Attach and Debug the adapter](#attach-and-debug)
+
+  - [Where to set breakpoints in the adapter](#Where-to-set-breakpoints)
+
+- [Add more logging](#Add-extra-logging-to-pydevd)
+
+
 ## Turn on logging
 
 The easiest thing to do is turn on logging for debugpy with some environment variables:
