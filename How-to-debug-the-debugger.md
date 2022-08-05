@@ -193,11 +193,54 @@ In order to set breakpoints, you open the site-packages folder for the kernel yo
 C:\Users\aku91\miniconda3\envs\debugPyLatest\Lib\site-packages\debugpy
 ```
 
-Some useful spots to set breakpionts:
+Some useful spots to set breakpoints:
 
 |Source location| Site-packages location | What it handles |
 |----|----|----|
-| [Log write](https://github.com/rchiodo/debugpy/blob/10d8839a4cac4bdaf99cfe44ca2ee5479c95c003/src/debugpy/common/log.py#L128) | <environment root>\Lib\site-packages\debugpy\common\log.py | Every write to the log goes through here. If you break at this location you can use it to figure out how the adapter is structured. Note, you need to have the [other](#Turn-on-logging) environment variables set before this works. |
+| [Log write](https://github.com/rchiodo/debugpy/blob/10d8839a4cac4bdaf99cfe44ca2ee5479c95c003/src/debugpy/common/log.py#L128) | Lib/site-packages/debugpy/common/log.py | Every write to the log goes through here. If you break at this location you can use it to figure out how the adapter is structured. Note, you need to have the [other](#Turn-on-logging) environment variables set before this works. |
+| [Initialize from Client](https://github.com/rchiodo/debugpy/blob/cccfb954bd7321fbb25f234f0c9a2e8372646297/src/debugpy/adapter/clients.py#L138) | Lib/site-packages/debugpy/adapter/clients.py | This is the handler for the [initializeRequest](https://microsoft.github.io/debug-adapter-protocol/specification#Requests_Initialize) from VS code |
+| [Initialize request to Server](https://github.com/rchiodo/debugpy/blob/cccfb954bd7321fbb25f234f0c9a2e8372646297/src/debugpy/adapter/servers.py#L319) | Lib/site-packages/debugpy/adapter/servers.py | Adapter is sending its own initialize request to the server (code injected into the kernel). This is where it asks for 'attach' or 'launch'. |
+| [Generic event handler](https://github.com/rchiodo/debugpy/blob/cccfb954bd7321fbb25f234f0c9a2e8372646297/src/debugpy/adapter/servers.py#L340) |  Lib/site-packages/debugpy/adapter/clients.py | Generic event handler. This is the main entry point for events from the server. One such example would be a [breakpoint](https://microsoft.github.io/debug-adapter-protocol/specification#Events_Breakpoint) event which should fire when hitting a breakpoint |
 
 ## Add extra logging to pydevd
 
+The debugpy adapter process isn't likely a source of problems as it just listens to and sends [DAP](https://microsoft.github.io/debug-adapter-protocol/specification) messages between VS code and the debuggee. The real problem likely lies in the code injected into the debuggee.
+
+Unfortunately there's no way to debug pydevd with a python debugger at the moment, so in order to figure out stuff, you need to add logging.
+
+First set the environment variables for [logging](#Turn-on-logging), and then open up the site-packages folder for pydevd (it's under where debugpy is)
+
+
+```
+C:\Users\aku91\miniconda3\envs\debugPyLatest\Lib\site-packages\debugpy\_vendored\pydevd
+```
+
+You can add new logging by following the pattern already in the code. Something like so:
+
+```python
+    def set_trace_for_frame_and_parents(self, frame, **kwargs):
+        disable = kwargs.pop('disable', False)
+        assert not kwargs
+
+        while frame is not None:
+            # Don't change the tracing on debugger-related files
+            file_type = self.get_file_type(frame)
+
+            if file_type is None:
+                if disable:
+                    pydev_log.debug('Disable tracing of frame: %s - %s', frame.f_code.co_filename, frame.f_code.co_name)
+                    if frame.f_trace is not None and frame.f_trace is not NO_FTRACE:
+                        frame.f_trace = NO_FTRACE
+
+                elif frame.f_trace is not self.trace_dispatch:
+                    pydev_log.debug('Set tracing of frame: %s - %s', frame.f_code.co_filename, frame.f_code.co_name)
+                    frame.f_trace = self.trace_dispatch
+            else:
+                pydev_log.debug('SKIP set tracing of frame: %s - %s', frame.f_code.co_filename, frame.f_code.co_name)
+
+            frame = frame.f_back
+
+        del frame
+```
+
+That code is called to turn on or off tracing for different frames in a thread when it stops. You can see it uses `pydev_log.debug` to trace output. `pydev_log` should be importable. Just add the `debug` messages wherever you want and they'll end up in the `debugpy.pydevd` log
