@@ -175,9 +175,13 @@ Once the kernel has that environment variable, you'd start a *new* instance of V
         }
 ```
 
-the you'd attach to the `adapter` process (12428 from before):
+the you'd 
 
-![image](https://user-images.githubusercontent.com/19672699/182942175-0fb4d3b6-688c-4f0d-b314-96e407afc0cd.png)
+- Debug a cell in the notebook (in the *original* VS code instance with the notebook open)
+- Wait that one cell to finish debugging (this gets the adapter process started)
+- Attach to the `adapter` process (12428 from before) (in the *new* VS code)
+- Set breakpoints (in the *new* VS code)
+- Debug a cell again (in the *original* VS code)
 
 #### Where to set breakpoints?
 
@@ -193,7 +197,7 @@ Some useful spots to set breakpionts:
 
 |Source location| Site-packages location | What it handles |
 |----|----|----|
-| [Log write](https://github.com/rchiodo/debugpy/blob/10d8839a4cac4bdaf99cfe44ca2ee5479c95c003/src/debugpy/common/log.py#L128) | <environment root>\Lib\site-packages\debugpy\common\log.py | Every write to the log goes through here. If you break at this location you can use it to figure out how the adapter is structured |
+| [Log write](https://github.com/rchiodo/debugpy/blob/10d8839a4cac4bdaf99cfe44ca2ee5479c95c003/src/debugpy/common/log.py#L128) | <environment root>\Lib\site-packages\debugpy\common\log.py | Every write to the log goes through here. If you break at this location you can use it to figure out how the adapter is structured. Note, you need to have the [other](#Turn-on-logging) environment variables set before this works. |
 
 ## Add extra logging to pydevd
 
