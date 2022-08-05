@@ -167,9 +167,11 @@ You can actually debug debugpy's adapter server. It's the process that is sittin
 
 #### Special variable
 
-You need to set a special environment variable though. This variable lets debugpy debug itself (as of this [commit](https://github.com/microsoft/debugpy/commit/6c19aba462d2a9b6ea79d5cbce2886bd961823eb), which will likely be in 1.63 of debugpy). 
+You need to set a special environment variable though. This variable lets debugpy debug itself (as of this [commit](https://github.com/microsoft/debugpy/commit/6e247fb17bc15488a2cbefb7eed80c87179b147c), which will likely be in 1.63 of debugpy). 
 
+```
 DEBUGPY_TRACE_DEBUGPY=1
+```
 
 Normally this should be off as it exposes all the hidden details of debugpy to VS code (messes up justmycode).
 
