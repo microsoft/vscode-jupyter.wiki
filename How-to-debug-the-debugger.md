@@ -168,7 +168,7 @@ You can then verify that the server is responding with the expected messages and
 
 Okay so what if the server isn't sending the correct messages? 
 
-You can actually debug debugpy's adapter server. It's the process that is sitting and listening to messages from VS code. This should allow you to see what messages are actually coming from the debuggee (or what pydevd is sending below):
+You can actually debug debugpy's adapter server. It's the process that is sitting and listening to messages from VS code. This should allow you to see what messages are actually coming from the debuggee (what pydevd is sending below):
 
 ![image](https://user-images.githubusercontent.com/19672699/183156636-38d85d33-1ad3-4aa8-b633-b9545907b0da.png)
 
