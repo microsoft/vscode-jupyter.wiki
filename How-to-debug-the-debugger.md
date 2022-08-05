@@ -2,7 +2,7 @@ This page describes how to debug the jupyter extension and debugpy when the user
 
 # Table of Contents 
 
-[Debugging the extension debug classes](#debugging-extension-side-code)
+[Debugging extension side code](#debugging-extension-side-code)
 
 [Debugging the injected debugger](#debugging-debugpy)
 
