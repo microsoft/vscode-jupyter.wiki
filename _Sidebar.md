@@ -20,6 +20,7 @@
 * [Module Dependencies](https://github.com/microsoft/vscode-jupyter/wiki/Module-Dependencies)
 * [Errors thrown](https://github.com/microsoft/vscode-jupyter/wiki/Errors-that-code-can-throw)
 * [Jupyter API](https://github.com/microsoft/vscode-jupyter/wiki/Using-the-jupyterlab-services-API)
+* [Variable fetching](https://github.com/microsoft/vscode-jupyter/wiki/How-variables-are-fetched)
 
 #### Features
 * [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
