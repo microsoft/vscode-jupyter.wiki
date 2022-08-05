@@ -1,0 +1,5 @@
+- Start with how variable view is laid out
+- Describe messages in use
+- Show refresh cycle
+- Describe how they're fetched from kernel
+- Describe how they're fetched from the debugger
