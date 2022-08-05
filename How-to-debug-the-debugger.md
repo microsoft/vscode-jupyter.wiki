@@ -33,7 +33,7 @@ The easiest thing to do is turn on logging for debugpy with some environment var
 |DEBUGPY_LOG_DIR | directory that already exists |
 |PYDEVD_DEBUG_FILE | directory that already exists - use same as previous variable |
 
-Launching VS code with these environment variables set will generate files like so in the directory specified:
+Launching VS code with those environment variables will generate files like so in the directory specified:
 
 ![image](https://user-images.githubusercontent.com/19672699/182938188-e47bc58a-fba4-44bc-8e83-f9c0ced88df8.png)
 
@@ -143,7 +143,7 @@ You can then verify that the server is responding with the expected messages and
 
 Okay so what if the server isn't sending the correct messages? 
 
-You can actually debug debugpy's adapter server itself. It's the process that is sitting and listening to messages from VS code. For example on my machine, debugging a cell in a notebook creates an adapter process like so:
+You can actually debug debugpy's adapter server. It's the process that is sitting and listening to messages from VS code. For example on my machine, debugging a cell in a notebook creates an adapter process like so:
 
 ![image](https://user-images.githubusercontent.com/19672699/182941750-a7f41db1-21b5-4b89-9d54-06cb9d5bd3c4.png)
 
@@ -153,7 +153,7 @@ You need to set a special environment variable though. This variable lets debugp
 
 DEBUGPY_TRACE_DEBUGPY=1
 
-Normally this should be off as it exposes all the hidden details of debugpy to VS code itself (messes up justmycode).
+Normally this should be off as it exposes all the hidden details of debugpy to VS code (messes up justmycode).
 
 You need to set this before starting the kernel. There's a number of options to get the kernel to have this environment variable:
 
@@ -163,7 +163,7 @@ You need to set this before starting the kernel. There's a number of options to 
 
 #### Attach and debug
 
-Once the kernel has that environment variable, you'd start a new instance of VS code and setup a launch.json like so in the new instance:
+Once the kernel has that environment variable, you'd start a *new* instance of VS code and setup a launch.json like so in the new instance:
 
 ```json
         {
