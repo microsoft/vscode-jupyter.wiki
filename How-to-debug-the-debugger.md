@@ -1,5 +1,23 @@
 This page describes how to debug the jupyter extension and debugpy when the user is running a 'debug' command. You should probably read all of the [debug topics](https://github.com/microsoft/vscode-jupyter/wiki/How-debuggers-work) to familiarize yourself with how debugging works before following the steps below.
 
+# Table of Contents 
+
+[Debugging the extension debug classes](#debugging-extension-side-code)
+
+[Debugging the injected debugger](#debugging-debugpy)
+
+- [Turn on logging](#turn-on-logging)
+
+- [Debug the DAP adapter process](#Debug-debugpys-DAP-server)
+
+  - [Special variable](#special-variable)
+
+  - [Attach and Debug the adapter](#attach-and-debug)
+
+  - [Where to set breakpoints in the adapter](#Where-to-set-breakpoints)
+
+- [Add more logging](#Add-extra-logging-to-pydevd)
+
 # Debugging Extension side code
 
 When the user clicks [Debug Cell](https://github.com/microsoft/vscode-jupyter/wiki/How-notebook-debug-cell-works) in a notebook, there are a number of entrypoints (as shown in the sequence [diagram](https://github.com/microsoft/vscode-jupyter/wiki/How-notebook-debug-cell-works) on the other wiki page)
@@ -143,9 +161,9 @@ You can then verify that the server is responding with the expected messages and
 
 Okay so what if the server isn't sending the correct messages? 
 
-You can actually debug debugpy's adapter server. It's the process that is sitting and listening to messages from VS code. For example on my machine, debugging a cell in a notebook creates an adapter process like so:
+You can actually debug debugpy's adapter server. It's the process that is sitting and listening to messages from VS code. This should allow you to see what messages are actually coming from the debuggee (or what pydevd is sending below):
 
-![image](https://user-images.githubusercontent.com/19672699/182941750-a7f41db1-21b5-4b89-9d54-06cb9d5bd3c4.png)
+![image](https://user-images.githubusercontent.com/19672699/183156636-38d85d33-1ad3-4aa8-b633-b9545907b0da.png)
 
 #### Special variable
 
@@ -163,7 +181,7 @@ You need to set this before starting the kernel. There's a number of options to 
 
 #### Attach and debug
 
-Once the kernel has that environment variable, you'd start a *new* instance of VS code and setup a launch.json like so in the new instance:
+Once the kernel has that environment variable, you'd start a *new* instance of VS code and setup a launch.json like so:
 
 ```json
         {
@@ -182,6 +200,11 @@ the you'd
 - Attach to the `adapter` process (12428 from before) (in the *new* VS code)
 - Set breakpoints (in the *new* VS code)
 - Debug a cell again (in the *original* VS code)
+
+This should give you something like so:
+
+![image](https://user-images.githubusercontent.com/19672699/183157354-d32bbb99-1a28-4242-8be7-903a2f34b781.png)
+
 
 #### Where to set breakpoints?
 
@@ -204,12 +227,11 @@ Some useful spots to set breakpoints:
 
 ## Add extra logging to pydevd
 
-The debugpy adapter process isn't likely a source of problems as it just listens to and sends [DAP](https://microsoft.github.io/debug-adapter-protocol/specification) messages between VS code and the debuggee. The real problem likely lies in the code injected into the debuggee.
+What happens if debugging the adapter doesn't help? It's likely the adapter process isn't the source of your problems as it just listens to and sends [DAP](https://microsoft.github.io/debug-adapter-protocol/specification) messages between VS code and the debuggee. The real problem likely lies in the code injected into the debuggee.
 
 Unfortunately there's no way to debug pydevd with a python debugger at the moment, so in order to figure out stuff, you need to add logging.
 
 First set the environment variables for [logging](#Turn-on-logging), and then open up the site-packages folder for pydevd (it's under where debugpy is)
-
 
 ```
 C:\Users\aku91\miniconda3\envs\debugPyLatest\Lib\site-packages\debugpy\_vendored\pydevd
