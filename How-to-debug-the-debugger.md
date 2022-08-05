@@ -45,12 +45,6 @@ There are three things you can do to debug debugpy:
 
 - [Debug the DAP adapter process](#Debug-debugpys-DAP-server)
 
-  - [Special variable](#special-variable)
-
-  - [Attach and Debug the adapter](#attach-and-debug)
-
-  - [Where to set breakpoints in the adapter](#Where-to-set-breakpoints)
-
 - [Add more logging](#Add-extra-logging-to-pydevd)
 
 
