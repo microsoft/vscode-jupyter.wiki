@@ -49,7 +49,7 @@ The main entry [point](https://github.com/microsoft/vscode-jupyter/blob/2adefe96
 
 The inner part actually hosts the [react-data-grid](https://www.npmjs.com/package/react-data-grid). 
 
-The internal state of the control (variables, rows, columns, etc) is stored in a [redux](https://react-redux.js.org/introduction/getting-started) [store](https://react-redux.js.org/tutorials/quick-start#create-a-redux-store). We use a set of pure functions to modify the state of the variable viewer. There are number of them that correspond to how the variable viewer updates:
+The internal state of the control (variables, rows, columns, etc) is stored in a [redux](https://react-redux.js.org/introduction/getting-started) [store](https://react-redux.js.org/tutorials/quick-start#create-a-redux-store). We use a set of messages (or actions) to modify the state of the variable viewer store:
 
 | Message | When it fires | What it does |
 |----|----|----|
