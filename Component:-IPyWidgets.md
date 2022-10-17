@@ -5,6 +5,8 @@
 * [Loading 3rd party source](#loading-3rd-party-source)
 * [Debugging this mess](#debugging-this-mess)
 
+## [Architecture and Challenges](https://github.com/microsoft/vscode-jupyter/wiki/IPyWidget-Architecture-Challenges)
+
 # Architecture
 IPyWidgets in general is a very complex piece of functionality hence requires a lot of moving parts and work to get it working in VS Code.
 Following is a summary of what's involved in adding support for IPyWidgets in VS Code:
