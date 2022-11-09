@@ -21,6 +21,7 @@
 * [Errors thrown](https://github.com/microsoft/vscode-jupyter/wiki/Errors-that-code-can-throw)
 * [Jupyter API](https://github.com/microsoft/vscode-jupyter/wiki/Using-the-jupyterlab-services-API)
 * [Variable fetching](https://github.com/microsoft/vscode-jupyter/wiki/How-variables-are-fetched)
+* [Import / Export](https://github.com/microsoft/vscode-jupyter/wiki/Import---Export)
 
 #### Features
 * [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
