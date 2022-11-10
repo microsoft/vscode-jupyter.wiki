@@ -50,7 +50,9 @@ In kernel execution when output is detected as PNG or SVG a special attribute to
 
 ### Plot Viewer UI
 
+<img width="895" alt="image" src="https://user-images.githubusercontent.com/812783/201166699-ef301c58-f44b-49a1-8b70-de461dd9c480.png">
 
+The Plot Viewer has two main UI components. The [SvgList](https://github.com/microsoft/vscode-jupyter/blob/6674405a67568c49b622658734e6fc51b8e95a09/src/webviews/webview-side/react-common/svgList.tsx) is the set of plot thumbnail selectors on the top of the control. And [SvgViewer](https://github.com/microsoft/vscode-jupyter/blob/6674405a67568c49b622658734e6fc51b8e95a09/src/webviews/webview-side/react-common/svgViewer.tsx) is the main control showing the selected plot along with controls for viewing. The plot control uses the npm components [react-svgmt](https://www.npmjs.com/package/react-svgmt) for SVG loading and [react-svg-pan-zoom](https://www.npmjs.com/package/react-svg-pan-zoom) for the main viewer control. 
 
 
 ## Data Viewer
