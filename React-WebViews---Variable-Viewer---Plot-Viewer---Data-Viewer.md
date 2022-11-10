@@ -40,6 +40,17 @@ The UI for the variable explorer is based around Adazzle [react-data-grid](https
 
 ## Plot Viewer
 
+When running a notebook plots in the output will have a button on the output to expand those images into the Plot Viewer. The Plot Viewer provides a more convenient place to pan / zoom / view / save images in associated notebooks.
+
+### Opening in Plot Viewer
+
+<img width="792" alt="image" src="https://user-images.githubusercontent.com/812783/201165240-87d59c88-8bca-4bef-b5c3-152d9eca753a.png">
+
+In kernel execution when output is detected as PNG or SVG a special attribute to indicate that this output is openable in the plot viewer is added [here](https://github.com/microsoft/vscode-jupyter/blob/6674405a67568c49b622658734e6fc51b8e95a09/src/kernels/execution/helpers.ts#L268). This metadata ties back to the vscode-notebook-renderer extension which in [render.tsx](https://github.com/microsoft/vscode-notebook-renderers/blob/9c512cf7b32e7292a65ee8c6c886e7836e4421d9/src/client/render.tsx#L88) checks for this attribute and adds the icon to support opening in the plot viewer. When the button is clicked the renderer [calls back to the extension](https://github.com/microsoft/vscode-notebook-renderers/blob/9c512cf7b32e7292a65ee8c6c886e7836e4421d9/src/client/render.tsx#L119) to open that given output id in the plot viewer.
+
+### Plot Viewer UI
+
+
 
 
 ## Data Viewer
