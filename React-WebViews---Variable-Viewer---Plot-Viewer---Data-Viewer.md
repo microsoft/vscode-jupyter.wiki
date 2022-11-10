@@ -6,13 +6,37 @@ The Jupyter Extension provides three different [WebViews](https://code.visualstu
 The webviews that we host are based around a couple of base classes. These classes have both Panel and View versions. This is due to differences in the VS Code API for a webview hosted as a view (Data Viewer / Plot Viewer) and webviews hosted as a panel (Variable Viewer).
 
 [Webview](https://github.com/microsoft/vscode-jupyter/blob/d2436de2c02e98dc2794b8908078b022697d71eb/src/platform/webviews/webview.ts) => WebviewView / WebviewPanel
-The webview class provides a light wrapper over the core VS Code webview classes. They handle [loading the scripts](https://github.com/microsoft/vscode-jupyter/blob/d2436de2c02e98dc2794b8908078b022697d71eb/src/platform/webviews/webview.ts#L137) for the view as well as generating the base HTML for the webview.
+The Webview class provides a light wrapper over the core VS Code webview classes. They handle [loading the scripts](https://github.com/microsoft/vscode-jupyter/blob/d2436de2c02e98dc2794b8908078b022697d71eb/src/platform/webviews/webview.ts#L137) for the view as well as generating the base HTML for the webview.
 
-[WebviewHost] => WebviewViewHost / WebviewPanelHost
+[WebviewHost](https://github.com/microsoft/vscode-jupyter/blob/0edd4a15feeb717a9f9ef2c9f7e20e7d372b1f2f/src/platform/webviews/webviewHost.ts) => WebviewViewHost / WebviewPanelHost
+The WebviewHost class is the base class that our viewers are built off of. Manages initialization and messaging of the actual webview.
 
 ## WebView building
 
+The WebViews are built using a separate build process from the main extension compilation. 
+<img width="712" alt="image" src="https://user-images.githubusercontent.com/812783/201143984-b34bb724-6587-4e08-b62b-bb5976b797bd.png">
+
+The base webpack file for viewer building is located [here](https://github.com/microsoft/vscode-jupyter/blob/70dc27d55c95cb81bfd32a6505b7fb357bfe624e/build/webpack/webpack.datascience-ui.config.builder.js#L23).
+
+## React / Redux
+
+The initial implementation of notebooks in VS Code was all based on webviews which contained the full notebook UI in React + Redux for state management. The Plot Viewer and Data Viewer are both separate React controls that didn't participate in the full Redux store. When Variable Viewer was moved into a separate webview panel it maintained the Redux store from the old webview notebooks, so it maintains a lot of Redux overhead for providing its functionality.
+
+The webview source files are all located in the [webview/webview-side](https://github.com/microsoft/vscode-jupyter/tree/70dc27d55c95cb81bfd32a6505b7fb357bfe624e/src/webviews/webview-side) folder in the source tree.
+
 ## Variable Viewer
+
+<img width="926" alt="image" src="https://user-images.githubusercontent.com/812783/201151499-4bbc5c4f-8e71-4020-afe5-234f1a13ec25.png">
+
+The variable viewer provides an overview of the current variables active in the Jupyter session. The view is hosted in a panel and will update when the current active notebook or interactive window is changes.
+
+### Variable Fetching
+To get variables the variable view needs to call back to the [extension side for getting variable values](https://github.com/microsoft/vscode-jupyter/blob/6674405a67568c49b622658734e6fc51b8e95a09/src/kernels/variables/kernelVariables.ts). 
+
+The flow of messages from the webview side can be best seen by looking at the [handleRequest](https://github.com/microsoft/vscode-jupyter/blob/6674405a67568c49b622658734e6fc51b8e95a09/src/webviews/webview-side/interactive-common/redux/reducers/variables.ts#L57) and [handleResponse](https://github.com/microsoft/vscode-jupyter/blob/6674405a67568c49b622658734e6fc51b8e95a09/src/webviews/webview-side/interactive-common/redux/reducers/variables.ts#L192) reducers. Note in these functions that the state needs to track both the current execution count and a refresh count that can be used to refresh the variable view even when the execution count remains the same.
+
+### UI
+The UI for the variable explorer is based around Adazzle [react-data-grid](https://www.npmjs.com/package/react-data-grid) seen [here](https://github.com/microsoft/vscode-jupyter/blob/6674405a67568c49b622658734e6fc51b8e95a09/src/webviews/webview-side/interactive-common/variableExplorer.tsx#L15). Full variable count is fetched from the start, but variable values are pulled in in pages as the list is scrolled down.
 
 ## Plot Viewer
 
