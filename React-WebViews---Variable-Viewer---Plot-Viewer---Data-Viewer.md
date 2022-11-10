@@ -40,4 +40,19 @@ The UI for the variable explorer is based around Adazzle [react-data-grid](https
 
 ## Plot Viewer
 
+
+
 ## Data Viewer
+
+The Data Viewer is a React control hosted in a webview that provides a way to view and filter dataframe like info.
+
+<img width="1156" alt="image" src="https://user-images.githubusercontent.com/812783/201155254-5572a08e-6ec0-462c-b3e8-419a5ee8d6a7.png">
+
+You can launch the data frame view from a value in the variable view or from the python debugger when debugging a .py file.
+
+<img width="718" alt="image" src="https://user-images.githubusercontent.com/812783/201155408-2e89a67f-3294-4670-9fe8-c085f70e4b6d.png">
+<img width="1034" alt="image" src="https://user-images.githubusercontent.com/812783/201155823-64f2e7ca-146d-46dd-81d5-e68e3e27005b.png">
+
+Note: The connection to the debug variables menu is a bit separate from normal extension flow. It's best tracked by starting from the debug variable menu contribution [here](https://github.com/microsoft/vscode-jupyter/blob/050aa8c693dd74f91ff160ea9b321487efedc37f/package.json#L1466).
+
+The main control being used in the Data Viewer is the React [slickgrid](https://www.npmjs.com/package/slickgrid) grid component. For larger dataframes the control can fetch data in chunks so the handler [here](https://github.com/microsoft/vscode-jupyter/blob/050aa8c693dd74f91ff160ea9b321487efedc37f/src/webviews/webview-side/data-explorer/mainPanel.tsx#L344) is a good place to look at row chunk messages incoming from the extension side and being put into the grid rows. On the extension side you can see the matching function for fetching row chunks [here](https://github.com/microsoft/vscode-jupyter/blob/050aa8c693dd74f91ff160ea9b321487efedc37f/src/webviews/extension-side/dataviewer/jupyterVariableDataProvider.ts#L146) in the JupyterVariableDataProvider. The slickgrid has a number of customizations for things like sorting / filtering and keyboard navigation contained in the [reactSlickGrid.tsx file](https://github.com/microsoft/vscode-jupyter/blob/70dc27d55c95cb81bfd32a6505b7fb357bfe624e/src/webviews/webview-side/data-explorer/reactSlickGrid.tsx).
