@@ -22,6 +22,7 @@
 * [Jupyter API](https://github.com/microsoft/vscode-jupyter/wiki/Using-the-jupyterlab-services-API)
 * [Variable fetching](https://github.com/microsoft/vscode-jupyter/wiki/How-variables-are-fetched)
 * [Import / Export](https://github.com/microsoft/vscode-jupyter/wiki/Import---Export)
+* [React Webviews: Variable Viewer, Data Viewer, and Plot Viewer](https://github.com/microsoft/vscode-jupyter/wiki/React-WebViews:-Variable-Viewer,-Plot-Viewer,-and-Data-Viewer)
 
 #### Features
 * [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
