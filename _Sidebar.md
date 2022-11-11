@@ -3,7 +3,8 @@
 * [Development Process](https://github.com/Microsoft/vscode-jupyter/blob/master/CONTRIBUTING.md#development-process)  
 
 #### Contributing
-* [Contribution](https://github.com/Microsoft/vscode-jupyter/blob/master/CONTRIBUTING.md)  
+* [Contribution](https://github.com/Microsoft/vscode-jupyter/blob/master/CONTRIBUTING.md)
+* [Source Code Organization](https://github.com/microsoft/vscode-jupyter/wiki/Source-Code-Organization) 
 * [Coding Standards](https://github.com/Microsoft/vscode-jupyter/blob/master/CODING_STANDARDS.md)
 * [Profiling](https://github.com/Microsoft/vscode-jupyter/wiki/profiling)
 * [Coding Guidelines](https://github.com/Microsoft/vscode-jupyter/wiki/Coding-Guidelines)
