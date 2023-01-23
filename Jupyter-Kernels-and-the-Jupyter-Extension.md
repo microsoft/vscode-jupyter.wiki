@@ -1,5 +1,7 @@
 ## Jupyter Kernels
 
+The **Jupyter Kernels** category lists all Jupyter kernels that VS Code detects in the context of the compute system it’s operating in (your desktop, Codespaces, remote server, etc.). Each Jupyter kernels has Jupyter [kernel specification](https://jupyter-client.readthedocs.io/en/stable/kernels.html#kernel-specs), or Jupyter kernelspec, which contains a JSON file (i.e., `kernel.json`) with details about the kernel—name, description, CLI information required to launch a process as a kernel.
+
 When the Visual Studio Code Jupyter Extension is executing cells it's using [Jupyter kernels](https://docs.jupyter.org/en/latest/projects/kernels.html) to execute the code and get back output to display in the notebook document. Users can install [kernelspec](https://jupyter-client.readthedocs.io/en/latest/kernels.html#kernel-specs) files for all different languages on their system. By installing them into the same locations as Jupyter they will get picked up by the Jupyter extension and should show up as options in the notebook kernel picker. These kernel will be shown in the kernel picker under the group label "Jupyter Kernel."
 
 <img width="599" alt="Jupyter Kernels section of the kernel picker." src="https://user-images.githubusercontent.com/812783/179370494-bf79fe2b-119f-4372-9b06-307db2d508d5.png">
