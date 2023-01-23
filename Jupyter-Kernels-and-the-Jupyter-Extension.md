@@ -7,7 +7,7 @@ When the Visual Studio Code Jupyter Extension is executing cells it's using [Jup
 <img width="599" alt="Jupyter Kernels section of the kernel picker." src="https://user-images.githubusercontent.com/812783/179370494-bf79fe2b-119f-4372-9b06-307db2d508d5.png">
 
 
-## Python Extension and IPyKernel
+## Python Environments
 
 Without the Python Extension installed the Jupyter Extension can pick up kernels installed into Jupyter registered locations and run them. But with the Python Extension installed new options are opened up for Python notebooks. Instead of being restricted to just registered Jupyter kernels any Python environment, meaning a Python interpreter and an associated location for Python packages, installed on the system can be used as a kernel to execute Python code in. The default kernel for Python is provided by the [IPyKernel package](https://ipython.org/). If you select an environment on the system that does not have IPyKernel installed and attempt to run the notebook you will be prompted to install IPyKernel. If it's installed, that environment can be used as a valid kernel for Jupyter notebooks in Visual Studio Code.
 
