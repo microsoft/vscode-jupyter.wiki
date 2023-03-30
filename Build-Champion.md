@@ -20,6 +20,21 @@ If it looks like the test flaked, you can search for [issues with the "flaky tes
 **Compile failure:**
 If this was a recent failure and the "Changes" seems relevant, ping the committer if they have not yet commented.
 
+## Address un-triaged [marketplace reviews](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter&ssr=false#review-details)
+
+1. For bugs or feature suggestions, create an issue on [vscode-jupyter](https://github.com/microsoft/vscode-jupyter/issues), and add appropriate tag(s).
+2. In the details, indicate that the issue is from marketplace review, and paste the review contents as a quote in the details. See example [here](https://github.com/microsoft/vscode-jupyter/issues/12362).
+3. If able, cc the author of the review on the GH issue.
+4. Link the GH issue back to the marketplace review as a part of the response. Here is an example response:
+```
+Hello! We're sorry to hear about this issue, and thank you for contacting us! We've created a GitHub issue for further discussion and troubleshooting:
+
+https://github.com/microsoft/vscode-jupyter/issues/<issue-number>
+
+We'll be able to get to the bottom of this better if you can provide logs and environment data. We hope to connect with you there and help!
+```
+
+Note: If you do not have access to respond to the review, post on the team Slack channel to be added as an `Owner` on the [publisher page](https://marketplace.visualstudio.com/manage/publishers/ms-toolsai).
 
 ## Appendix
 
