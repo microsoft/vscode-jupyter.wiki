@@ -1,6 +1,6 @@
 You can connect to a remote Jupyter server from vscode.dev by going into the Kernel Picker of a Notebook and then selecting `Select Kernel -> Existing Jupyter Server` and then entering the Url 
 
-When this quick pick comes up, pick 'Existing Jupyter Serve':  
+When this quick pick comes up, pick 'Existing Jupyter Server':  
 ![Screenshot 2023-04-06 at 05 50 34](https://user-images.githubusercontent.com/1948812/230191796-3e58810d-c379-4826-8cbc-16fa6b7cda21.png)
 
 On the next step, enter the URI of your Jupyter server:  
