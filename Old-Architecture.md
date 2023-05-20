@@ -1,4 +1,6 @@
 # Old Architecture
+
+From >30 method calls down to 5
 Its actually to complicated to draw the diagram.
 * Step 1, start the server and get the connection information IConnection
 this requires 
