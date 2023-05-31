@@ -8,4 +8,4 @@
 * [How to install extensions from VSIX when using Remote VS Code](https://github.com/microsoft/vscode-jupyter/wiki/How-to-install-from-VSIX-on-VS-Code-when-using-Remote-SSH)
 * [How to connect to a jupyter server for running code in vscode.dev](https://github.com/microsoft/vscode-jupyter/wiki/Connecting-to-a-remote-Jupyter-server-from-vscode.dev)
 * [Jupyter Kernels and the Jupyter Extension](https://github.com/microsoft/vscode-jupyter/wiki/Jupyter-Kernels-and-the-Jupyter-Extension)
-
+* [Install and Setup Jupyter Notebook Lab for Testing](https://github.com/microsoft/vscode-jupyter/wiki/Install-and-Setup-Jupyter-Notebook-Lab-for-Testing)
