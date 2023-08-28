@@ -1,15 +1,16 @@
 * Install Python on your machine (preferably from https://www.python.org/downloads/)
 Note: Ananconda/Miniconda/PyEnv are other great (if not better) options.
-* Once installed open a terminal in a specific folder (thats where we will create the Python Virtual Environment)
-* In the terminal ensure the previously install Python executable is in your path
-* Create a Python environment, install the python packages as follows in the terminal
-* `python -m venv .venv` (if you run into errors, replace `python` with the fully qualified path to python exe from previous installation)
-* `source .venv/bin/activate`
-* `python -m pip install jupyter lab notebook`
 
-If you now want to start Jupyter you can use `python -m jupyter notebook`
+# Pre-requisites
 
-# Options
+1. Create a new folder
+2. Open folder in VS Code, with Python extension installed
+3. Run `Python: Create Environment...`, choose `venv` and your default Python installation
+4. Open a new Terminal
+5. Run `python -m pip install jupyter`
+* `python -m pip install jupyterlab jupyter notebook`
+
+# CLI to start Jupyter Notebook/Lab
 1. Start Jupyter Notebook  
 `python -m jupyter notebook --NotebookApp.allow_origin='*'`
 2. Start Jupyter Lab  
