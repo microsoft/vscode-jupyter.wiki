@@ -35,6 +35,25 @@ If you have the wrong `allow_origin` set, the Developer Tools console on the bro
 ![image](https://user-images.githubusercontent.com/19672699/167733169-3de1ed26-a4b7-4289-9af7-5b67b14ecdab.png)
 
 
+### Allow Access to Private Networks
+
+If Jupyter Server is running on your local machine, your browser might prevent access to this locally running Jupyter application from public websites such as  
+To address this, the following setting would also need to be configured in the configuration file.
+
+* Create the configuration file as per the Jupyter Lab documentation 
+    * Run the following command in the terminal `python -m jupyter --generate-config` or `jupyter --generate-config`
+    * The full path to the generated configuration file will be printed in the terminal
+* Edit the configuration file to add the following section
+```jsonc
+c.ServerApp.tornado_settings = {
+    'headers': {
+        'Access-Control-Allow-Private-Network': 'true',
+    },
+}
+```
+
+You can learn more about the need for this header here [Private Network Access: introducing preflights](https://developer.chrome.com/blog/private-network-access-preflight/)
+
 ### Certificate Trust issues
 
 If you're using https, the certificate provided must be trusted by the browser. When this error occurs, the jupyter extension just receives unable to fetch. You can see the results in the network tab for Developer Tools:
