@@ -26,8 +26,8 @@
 
 #### API
 * [Jupyter Server Provider](https://github.com/microsoft/vscode-extension-samples/tree/main/jupyter-server-provider-sample)
-* [Kernel API Management](https://github.com/microsoft/vscode-jupyter/wiki/Jupyter-Kernel-API-Access)
 * [Kernel API](TODO)
+* [Kernel API Management](https://github.com/microsoft/vscode-jupyter/wiki/Jupyter-Kernel-API-Access)
 
 #### Features
 * [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
