@@ -24,6 +24,11 @@
 * [Import / Export](https://github.com/microsoft/vscode-jupyter/wiki/Import---Export)
 * [React Webviews: Variable Viewer, Data Viewer, and Plot Viewer](https://github.com/microsoft/vscode-jupyter/wiki/React-WebViews:-Variable-Viewer,-Plot-Viewer,-and-Data-Viewer)
 
+#### API
+* [Jupyter Server Provider](https://github.com/microsoft/vscode-extension-samples/tree/main/jupyter-server-provider-sample)
+* [Kernel API Management](https://github.com/microsoft/vscode-jupyter/wiki/Jupyter-Kernel-API-Access)
+* [Kernel API](TODO)
+
 #### Features
 * [Experiments](https://github.com/microsoft/vscode-jupyter/wiki/Experiments)
 
