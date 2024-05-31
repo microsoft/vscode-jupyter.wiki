@@ -42,4 +42,5 @@
 * [Jupyter Kernels and the Jupyter Extension](https://github.com/microsoft/vscode-jupyter/wiki/Jupyter-Kernels-and-the-Jupyter-Extension)
 
 #### Misc
+* [Setup Python for Testing](https://github.com/microsoft/vscode-jupyter/wiki/Setup-for-testing-Jupyter-Notebooks)
 * [How to test Azure AML Widgets](https://github.com/microsoft/vscode-jupyter/wiki/How-to-test-Azure-AML-Widgets)
