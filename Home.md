@@ -9,3 +9,4 @@
 * [How to connect to a jupyter server for running code in vscode.dev](https://github.com/microsoft/vscode-jupyter/wiki/Connecting-to-a-remote-Jupyter-server-from-vscode.dev)
 * [Jupyter Kernels and the Jupyter Extension](https://github.com/microsoft/vscode-jupyter/wiki/Jupyter-Kernels-and-the-Jupyter-Extension)
 * [Install and Setup Jupyter Notebook Lab for Testing](https://github.com/microsoft/vscode-jupyter/wiki/Install-and-Setup-Jupyter-Notebook-Lab-for-Testing)
+* [Jupyter Extension API](https://github.com/microsoft/vscode-jupyter/wiki/Extension-API)
