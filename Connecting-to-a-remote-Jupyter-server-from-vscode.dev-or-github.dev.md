@@ -40,7 +40,7 @@ If Jupyter Server is running on your local machine, your browser might prevent a
 To address this, the following setting would also need to be configured in the configuration file.
 
 * Create the configuration file as per the Jupyter Lab documentation 
-    * Run the following command in the terminal `python -m jupyter --generate-config` or `jupyter --generate-config`
+    * Run the following command in the terminal `python -m jupyter notebook --generate-config or jupyter notebook --generate-config`
     * The full path to the generated configuration file will be printed in the terminal
 * Edit the configuration file to add the following section
 ```jsonc
