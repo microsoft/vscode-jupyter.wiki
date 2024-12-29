@@ -36,7 +36,7 @@ If you have the wrong `allow_origin` set, the Developer Tools console on the bro
 
 ### Allow Access to Private Networks
 
-If Jupyter Server is running on your local machine, your browser might prevent access to this locally running Jupyter application from public websites such as  
+If Jupyter Server is running on your local machine, your browser might prevent access to this locally running Jupyter application from public websites such as vscode.dev/github.dev.  
 To address this, the following setting would also need to be configured in the configuration file.
 
 * Create the configuration file as per the Jupyter Lab documentation 
