@@ -1,8 +1,3 @@
-# Overview
-* Make it easier for one to use AI to maintain this repo, i.e. fix issues, add features, review code, triage issues
-
-# Automate bug fixing and adding features
-
 **How to fix a bug in VS Code (agent mode)?**
 * Open chat panel
 * Prompt = `/plan <issue number | issue url | issue details>`
