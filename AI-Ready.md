@@ -1,7 +1,7 @@
 # Overview
 * Make it easier for one to use AI to maintain this repo, i.e. fix issues, add features, review code, triage issues
 
-# 1. Automate bug fixing and adding features
+# Automate bug fixing and adding features
 
 **How to fix a bug in VS Code (agent mode)?**
 * Open chat panel
@@ -23,6 +23,8 @@ This is advisable as that will steer model in the right direction.
 * Review the output 
 * Implement the solution using the prompt = `/implement`
 
+**How to fix a bug or implement a new feature from Github Copilot?**
+* ⚠️ No clear solution yet, this is being actively worked on.
 
 > [!IMPORTANT]  
 > At a minimum review the overview and root cause analysis. Ensure you and Model have a common understanding of the issue.
