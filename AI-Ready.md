@@ -1,3 +1,18 @@
+## How to get AI ready
+* setup [.github/copilot-instructions.md](https://docs.github.com/en/copilot/how-tos/custom-instructions/adding-repository-custom-instructions-for-github-copilot)
+* setup [.github/workflows/copilot-setup-steps.yml](https://docs.github.com/en/copilot/how-tos/agents/copilot-coding-agent/customizing-the-development-environment-for-copilot-coding-agent)
+* For large complex repos, consider custom instructions, see [.github/copilot-instructions.md](https://github.com/microsoft/vscode-jupyter/blob/main/.github/copilot-instructions.md) and [.github/instructions/kernel.instructions.md](https://github.com/microsoft/vscode-jupyter/blob/main/.github/instructions/kernel.instructions.md)
+    * Note how the satellite instructions are referenced in [.github/copilot-instructions.md](https://github.com/microsoft/vscode-jupyter/blob/main/.github/copilot-instructions.md)
+* Use common `script` names
+    * For compiling, building and testing, like `npm compile`, `npm build`, `npm test` and the like.
+    * Most of the time agents tend to use these scripts as these are most commonly used.
+    * Sometimes upon failing agents fall back to the right scripts or try something else and could keep failing until succeeds or just gives up
+* Prefer creating a `plan.prompt.md`
+    * Get agent to plan out the work before agent writes any code
+* Review the session logs in when running Copilot Coding Agents
+
+
+## Fix Bugs/Add Features
 **How to fix a bug in VS Code (agent mode)?**
 * Open chat panel
 * Prompt = `/plan <issue number | issue url | issue details>`
@@ -103,3 +118,4 @@ We can later update the instructions to ensure model doesn't repeat these same m
 * Different models behave differently to different instructions (hence always try the instructions with different models). 
 * **Finally** Keep reviewing and revising the prompts.
 * Using `/plan` and `/implement` prompts, one no longer needs to look at the code. Verifying we have common understanding and verifying the proposed plan is `key/crucial`.
+* For large complex tasks, prefer using `/plan`, then review and finally delegate to Copilot Coding Agent.
