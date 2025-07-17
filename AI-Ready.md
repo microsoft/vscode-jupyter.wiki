@@ -11,6 +11,10 @@
     * Get agent to plan out the work before agent writes any code
 * Review the session logs in when running Copilot Coding Agents
 
+## $\color{Red}TODO:$
+- [ ] Update default firewall settings in Coding Agent to be able to download VSCode 
+VS Code download sites are blocked, hence vscode tests cannot run.
+
 
 ## Fix Bugs/Add Features
 **How to fix a bug in VS Code (agent mode)?**
