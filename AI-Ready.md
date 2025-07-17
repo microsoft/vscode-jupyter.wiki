@@ -11,11 +11,6 @@
     * Get agent to plan out the work before agent writes any code
 * Review the session logs in when running Copilot Coding Agents
 
-## $\color{Red}TODO:$
-- [ ] Update default firewall settings in Coding Agent to be able to download VSCode 
-VS Code download sites are blocked, hence vscode tests cannot run.
-- [ ] Automate `.github/workflows/copilot-setup-steps.yml`
-
 ## Fix Bugs/Add Features
 **How to fix a bug in VS Code (agent mode)?**
 * Open chat panel
@@ -123,3 +118,16 @@ We can later update the instructions to ensure model doesn't repeat these same m
 * **Finally** Keep reviewing and revising the prompts.
 * Using `/plan` and `/implement` prompts, one no longer needs to look at the code. Verifying we have common understanding and verifying the proposed plan is `key/crucial`.
 * For large complex tasks, prefer using `/plan`, then review and finally delegate to Copilot Coding Agent.
+
+
+## $\color{Red}TODO:$
+- [ ] Update default firewall settings in Coding Agent to be able to download VSCode 
+VS Code download sites are blocked, hence vscode tests cannot run.
+- [ ] Automate `.github/workflows/copilot-setup-steps.yml`
+- [ ] Coding agent specific instructions?
+
+## $\color{Red}TODO:$
+- [ ] Update default firewall settings in Coding Agent to be able to download VSCode 
+VS Code download sites are blocked, hence vscode tests cannot run.
+- [ ] Automate `.github/workflows/copilot-setup-steps.yml`
+- [ ] Coding agent specific instructions?
