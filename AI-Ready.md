@@ -14,7 +14,7 @@
 ## $\color{Red}TODO:$
 - [ ] Update default firewall settings in Coding Agent to be able to download VSCode 
 VS Code download sites are blocked, hence vscode tests cannot run.
-
+- [ ] Automate `.github/workflows/copilot-setup-steps.yml`
 
 ## Fix Bugs/Add Features
 **How to fix a bug in VS Code (agent mode)?**
