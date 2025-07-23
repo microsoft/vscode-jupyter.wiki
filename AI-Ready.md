@@ -1,6 +1,9 @@
 ## How to get AI ready
 * setup [.github/copilot-instructions.md](https://docs.github.com/en/copilot/how-tos/custom-instructions/adding-repository-custom-instructions-for-github-copilot)
 * setup [.github/workflows/copilot-setup-steps.yml](https://docs.github.com/en/copilot/how-tos/agents/copilot-coding-agent/customizing-the-development-environment-for-copilot-coding-agent)
+* For VS Code tests to run you must either setup the [.github/workflows/copilot-setup-steps.yml](https://docs.github.com/en/copilot/how-tos/agents/copilot-coding-agent/customizing-the-development-environment-for-copilot-coding-agent) or [tweak the firewall settings](https://docs.github.com/en/copilot/how-tos/agents/copilot-coding-agent/customizing-or-disabling-the-firewall-for-copilot-coding-agent) to allow the following:
+    - https://update.code.visualstudio.com
+    - https://vscode.download.prss.microsoft.com
 * For large complex repos, consider custom instructions, see [.github/copilot-instructions.md](https://github.com/microsoft/vscode-jupyter/blob/main/.github/copilot-instructions.md) and [.github/instructions/kernel.instructions.md](https://github.com/microsoft/vscode-jupyter/blob/main/.github/instructions/kernel.instructions.md)
     * Note how the satellite instructions are referenced in [.github/copilot-instructions.md](https://github.com/microsoft/vscode-jupyter/blob/main/.github/copilot-instructions.md)
 * Use common `script` names
@@ -10,9 +13,6 @@
 * Prefer creating a `plan.prompt.md`
     * Get agent to plan out the work before agent writes any code
 * Review the session logs in when running Copilot Coding Agents
-* For VS Code tests to run you must [tweak the firewall settings](https://docs.github.com/en/copilot/how-tos/agents/copilot-coding-agent/customizing-or-disabling-the-firewall-for-copilot-coding-agent) to allow the following:
-    - https://update.code.visualstudio.com
-    - https://vscode.download.prss.microsoft.com
 
 ## Fix Bugs/Add Features
 **How to fix a bug in VS Code (agent mode)?**
