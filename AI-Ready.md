@@ -10,6 +10,9 @@
 * Prefer creating a `plan.prompt.md`
     * Get agent to plan out the work before agent writes any code
 * Review the session logs in when running Copilot Coding Agents
+* For VS Code tests to run you must [tweak the firewall settings](https://docs.github.com/en/copilot/how-tos/agents/copilot-coding-agent/customizing-or-disabling-the-firewall-for-copilot-coding-agent) to allow the following:
+    - https://update.code.visualstudio.com
+    - vscode.download.prss.microsoft.com
 
 ## Fix Bugs/Add Features
 **How to fix a bug in VS Code (agent mode)?**
