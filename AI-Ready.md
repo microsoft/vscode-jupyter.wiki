@@ -121,10 +121,14 @@ We can later update the instructions to ensure model doesn't repeat these same m
 * **Finally** Keep reviewing and revising the prompts.
 * Using `/plan` and `/implement` prompts, one no longer needs to look at the code. Verifying we have common understanding and verifying the proposed plan is `key/crucial`.
 * For large complex tasks, prefer using `/plan`, then review and finally delegate to Copilot Coding Agent.
-
+* For Python repos its best to create copilot-instructions.md with agent specific instructions
+E.g. `ensure a Python environment has been configured for use with this repo`.
 
 ## $\color{Red}TODO:$
 - [ ] Update default firewall settings in Coding Agent to be able to download VSCode 
 VS Code download sites are blocked, hence vscode tests cannot run.
 - [ ] Automate `.github/workflows/copilot-setup-steps.yml`
 - [ ] Coding agent specific instructions?
+- [ ] Agent specific instructions in copilot-instructions.md?
+E.g. `ensure a Python environment has been configured for use with this repo`.
+
