@@ -133,3 +133,4 @@ VS Code download sites are blocked, hence vscode tests cannot run.
 E.g. `ensure a Python environment has been configured for use with this repo`.
 - [ ] How do we get from README.md (other.md) to setup env for model to work without stumbling every step of the way.
 Different repos have different ways of setting up the env. Setup runtime , packages (python, npm, rust), other tools (pre-commit hoooks), etc. Almost all of this info is in some README.md or GETTING_STARTED.md or CONTRIBUTING.md or the like.
+E.g. `hatch`, `pytest`, and other different test tools
