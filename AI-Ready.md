@@ -10,6 +10,10 @@
     * For compiling, building and testing, like `npm compile`, `npm build`, `npm test` and the like.
     * Most of the time agents tend to use these scripts as these are most commonly used.
     * Sometimes upon failing agents fall back to the right scripts or try something else and could keep failing until succeeds or just gives up
+* Testing
+    * Models search for tests of the pattern `test` and `test:*` (in package.json)
+    * Models prefer running specific tests using `--grep`, hence ensure this is supported so model can run specific tests
+    * Similarly if using other languages, ensure they line up closely with common practices
 * Prefer creating a `plan.prompt.md`
     * Get agent to plan out the work before agent writes any code
 * Review the session logs in when running Copilot Coding Agents
