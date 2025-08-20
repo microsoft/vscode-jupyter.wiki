@@ -4,6 +4,7 @@
 * For VS Code tests to run you must either setup the [.github/workflows/copilot-setup-steps.yml](https://docs.github.com/en/copilot/how-tos/agents/copilot-coding-agent/customizing-the-development-environment-for-copilot-coding-agent) or [tweak the firewall settings](https://docs.github.com/en/copilot/how-tos/agents/copilot-coding-agent/customizing-or-disabling-the-firewall-for-copilot-coding-agent) to allow the following:
     - https://update.code.visualstudio.com
     - https://vscode.download.prss.microsoft.com
+    - https://api.github.com/repos/microsoft/vscode-jupyter/discussions/13670
 * For large complex repos, consider custom instructions, see [.github/copilot-instructions.md](https://github.com/microsoft/vscode-jupyter/blob/main/.github/copilot-instructions.md) and [.github/instructions/kernel.instructions.md](https://github.com/microsoft/vscode-jupyter/blob/main/.github/instructions/kernel.instructions.md)
     * Note how the satellite instructions are referenced in [.github/copilot-instructions.md](https://github.com/microsoft/vscode-jupyter/blob/main/.github/copilot-instructions.md)
 * Use common `script` names
