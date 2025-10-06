@@ -1,3 +1,8 @@
+
+> [!WARNING]  
+> This API is no longer supported. for stable API please refer to samples such as https://github.com/microsoft/vscode-extension-samples/tree/main/jupyter-kernel-execution-sample
+
+
 Third party extensions can now enumerate all of the Jupyter kernels, start a kernel and execute code against the kernels.
 The API kernel exposed conforms to the [Kernel.IKernelConnection](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html) API provided by [@jupyter/services](https://www.npmjs.com/package/@jupyterlab/services) package found [here](https://jupyterlab.readthedocs.io/en/stable/api/interfaces/services.kernel.ikernelconnection-1.html)
 
